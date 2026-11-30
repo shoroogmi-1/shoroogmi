@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "items": [
   {
    "slug": "nazariyyat-dharhum",
@@ -14,13 +14,13 @@
    "score": 8
   },
   {
-   "slug": "2026-10-24-0915",
-   "reads": 6,
+   "slug": "ya-man-adhabahu",
+   "reads": 7,
    "likes": 0,
-   "score": 6
+   "score": 7
   },
   {
-   "slug": "ya-man-adhabahu",
+   "slug": "2026-10-24-0915",
    "reads": 6,
    "likes": 0,
    "score": 6
@@ -48,6 +48,12 @@
    "reads": 3,
    "likes": 0,
    "score": 3
+  },
+  {
+   "slug": "inhani-ayyatuha-al-jadawil",
+   "reads": 2,
+   "likes": 0,
+   "score": 2
   },
   {
    "slug": "shuab-al-alaqa",
@@ -111,12 +117,6 @@
   },
   {
    "slug": "la-takun-al-waiz",
-   "reads": 1,
-   "likes": 0,
-   "score": 1
-  },
-  {
-   "slug": "la-tarbit-aqdaraka-bi-imanik",
    "reads": 1,
    "likes": 0,
    "score": 1
