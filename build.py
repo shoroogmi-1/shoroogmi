@@ -1041,7 +1041,7 @@ def build(lang):
         <ul class="post-meta">
           <li>📅 {a["date"]}</li>{f"{chr(10)}          <li>🕘 {a['time']}</li>" if a["time"] else ""}
           <li>⏱️ {a["read"]} {t("قراءة", "read")}</li>
-          <li>👥 <b class="visit-count">…</b> {t("زوار", "visitors")}</li>
+          <li>👤 <b class="visit-count">…</b> {t("قرّاء", "readers")}</li>
         </ul>
         <div class="engage">
           <button class="like-btn" type="button" aria-pressed="false" aria-label="{t("جميل!", "Lovely!")}"><span class="heart" aria-hidden="true">❤️</span> <b class="like-count" hidden></b></button>
