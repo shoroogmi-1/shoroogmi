@@ -279,7 +279,7 @@ trackVisit().then(async (res) => {
   showCount('[data-stat="returning"]', await plusRepeats(returning));
 });
 
-// Article: completed reads and likes
+// Article: visitors, completed reads and likes
 const post = document.querySelector("#post[data-slug]");
 if (post) {
   const slug = post.dataset.slug;
@@ -287,7 +287,17 @@ if (post) {
   const likeKey = `likes-${slug}`;
   const likeBtn = document.querySelector(".like-btn");
 
-  counter("get", readKey).then((v) => showCount(".read-count", v));
+  // Visitors of this article: each browser counts once, the first time it opens the page
+  const visitKey = `visitors-${slug}`;
+  if (store(`sm-visited-${slug}`)) {
+    counter("get", visitKey).then((v) => showCount(".visit-count", v));
+  } else {
+    counter("hit", visitKey).then((v) => {
+      if (v !== null) store(`sm-visited-${slug}`, "1");
+      showCount(".visit-count", v);
+    });
+  }
+
   counter("get", likeKey).then((v) => showCount(".like-count", v));
 
   // A read counts once per browser, when the reader reaches the end of the article
