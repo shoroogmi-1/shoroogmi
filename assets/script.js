@@ -277,7 +277,7 @@ if (post) {
   const slug = post.dataset.slug;
   const readKey = `reads-${slug}`;
   const likeKey = `likes-${slug}`;
-  const likeBtn = post.querySelector(".like-btn");
+  const likeBtn = document.querySelector(".like-btn");
 
   counter("get", readKey).then((v) => showCount(".read-count", v));
   counter("get", likeKey).then((v) => showCount(".like-count", v));
@@ -952,22 +952,34 @@ function loadTestimonials() {
 loadTestimonials();
 
 // Share buttons: the phone's share sheet when available, otherwise copy the link
+const shareSlug = document.querySelector("#post[data-slug]")?.dataset.slug;
+const shareKey = shareSlug ? `shares-${shareSlug}` : null;
+let shareTotal = null;
+if (shareKey) counter("get", shareKey).then((v) => { shareTotal = v; showCount(".share-count", v); });
+// A share counts once per browser, only when it actually went through
+async function countShare() {
+  if (!shareKey || store(`sm-shared-${shareSlug}`)) return;
+  store(`sm-shared-${shareSlug}`, "1");
+  const v = await counter("hit", shareKey);
+  if (v !== null) { shareTotal = v; showCount(".share-count", v); }
+}
 document.querySelectorAll(".share-btn").forEach((btn) => {
   const original = btn.innerHTML;
   const done = (msg) => {
     btn.textContent = msg;
     btn.classList.add("done");
-    setTimeout(() => { btn.innerHTML = original; btn.classList.remove("done"); }, 2200);
+    setTimeout(() => { btn.innerHTML = original; btn.classList.remove("done"); showCount(".share-count", shareTotal); }, 2200);
   };
   btn.addEventListener("click", async () => {
     const { url, title } = btn.dataset;
     if (navigator.share) {
-      try { await navigator.share({ title, url }); } catch (e) { /* closed by the reader */ }
+      try { await navigator.share({ title, url }); countShare(); } catch (e) { /* closed by the reader */ }
       return;
     }
     try {
       await navigator.clipboard.writeText(url);
       done(tr("✓ شارك الرابط", "✓ Share the link"));
+      countShare();
     } catch (e) {
       window.prompt(tr("انسخ الرابط:", "Copy the link:"), url);
     }

@@ -260,6 +260,7 @@ h1, h2, h3 { font-family: var(--font-sans); font-weight: 700; line-height: 1.45;
   padding: 18px 20px; border-radius: var(--radius); background: var(--bg-alt); border: 1px solid var(--border);
   font-family: var(--font-sans);
 }
+.article-hero .engage { margin-top: 16px; padding: 0; background: none; border: 0; }
 .like-btn {
   font-family: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer;
   display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 999px;

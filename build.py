@@ -1042,8 +1042,11 @@ def build(lang):
           <li>📅 {a["date"]}</li>{f"{chr(10)}          <li>🕘 {a['time']}</li>" if a["time"] else ""}
           <li>⏱️ {a["read"]} {t("قراءة", "read")}</li>
           <li>📖 <b class="read-count">…</b> {t("قراءة مكتملة", "completed reads")}</li>
-          <li>❤️ <b class="like-count">…</b></li>
         </ul>
+        <div class="engage">
+          <button class="like-btn" type="button" aria-pressed="false"><span class="heart" aria-hidden="true">❤️</span> {t("جميل! لقد أعجبني!", "Lovely! I liked it!")} <b class="like-count">…</b></button>
+          {share_btn(lang, f"blog/articles/{slug}.html", title).replace("</button>", ' <b class="share-count">…</b></button>')}
+        </div>
       </div>
     </section>
 
@@ -1052,10 +1055,6 @@ def build(lang):
 {f'        <figure class="post-figure post-cover"><img src="{art_root}{a["cover"]}" alt="{plain_alt(title)}"></figure>{chr(10)}' if a["cover"] and not a["cover_in_body"] else ""}{audio_player(lang, slug) or LISTEN_HTML(t)}
 {"" if a["poem"] or not a["has_excerpt"] or excerpt in lead_blocks else f'        <p class="excerpt">{excerpt}</p>{chr(10)}'}{render_body(a)}
         <p class="signature">— {me}</p>
-        <div class="engage">
-          <button class="like-btn" type="button" aria-pressed="false"><span class="heart" aria-hidden="true">❤️</span> {t("جميل! لقد أعجبني!", "Lovely! I liked it!")} <b class="like-count">…</b></button>
-          {share_btn(lang, f"blog/articles/{slug}.html", title)}
-        </div>
         <section class="comments" hidden aria-labelledby="comments-title" data-email="{EMAIL}" data-title="{plain_alt(title)}">
           <h2 id="comments-title">💬 {t("تعليقات المسافرين", "Travelers' Comments")}</h2>
           <form class="comment-form" novalidate>
