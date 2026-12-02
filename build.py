@@ -1044,8 +1044,8 @@ def build(lang):
           <li>📖 <b class="read-count">…</b> {t("قراءة مكتملة", "completed reads")}</li>
         </ul>
         <div class="engage">
-          <button class="like-btn" type="button" aria-pressed="false"><span class="heart" aria-hidden="true">❤️</span> {t("جميل!", "Lovely!")} <b class="like-count">…</b></button>
-          {share_btn(lang, f"blog/articles/{slug}.html", title).replace("</button>", ' <b class="share-count">…</b></button>')}
+          <button class="like-btn" type="button" aria-pressed="false" aria-label="{t("جميل!", "Lovely!")}"><span class="heart" aria-hidden="true">❤️</span> <b class="like-count" hidden></b></button>
+          {share_btn(lang, f"blog/articles/{slug}.html", title).replace(f' {t("شارك الرابط", "Share the link")}</button>', ' <b class="share-count" hidden></b></button>').replace('<button class="share-btn"', f'<button class="share-btn" aria-label="{t("شارك الرابط", "Share the link")}"', 1)}
         </div>
       </div>
     </section>

@@ -174,7 +174,15 @@ async function counter(action, key) {
 }
 
 function showCount(selector, value) {
-  document.querySelectorAll(selector).forEach((el) => (el.textContent = value === null ? "—" : arNum.format(value)));
+  document.querySelectorAll(selector).forEach((el) => {
+    // Like and share counts stay hidden until the first one (no zero shown)
+    if (el.classList.contains("like-count") || el.classList.contains("share-count")) {
+      el.hidden = !value;
+      el.textContent = value ? arNum.format(value) : "";
+      return;
+    }
+    el.textContent = value === null ? "—" : arNum.format(value);
+  });
 }
 
 function store(key, value) {
@@ -978,7 +986,7 @@ document.querySelectorAll(".share-btn").forEach((btn) => {
     }
     try {
       await navigator.clipboard.writeText(url);
-      done(tr("✓ شارك الرابط", "✓ Share the link"));
+      done("✓");
       countShare();
     } catch (e) {
       window.prompt(tr("انسخ الرابط:", "Copy the link:"), url);
