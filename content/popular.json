@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "items": [
   {
    "slug": "nazariyyat-dharhum",
@@ -38,15 +38,15 @@
    "score": 5
   },
   {
+   "slug": "ruyat-allah-bil-qamar",
+   "reads": 3,
+   "likes": 1,
+   "score": 5
+  },
+  {
    "slug": "atawajjas-khifa-min-adh-dhaka-al-istinai",
    "reads": 4,
    "likes": 0,
-   "score": 4
-  },
-  {
-   "slug": "ruyat-allah-bil-qamar",
-   "reads": 2,
-   "likes": 1,
    "score": 4
   },
   {
@@ -57,6 +57,12 @@
   },
   {
    "slug": "tajarubi-maa-sinaat-al-anime",
+   "reads": 3,
+   "likes": 0,
+   "score": 3
+  },
+  {
+   "slug": "taml-in-ashor",
    "reads": 3,
    "likes": 0,
    "score": 3
@@ -111,12 +117,6 @@
   },
   {
    "slug": "fi-bidayat-alaqatik",
-   "reads": 1,
-   "likes": 0,
-   "score": 1
-  },
-  {
-   "slug": "fid-dunya-hasana",
    "reads": 1,
    "likes": 0,
    "score": 1
