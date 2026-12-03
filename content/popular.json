@@ -32,13 +32,13 @@
    "score": 6
   },
   {
-   "slug": "al-makana-as-samawiyya",
-   "reads": 3,
+   "slug": "ruyat-allah-bil-qamar",
+   "reads": 4,
    "likes": 1,
-   "score": 5
+   "score": 6
   },
   {
-   "slug": "ruyat-allah-bil-qamar",
+   "slug": "al-makana-as-samawiyya",
    "reads": 3,
    "likes": 1,
    "score": 5
@@ -57,12 +57,6 @@
   },
   {
    "slug": "tajarubi-maa-sinaat-al-anime",
-   "reads": 3,
-   "likes": 0,
-   "score": 3
-  },
-  {
-   "slug": "taml-in-ashor",
    "reads": 3,
    "likes": 0,
    "score": 3
@@ -117,6 +111,12 @@
   },
   {
    "slug": "fi-bidayat-alaqatik",
+   "reads": 1,
+   "likes": 0,
+   "score": 1
+  },
+  {
+   "slug": "fid-dunya-hasana",
    "reads": 1,
    "likes": 0,
    "score": 1
