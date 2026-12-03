@@ -1118,3 +1118,16 @@ if os.path.exists(_cms):
     if _new != _txt:
         open(_cms, "w", encoding="utf-8").write(_new)
 print(f"تم: {n_ar} مقالات بالعربية، و{n_en} بالإنجليزية")
+
+# الفهرسة: روابط الصفحات الرئيسية تشير إلى العنوان الأساسي (المجلد) لا إلى index.html
+import glob
+for _p in [f for d in ("", "blog/", "blog/articles/", "en/", "en/blog/", "en/blog/articles/")
+           for f in glob.glob(os.path.join(ROOT, d + "*.html"))]:
+    with open(_p, encoding="utf-8") as f:
+        _old = f.read()
+    _new = re.sub(r'href="(?![a-z]+:)((?:[^"#?]*/)?)index\.html(?=["#?])',
+                  lambda m: 'href="' + (m[1] or "./"), _old)
+    if _new != _old:
+        with open(_p, "w", encoding="utf-8") as f:
+            f.write(_new)
+
