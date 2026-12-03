@@ -583,7 +583,6 @@ h1, h2, h3 { font-family: var(--font-sans); font-weight: 700; line-height: 1.45;
     position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none;
     border: none; background: none; padding: 0 20px 0 0; min-width: 0;
   }
-  .theme-toggle { align-self: flex-start; margin: 8px 12px 0; }
   .logo { font-size: 1.3rem; }
   .post-card h3 { font-size: 1.25rem; }
   .prose { font-size: 1.125rem; }
@@ -815,3 +814,10 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 .all-comments .ac-reply { display: inline-block; margin-top: 8px; font-size: 0.88rem; color: var(--muted); }
 .ac-count { color: var(--muted); margin: 0; }
 .ac-empty { color: var(--muted); }
+
+/* زر الوضع الليلي: ظاهر في الشريط العلوي بجانب البحث */
+.nav .theme-toggle { flex-shrink: 0; }
+@media (min-width: 1081px) { .nav .theme-toggle { order: 4; margin-inline-start: 10px; } }
+@media (max-width: 1080px) { .nav .theme-toggle { order: 3; margin-inline-start: 8px; } .nav .menu-toggle { order: 4; margin-inline-start: 8px; } }
+@media (max-width: 370px) { .nav .logo { font-size: 1.05rem; gap: 7px; } .nav .search-link { margin-inline-start: auto; } }
+@media (max-width: 1080px) { .nav .search-link { margin-inline-end: 0; } }

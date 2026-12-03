@@ -128,6 +128,7 @@ def page(lang, path, key, title, body, desc, alt=None, icon=None, image=None, og
     <div class="container nav">
       <a href="{h}index.html" class="logo"><span class="logo-sun" aria-hidden="true"></span>{t("شروق المحمادي", "Shoroog Almehmadi")}</a>
       <a class="search-link{" active" if key == "search" else ""}" href="{h}search.html" aria-label="{t("ابحث في الموقع", "Search the site")}">🔍</a>
+      <button class="theme-toggle" aria-label="{t("تبديل الوضع الليلي", "Toggle dark mode")}">🌙</button>
       <button class="menu-toggle" aria-label="{t("فتح القائمة", "Open menu")}" aria-expanded="false">☰</button>
       <nav class="nav-links" aria-label="{t("القائمة الرئيسية", "Main menu")}">
         <a href="{h}index.html"{act("home")}>{t("مُشعشعة", "Radiant")}</a>
@@ -142,7 +143,6 @@ def page(lang, path, key, title, body, desc, alt=None, icon=None, image=None, og
         <a href="{h}testimonials.html"{act("testimonials")}>{t("ما قاله المسافرون", "Reviews")}</a>
         <a href="{h}contact.html"{act("contact")}>{t("برج المراقبة", "Control Tower")}</a>
         <a class="lang-switch" href="{switch}" hreflang="{other}" lang="{other}">{t("English", "العربية")}</a>
-        <button class="theme-toggle" aria-label="{t("تبديل الوضع الليلي", "Toggle dark mode")}">🌙</button>
       </nav>
     </div>
   </header>
