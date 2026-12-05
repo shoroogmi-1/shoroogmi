@@ -227,6 +227,8 @@ h1, h2, h3 { font-family: var(--font-sans); font-weight: 700; line-height: 1.45;
 .article-hero .meta { color: var(--muted); margin-top: 6px; }
 .prose { font-family: var(--font-serif); font-size: 1.1875rem; font-weight: 300; line-height: 1.95; }
 .prose strong { font-weight: 700; }
+.prose p.satire-note { color: #d00000; font-weight: 700; border: 2px solid #d00000; border-radius: var(--radius); padding: 14px 18px; }
+:root[data-theme="dark"] .prose p.satire-note { color: #ff6b6b; border-color: #ff6b6b; }
 .prose p { margin-bottom: 1.2em; }
 .prose > ul, .prose > ol { margin: 0 0 1.2em; padding-inline-start: 1.6em; }
 .prose > ul li, .prose > ol li { margin-bottom: 0.3em; padding-inline-start: 0.2em; }

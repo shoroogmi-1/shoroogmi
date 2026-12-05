@@ -291,6 +291,9 @@ EN_FIELDS = {"Title": "title"}
 CATEGORIES = [str(c["ar"]).strip() for c in JOURNEYS.get("categories", []) if c.get("ar")]
 # «الزاوية ٣٦» صارت تصنيفًا من تصنيفات رحلات طويلة (صفحتها القديمة تحوّل إليه)
 ZAWIYA_TAG = "الزاوية ٣٦"
+# كل مقال في هذا التصنيف يظهر أعلاه التنبيه التالي (أحمر وغامق)
+SATIRE_TAG = "مقال ساخر"
+SATIRE_NOTE = "تنبيه: مقالات ساخرة ليس شرطًا أنها تعبر عن حقيقة دقيقة، وتعبر عن آراء أصحابها، ويخلي موقع شروق المحمادي مسؤوليته عن كتابتها والتي كتبتها: شروق المحمادي."
 # اسم كل تصنيف في النسخة الإنجليزية
 CATEGORIES_EN = {str(c["ar"]).strip(): str(c.get("en") or c["ar"]).strip() for c in JOURNEYS.get("categories", []) if c.get("ar")}
 CATEGORIES_EN.setdefault(ZAWIYA_TAG, "Corner 36")
@@ -1052,7 +1055,7 @@ def build(lang):
 
     <article class="section" id="post" data-slug="{slug}" data-minutes="{a["minutes"]:.2f}">
       <div class="container narrow prose{" poem" if a["poem"] else ""}">
-{f'        <figure class="post-figure post-cover"><img src="{art_root}{a["cover"]}" alt="{plain_alt(title)}"></figure>{chr(10)}' if a["cover"] and not a["cover_in_body"] else ""}{audio_player(lang, slug) or LISTEN_HTML(t)}
+{f'        <p class="satire-note" role="note">{SATIRE_NOTE}</p>{chr(10)}' if lang == "ar" and SATIRE_TAG in tag else ""}{f'        <figure class="post-figure post-cover"><img src="{art_root}{a["cover"]}" alt="{plain_alt(title)}"></figure>{chr(10)}' if a["cover"] and not a["cover_in_body"] else ""}{audio_player(lang, slug) or LISTEN_HTML(t)}
 {"" if a["poem"] or not a["has_excerpt"] or excerpt in lead_blocks else f'        <p class="excerpt">{excerpt}</p>{chr(10)}'}{render_body(a)}
         <p class="signature">— {me}</p>
         <section class="comments" hidden aria-labelledby="comments-title" data-email="{EMAIL}" data-title="{plain_alt(title)}">
