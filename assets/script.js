@@ -1258,7 +1258,16 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
   var DAY = 864e5, SECONDS = 10, now = Date.now();
   var age = function (c) { return now - Date.parse(c.dataset.ts); };
 
-  // يرسم البطاقة بمقاس الستوري والحالات (١٠٨٠×١٩٢٠) بلونها ونصها وتاريخها
+  // اليوم والتاريخ للصورة المحفوظة من «تذكرة اليوم»: الهجري أولًا ثم الميلادي
+  function tzDates(ts) {
+    var d = new Date(ts);
+    var f = function (locale, o) { o.timeZone = "Asia/Riyadh"; return new Intl.DateTimeFormat(locale, o).format(d); };
+    var full = { day: "numeric", month: "long", year: "numeric" };
+    var hijri = f("ar-SA-u-ca-islamic-umalqura-nu-arab", Object.assign({}, full)).replace(/\s*هـ$/, "");
+    return [f("ar-EG", { weekday: "long" }) + " " + hijri + " هـ", f("ar-EG-u-ca-gregory-nu-arab", Object.assign({}, full)) + " م"];
+  }
+
+  // يرسم البطاقة بمقاس الستوري والحالات (١٠٨٠×١٩٢٠) بلونها ونصها، والتاريخ لتذكرة اليوم وحدها
   function tzImage(card, page) {
     var W = 1080, H = 1920, canvas = document.createElement("canvas"), x = canvas.getContext("2d");
     canvas.width = W; canvas.height = H;
@@ -1285,12 +1294,16 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       });
     };
     wrap();
-    while (lines.length * size * 1.9 > 1420 && size > 24) { size -= 2; wrap(); }
+    while (lines.length * size * 1.9 > 1360 && size > 24) { size -= 2; wrap(); }
     var step = size * 1.9, y = H / 2 - (lines.length - 1) * step / 2;
     lines.forEach(function (l, i) { x.fillText(l, W / 2, y + i * step); });
     x.globalAlpha = .7;
     x.font = "400 34px " + family;
-    x.fillText(card.querySelector("time").textContent, W / 2, H - 170);
+    if (card.closest(".tz-bar")) {
+      var dates = tzDates(card.dataset.ts);
+      x.fillText(dates[0], W / 2, H - 220);
+      x.fillText(dates[1], W / 2, H - 170);
+    }
     x.direction = "ltr";
     x.fillText("shoroogmi.com", W / 2, H - 110);
     return canvas.toDataURL("image/png");
