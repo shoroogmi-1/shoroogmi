@@ -828,8 +828,10 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 .tz-bar { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .9rem 1rem .7rem; background: var(--sky-top); }
 .tz-status { display: flex; flex-direction: column; align-items: center; gap: .35rem; background: none; border: 0; cursor: pointer; font: inherit; color: var(--ink); }
 .tz-status[hidden] { display: none; }
-.tz-ticket { display: block; width: min(92vw, 380px); height: auto; filter: drop-shadow(0 8px 10px rgba(22, 50, 79, .22)); font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; }
-.tz-status.seen .tz-ticket { opacity: .75; }
+.tz-ring { width: 210px; height: 210px; border-radius: 50%; border: 4px solid var(--sun); padding: 5px; display: block; }
+.tz-ring > span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #fff; overflow: hidden; }
+.tz-ticket { display: block; width: 92%; height: auto; font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; }
+.tz-status.seen .tz-ring { border-color: var(--muted); }
 .tz-prev { font-size: .85rem; color: var(--ink); }
 .tz-dialog { border: 0; padding: 0; margin: auto; width: min(92vw, 400px); background: transparent; overflow: visible; }
 .tz-dialog::backdrop { background: rgba(8, 16, 28, .86); }
