@@ -786,7 +786,7 @@ def build(lang):
     </section>
 """ + home
         page("ar", "tazkira.html", "tazkira", f"تذاكر الأمس · {me}",
-             page_head("تذكرة", "تذاكر الأمس", "").replace('        <p class="lead"></p>\n', "") + f"""    <section class="section">
+             page_head('<a class="tz-home" href="index.html">تذكرة</a>', "تذاكر الأمس", "").replace('        <p class="lead"></p>\n', "") + f"""    <section class="section">
       <div class="container tz-days">
         {tazkira_archive()}
       </div>
