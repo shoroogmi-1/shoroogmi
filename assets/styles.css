@@ -920,3 +920,6 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 .tz-info span { flex: 1; min-width: 0; align-items: center; }
 .tz-info b { font-size: .78rem; }
 .tz-qr { flex: none; width: 4.7rem; height: 4.7rem; border-radius: 6px; }
+.tz-status .tz-ring.tz-seg { position: relative; border-color: transparent; }
+.tz-arcs { position: absolute; top: -3px; left: -3px; width: 108px; height: 108px; fill: none; stroke: var(--sun); stroke-width: 3; pointer-events: none; }
+.tz-status.seen .tz-arcs { stroke: var(--muted); }

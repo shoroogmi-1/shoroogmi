@@ -1347,6 +1347,11 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     live.forEach(function (c) {
       c.querySelectorAll(".tz-page").forEach(function (p) { slides.push([c, p]); });
     });
+    // الدائرة مقطّعة بعدد البطاقات كحالات الواتساب
+    var ring = btn.querySelector(".tz-ring"), n = slides.length, gap = n > 1 ? Math.min(9, 120 / n) : 0;
+    ring.classList.add("tz-seg");
+    ring.insertAdjacentHTML("beforeend", '<svg class="tz-arcs" viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="52.5" pathLength="360"' +
+      (gap ? ' stroke-dasharray="' + (360 / n - gap) + " " + gap + '" stroke-dashoffset="' + (-gap / 2) + '"' : "") + ' transform="rotate(-90 54 54)"/></svg>');
     live.forEach(function (c) {
       c.insertAdjacentHTML("afterbegin", '<div class="tz-segs tz-timed" aria-hidden="true">' + "<i></i>".repeat(slides.length) +
         '</div><div class="tz-nav"><button type="button" class="tz-back">السابق</button><button type="button" class="tz-save" title="حفظ كصورة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 3h3.6v7.4h3.4L12 16l-5.2-5.6h3.4zM4 15v5h16v-5"/></svg><span>اقتطع تذكرة!</span></button></div>' + tzStub(c.dataset.ts));
