@@ -1266,7 +1266,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     });
     if (!live.length) return false;
     btn.hidden = false;
-    var slides = [], at = 0, timer;
+    var slides = [], at = 0, timer, left = 0, since = 0, downAt = 0, held = false;
     live.forEach(function (c) {
       c.querySelectorAll(".tz-page").forEach(function (p) { slides.push([c, p]); });
     });
@@ -1279,11 +1279,38 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       var text = page.querySelector(".tz-text");
       text.style.fontSize = "";
       var size = parseFloat(getComputedStyle(text).fontSize);
-      while (page.scrollHeight > page.clientHeight + 1 && size > 12) text.style.fontSize = --size + "px";
+      var over = function () {
+        var last = page.lastElementChild.getBoundingClientRect(), first = page.firstElementChild.getBoundingClientRect();
+        return Math.max(page.scrollHeight, last.bottom - first.top) > page.clientHeight + 1;
+      };
+      while (over() && size > 12) text.style.fontSize = --size + "px";
+      page.style.touchAction = over() ? "pan-y" : "none";
       page.scrollTop = 0;
+    }
+    function refit() { if (dlg.open && slides[at]) fit(slides[at][1]); }
+    function run(ms) {
+      clearTimeout(timer);
+      left = ms;
+      since = Date.now();
+      timer = setTimeout(function () { show(at + 1); }, ms);
+    }
+    // الضغط المطوّل يوقف الوقت حتى يرفع القارئ إصبعه، كحالات الواتساب
+    function pause() {
+      clearTimeout(timer);
+      left = Math.max(0, left - (Date.now() - since));
+      dlg.classList.add("tz-paused");
+    }
+    function resume() {
+      if (!downAt) return;
+      held = Date.now() - downAt > 250;
+      downAt = 0;
+      dlg.classList.remove("tz-paused");
+      if (dlg.open) run(left);
     }
     function show(i) {
       clearTimeout(timer);
+      downAt = 0;
+      dlg.classList.remove("tz-paused");
       if (i >= slides.length) { dlg.close(); return; }
       at = Math.max(0, i);
       var card = slides[at][0];
@@ -1297,8 +1324,20 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       card.querySelector(".tz-nav button").disabled = at === 0;
       card.querySelector("time").hidden = at > 0; // التاريخ على البطاقة الأولى فقط
       fit(slides[at][1]);
-      timer = setTimeout(function () { show(at + 1); }, SECONDS * 1000);
+      run(SECONDS * 1000);
+      requestAnimationFrame(refit);
+      if (document.fonts) document.fonts.ready.then(refit);
     }
+    window.addEventListener("resize", refit);
+    dlg.addEventListener("pointerdown", function (e) {
+      held = false;
+      if (e.button || e.target.closest(".tz-close, .tz-nav")) return;
+      downAt = Date.now();
+      pause();
+    });
+    window.addEventListener("pointerup", resume);
+    window.addEventListener("pointercancel", resume);
+    dlg.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     var key = live[live.length - 1].dataset.ts;
     try { if (localStorage.getItem("tz-seen-" + key)) btn.classList.add("seen"); } catch (e) {}
     btn.addEventListener("click", function () {
@@ -1310,7 +1349,8 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     dlg.addEventListener("click", function (e) {
       if (e.target.closest(".tz-close")) dlg.close();
       else if (e.target.closest(".tz-nav button")) { if (at > 0) show(at - 1); }
-      else if (!e.target.closest(".tz-nav")) show(at + 1);
+      else if (!e.target.closest(".tz-nav") && !held) show(at + 1);
+      held = false;
     });
     dlg.addEventListener("close", function () { clearTimeout(timer); });
     return true;
