@@ -293,7 +293,7 @@ CATEGORIES = [str(c["ar"]).strip() for c in JOURNEYS.get("categories", []) if c.
 ZAWIYA_TAG = "الزاوية ٣٦"
 # كل مقال في هذا التصنيف يظهر أعلاه التنبيه التالي (أحمر وغامق)
 SATIRE_TAG = "مقال ساخر"
-SATIRE_NOTE = "تنبيه: مقالات ساخرة ليس شرطًا أنها تعبر عن حقيقة دقيقة، وتعبر عن آراء أصحابها، ويخلي موقع شروق المحمادي مسؤوليته عن كتابتها والتي كتبتها: شروق المحمادي."
+SATIRE_NOTE = "مقالات ساخرة ليس شرطًا أنها تعبر عن حقيقة دقيقة، وتعبر عن آراء أصحابها، ويخلي موقع شروق المحمادي مسؤوليته عن كتابتها والتي كتبتها: شروق المحمادي."
 # اسم كل تصنيف في النسخة الإنجليزية
 CATEGORIES_EN = {str(c["ar"]).strip(): str(c.get("en") or c["ar"]).strip() for c in JOURNEYS.get("categories", []) if c.get("ar")}
 CATEGORIES_EN.setdefault(ZAWIYA_TAG, "Corner 36")
