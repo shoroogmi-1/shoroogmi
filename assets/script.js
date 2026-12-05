@@ -1253,7 +1253,7 @@ if (searchForm) {
 
 document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-// ---------- «تذكرة»: تبقى ٢٤ ساعة من وقت نشرها ثم تنتقل إلى «تذكرة الأمس» ----------
+// ---------- «تذكرة»: تبقى ٢٤ ساعة من وقت نشرها ثم تنتقل إلى «تذاكر الأمس» ----------
 (function () {
   var DAY = 864e5, SECONDS = 10, now = Date.now();
   var age = function (c) { return now - Date.parse(c.dataset.ts); };
@@ -1267,12 +1267,14 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     cards.forEach(function (card) {
       var pages = card.querySelectorAll(".tz-page"), segs = card.querySelectorAll(".tz-segs i");
       var back = card.querySelector(".tz-nav button"), at = 0;
+      var date = card.querySelector("time"), noDate = date.hidden;
       if (pages.length < 2) return;
       function show(i) {
         at = (i + pages.length) % pages.length;
         pages.forEach(function (p, k) { p.hidden = k !== at; });
         segs.forEach(function (s, k) { s.classList.toggle("on", k <= at); });
         back.disabled = at === 0;
+        date.hidden = noDate || at > 0; // التاريخ على البطاقة الأولى فقط
       }
       card.style.cursor = "pointer";
       card.addEventListener("click", function (e) { show(e.target.closest(".tz-nav button") ? at - 1 : at + 1); });
@@ -1311,6 +1313,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       s.className = k < at ? "on" : k === at ? "run" : "";
     });
     card.querySelector(".tz-nav button").disabled = at === 0;
+    card.querySelector("time").hidden = at > 0; // التاريخ على البطاقة الأولى فقط
     card.scrollTop = 0;
     timer = setTimeout(function () { show(at + 1); }, SECONDS * 1000);
   }

@@ -539,7 +539,7 @@ PRIVACY = _sections("privacy")
 TERMS = _sections("terms")
 
 
-# ---------- «تذكرة اليوم»: بطاقة تبقى ٢٤ ساعة في أعلى الرئيسية ثم تنتقل إلى «تذكرة الأمس» ----------
+# ---------- «تذكرة اليوم»: بطاقة تبقى ٢٤ ساعة في أعلى الرئيسية ثم تنتقل إلى «تذاكر الأمس» ----------
 TZ_COLORS = {"سماوي": "sky", "شمسي": "sun", "أخضر": "green", "وردي": "rose", "بنفسجي": "violet", "رملي": "sand", "ليلي": "night"}
 
 
@@ -613,7 +613,7 @@ TAZKIRA = load_tazkira()
 TZ_LOGO = open(os.path.join(ROOT, "templates", "tazkira-logo.svg"), encoding="utf-8").read().strip()
 
 
-def tazkira_card(x):
+def tazkira_card(x, dated=True):
     n = len(x["parts"])
     src = f'<cite>{x["source"]}</cite>' if x["source"] else ""
     pages = "".join(f'<div class="tz-page"{" hidden" if i else ""}><p class="tz-text">{p}</p>{src if i == n - 1 else ""}</div>'
@@ -623,7 +623,13 @@ def tazkira_card(x):
         nav = (f'<div class="tz-segs" aria-hidden="true">{"<i></i>" * n}</div>'
                '<div class="tz-nav"><button type="button" disabled>السابق</button></div>')
     return (f'<article class="tz-card tz-{x["color"]}{" tz-long" if n > 1 or len(x["parts"][0]) > 220 else ""}" data-ts="{x["ts"]}">'
-            f'{nav}{pages}<time datetime="{x["ts"]}">{fmt_date("ar", x["iso"])}</time></article>')
+            f'{nav}{pages}<time datetime="{x["ts"]}"{"" if dated else " hidden"}>{fmt_date("ar", x["iso"])}</time></article>')
+
+
+def tazkira_archive():
+    """الأيام من الأحدث، وداخل اليوم بترتيب النشر، والتاريخ على أول بطاقة في اليوم فقط."""
+    items = sorted(sorted(TAZKIRA, key=lambda x: x["ts"]), key=lambda x: x["iso"], reverse=True)
+    return "".join(tazkira_card(x, i == 0 or items[i - 1]["iso"] != x["iso"]) for i, x in enumerate(items))
 
 
 def build(lang):
@@ -769,14 +775,14 @@ def build(lang):
         recent = "".join(tazkira_card(x) for x in TAZKIRA[:30])
         home = f"""    <section class="tz-bar" aria-label="تذكرة">
       <button class="tz-status" type="button" hidden><span class="tz-ring"><span>{TZ_LOGO}</span></span><b>تذكرة اليوم</b></button>
-      <a class="tz-prev" href="tazkira.html">تذكرة الأمس ←</a>
+      <a class="tz-prev" href="tazkira.html">تذاكر الأمس ←</a>
       <dialog class="tz-dialog"><button class="tz-close" type="button" aria-label="إغلاق">✕</button><div class="tz-today">{recent}</div></dialog>
     </section>
 """ + home
-        page("ar", "tazkira.html", "tazkira", f"تذكرة الأمس · {me}",
-             page_head("تذكرة", "تذكرة الأمس", "").replace('        <p class="lead"></p>\n', "") + f"""    <section class="section">
+        page("ar", "tazkira.html", "tazkira", f"تذاكر الأمس · {me}",
+             page_head("تذكرة", "تذاكر الأمس", "").replace('        <p class="lead"></p>\n', "") + f"""    <section class="section">
       <div class="container tz-grid">
-        {"".join(tazkira_card(x) for x in TAZKIRA)}
+        {tazkira_archive()}
       </div>
       <p class="tz-empty container" hidden>لا توجد تذاكر سابقة بعد.</p>
     </section>
