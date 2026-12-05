@@ -29,6 +29,9 @@ content:
         label: نص التذكرة (البطاقة حتى ٧٠٠ حرف و١٠ أسطر، والأطول يتقسم تلقائيًا)
         type: text
         required: true
+      - name: whole
+        label: النص كامل في بطاقة واحدة (بدون تقسيم)
+        type: boolean
       - name: source
         label: المصدر (اختياري)
         type: string

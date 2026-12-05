@@ -604,7 +604,7 @@ def load_tazkira():
         body = str(meta.get("text") or "").strip()
         if body:
             out.append({"iso": m.group(1), "ts": f"{m.group(1)}T{m.group(2)}:{m.group(3)}:00+03:00",
-                        "parts": [html_lib.escape(p).replace("\n", "<br>") for p in split_tazkira(body)],
+                        "parts": [html_lib.escape(p).replace("\n", "<br>") for p in ([body] if meta.get("whole") else split_tazkira(body))],
                         "source": html_lib.escape(str(meta.get("source") or "").strip()),
                         "color": TZ_COLORS.get(meta.get("color"), "sky")})
     return out
