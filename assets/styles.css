@@ -862,3 +862,8 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 .tz-nav button { font: inherit; font-size: .9rem; color: inherit; background: rgba(127,127,127,.18); border: 0; border-radius: 99px; padding: .45rem 1.3rem; cursor: pointer; }
 .tz-nav button:disabled { opacity: .35; cursor: default; }
 .tz-bar, .tz-card, .tz-card .tz-text, .tz-nav button { font-family: "IBM Plex Sans Arabic", "Amiri Quran", system-ui, sans-serif; }
+.tz-dialog .tz-card { cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.tz-timed i { position: relative; overflow: hidden; opacity: 1; background: rgba(127, 127, 127, .3); }
+.tz-timed i.on { opacity: 1; background: currentColor; }
+.tz-timed i.run::after { content: ""; position: absolute; inset: 0; background: currentColor; transform-origin: right; animation: tz-fill 10s linear forwards; }
+@keyframes tz-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }

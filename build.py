@@ -621,8 +621,7 @@ def tazkira_card(x):
     nav = ""
     if n > 1:
         nav = (f'<div class="tz-segs" aria-hidden="true">{"<i></i>" * n}</div>'
-               '<div class="tz-nav"><button type="button" data-step="-1" disabled>السابق</button>'
-               '<button type="button" data-step="1">التالي</button></div>')
+               '<div class="tz-nav"><button type="button" disabled>السابق</button></div>')
     return (f'<article class="tz-card tz-{x["color"]}{" tz-long" if n > 1 or len(x["parts"][0]) > 220 else ""}" data-ts="{x["ts"]}">'
             f'{nav}{pages}<time datetime="{x["ts"]}">{fmt_date("ar", x["iso"])}</time></article>')
 

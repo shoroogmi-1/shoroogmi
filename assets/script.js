@@ -1255,23 +1255,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
 
 // ---------- «تذكرة»: تبقى ٢٤ ساعة من وقت نشرها ثم تنتقل إلى «تذكرة الأمس» ----------
 (function () {
-  var DAY = 864e5, now = Date.now();
-  // التنقل بين بطاقات التذكرة الطويلة
-  document.querySelectorAll(".tz-card").forEach(function (card) {
-    var pages = card.querySelectorAll(".tz-page"), segs = card.querySelectorAll(".tz-segs i");
-    var steps = card.querySelectorAll(".tz-nav button"), at = 0;
-    if (pages.length < 2) return;
-    function show(i) {
-      at = Math.max(0, Math.min(pages.length - 1, i));
-      pages.forEach(function (p, k) { p.hidden = k !== at; });
-      segs.forEach(function (s, k) { s.classList.toggle("on", k <= at); });
-      steps[0].disabled = at === 0;
-      steps[1].disabled = at === pages.length - 1;
-      card.scrollTop = 0;
-    }
-    steps.forEach(function (b) { b.addEventListener("click", function () { show(at + Number(b.dataset.step)); }); });
-    show(0);
-  });
+  var DAY = 864e5, SECONDS = 10, now = Date.now();
   var age = function (c) { return now - Date.parse(c.dataset.ts); };
   var grid = document.querySelector(".tz-grid");
   if (grid) {
@@ -1279,6 +1263,21 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     cards.forEach(function (c) { c.hidden = age(c) < DAY; if (!c.hidden) shown++; });
     var empty = document.querySelector(".tz-empty");
     if (empty) empty.hidden = shown > 0;
+    // التذكرة الطويلة في الأرشيف: الضغط في أي مكان ينقل للتالي (ثم يعود للأولى)، بلا مؤقت
+    cards.forEach(function (card) {
+      var pages = card.querySelectorAll(".tz-page"), segs = card.querySelectorAll(".tz-segs i");
+      var back = card.querySelector(".tz-nav button"), at = 0;
+      if (pages.length < 2) return;
+      function show(i) {
+        at = (i + pages.length) % pages.length;
+        pages.forEach(function (p, k) { p.hidden = k !== at; });
+        segs.forEach(function (s, k) { s.classList.toggle("on", k <= at); });
+        back.disabled = at === 0;
+      }
+      card.style.cursor = "pointer";
+      card.addEventListener("click", function (e) { show(e.target.closest(".tz-nav button") ? at - 1 : at + 1); });
+      show(0);
+    });
   }
   var btn = document.querySelector(".tz-status");
   if (!btn) return;
@@ -1290,37 +1289,43 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
   });
   if (!live.length) return;
   btn.hidden = false;
-  var slides = [], at = 0;
+  var slides = [], at = 0, timer;
   live.forEach(function (c) {
     c.querySelectorAll(".tz-page").forEach(function (p) { slides.push([c, p]); });
   });
-  if (slides.length > 1) live.forEach(function (c) {
-    // نستبدل أزرار البطاقة الواحدة بأزرار تتنقل بين كل التذاكر
+  live.forEach(function (c) {
     c.querySelectorAll(".tz-segs, .tz-nav").forEach(function (el) { el.remove(); });
-    c.insertAdjacentHTML("afterbegin", '<div class="tz-segs" aria-hidden="true">' + "<i></i>".repeat(slides.length) +
-      '</div><div class="tz-nav"><button type="button" data-step="-1">السابق</button><button type="button" data-step="1">التالي</button></div>');
-    c.querySelectorAll(".tz-nav button").forEach(function (b) {
-      b.addEventListener("click", function () { show(at + Number(b.dataset.step)); });
-    });
+    c.insertAdjacentHTML("afterbegin", '<div class="tz-segs tz-timed" aria-hidden="true">' + "<i></i>".repeat(slides.length) +
+      '</div><div class="tz-nav"><button type="button">السابق</button></div>');
   });
   function show(i) {
-    at = Math.max(0, Math.min(slides.length - 1, i));
+    clearTimeout(timer);
+    if (i >= slides.length) { dlg.close(); return; }
+    at = Math.max(0, i);
     var card = slides[at][0];
     live.forEach(function (c) { c.hidden = c !== card; });
     slides.forEach(function (s) { s[1].hidden = s[1] !== slides[at][1]; });
-    card.querySelectorAll(".tz-segs i").forEach(function (s, k) { s.classList.toggle("on", k <= at); });
-    var steps = card.querySelectorAll(".tz-nav button");
-    if (steps.length) { steps[0].disabled = at === 0; steps[1].disabled = at === slides.length - 1; }
+    card.querySelectorAll(".tz-segs i").forEach(function (s, k) {
+      s.className = "";
+      void s.offsetWidth; // يعيد تشغيل شريط الوقت من أوله
+      s.className = k < at ? "on" : k === at ? "run" : "";
+    });
+    card.querySelector(".tz-nav button").disabled = at === 0;
     card.scrollTop = 0;
+    timer = setTimeout(function () { show(at + 1); }, SECONDS * 1000);
   }
   var key = live[live.length - 1].dataset.ts;
   try { if (localStorage.getItem("tz-seen") === key) btn.classList.add("seen"); } catch (e) {}
   btn.addEventListener("click", function () {
-    show(0);
     dlg.showModal();
+    show(0);
     btn.classList.add("seen");
     try { localStorage.setItem("tz-seen", key); } catch (e) {}
   });
-  dlg.querySelector(".tz-close").addEventListener("click", function () { dlg.close(); });
-  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("click", function (e) {
+    if (e.target.closest(".tz-close")) dlg.close();
+    else if (e.target.closest(".tz-nav button")) { if (at > 0) show(at - 1); }
+    else if (!e.target.closest(".tz-nav")) show(at + 1);
+  });
+  dlg.addEventListener("close", function () { clearTimeout(timer); });
 })();
