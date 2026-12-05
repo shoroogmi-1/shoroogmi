@@ -539,6 +539,40 @@ PRIVACY = _sections("privacy")
 TERMS = _sections("terms")
 
 
+# ---------- «تذكرة اليوم»: بطاقة تبقى ٢٤ ساعة في أعلى الرئيسية ثم تنتقل إلى «تذكرة الأمس» ----------
+TZ_COLORS = {"سماوي": "sky", "شمسي": "sun", "أخضر": "green", "وردي": "rose", "بنفسجي": "violet", "رملي": "sand", "ليلي": "night"}
+
+
+def load_tazkira():
+    """ملف لكل تذكرة في content/tazkira/ واسمه وقت نشرها بتوقيت السعودية: 2026-12-05-0900.md"""
+    out = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "content", "tazkira", "*.md")), reverse=True):
+        m = re.match(r"(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})", os.path.basename(f))
+        text = open(f, encoding="utf-8").read().replace("\r\n", "\n").lstrip("\ufeff")
+        if not m or text.count("---\n") < 2:
+            print(f"تنبيه: {f}: تذكرة بصيغة غير معروفة")
+            continue
+        meta = yaml.safe_load(text.split("---\n", 2)[1]) or {}
+        body = str(meta.get("text") or "").strip()
+        if body:
+            out.append({"iso": m.group(1), "ts": f"{m.group(1)}T{m.group(2)}:{m.group(3)}:00+03:00",
+                        "text": html_lib.escape(body).replace("\n", "<br>"),
+                        "source": html_lib.escape(str(meta.get("source") or "").strip()),
+                        "color": TZ_COLORS.get(meta.get("color"), "sky")})
+    return out
+
+
+TAZKIRA = load_tazkira()
+
+
+def tazkira_card(x):
+    src = f'<cite>{x["source"]}</cite>' if x["source"] else ""
+    long = " tz-long" if len(x["text"]) > 220 else ""
+    return (f'<article class="tz-card tz-{x["color"]}{long}" data-ts="{x["ts"]}">'
+            f'<p class="tz-text">{x["text"]}</p>{src}'
+            f'<time datetime="{x["ts"]}">{fmt_date("ar", x["iso"])}</time></article>')
+
+
 def build(lang):
     t = lambda a, e: a if lang == "ar" else e
     L = lambda v: pick(lang, v)
@@ -678,6 +712,22 @@ def build(lang):
       </div>
     </section>
 """
+    if lang == "ar" and TAZKIRA:
+        recent = "".join(tazkira_card(x) for x in TAZKIRA[:5])
+        home = f"""    <section class="tz-bar" aria-label="تذكرة">
+      <button class="tz-status" type="button" hidden><span class="tz-ring"><span aria-hidden="true">🎫</span></span><b>تذكرة اليوم</b></button>
+      <a class="tz-prev" href="tazkira.html">تذكرة الأمس ←</a>
+      <dialog class="tz-dialog"><div class="tz-progress"></div><button class="tz-close" type="button" aria-label="إغلاق">✕</button><div class="tz-today">{recent}</div></dialog>
+    </section>
+""" + home
+        page("ar", "tazkira.html", "tazkira", f"تذكرة الأمس · {me}",
+             page_head("تذكرة", "تذكرة الأمس", "التذاكر السابقة بتاريخ نشرها.") + f"""    <section class="section">
+      <div class="container tz-grid">
+        {"".join(tazkira_card(x) for x in TAZKIRA)}
+      </div>
+      <p class="tz-empty container" hidden>لا توجد تذاكر سابقة بعد.</p>
+    </section>
+""", "تذاكر سابقة من موقع شروق المحمادي.", alt="index.html")
     page(lang, "index.html", "home", me, home,
          t("الموقع الشخصي لشروق المحمادي: جواز سفر، سجل الرحلات، أمتعة السفر، وبرج المراقبة.",
            "The personal website of Shoroog Almehmadi: Passport, Travel Log, Luggage, and Control Tower."),

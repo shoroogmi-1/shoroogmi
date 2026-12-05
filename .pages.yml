@@ -13,6 +13,32 @@ media:
     rename: safe
 
 content:
+  - name: tazkira
+    label: تذكرة اليوم
+    type: collection
+    path: content/tazkira
+    format: yaml-frontmatter
+    filename:
+      template: "{year}-{month}-{day}-{hour}{minute}.md"
+      field: create
+    view:
+      primary: text
+      fields: [text, color]
+    fields:
+      - name: text
+        label: نص التذكرة
+        type: text
+        required: true
+      - name: source
+        label: المصدر (اختياري)
+        type: string
+      - name: color
+        label: لون البطاقة
+        type: select
+        required: true
+        default: "سماوي"
+        options:
+          values: ["سماوي", "شمسي", "أخضر", "وردي", "بنفسجي", "رملي", "ليلي"]
   - name: articles
     label: المقالات
     type: collection

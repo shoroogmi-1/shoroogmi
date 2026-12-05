@@ -1252,3 +1252,35 @@ if (searchForm) {
 }
 
 document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+// ---------- «تذكرة»: تبقى ٢٤ ساعة من وقت نشرها ثم تنتقل إلى «تذكرة الأمس» ----------
+(function () {
+  var DAY = 864e5, now = Date.now();
+  var age = function (c) { return now - Date.parse(c.dataset.ts); };
+  var grid = document.querySelector(".tz-grid");
+  if (grid) {
+    var cards = grid.querySelectorAll(".tz-card"), shown = 0;
+    cards.forEach(function (c) { c.hidden = age(c) < DAY; if (!c.hidden) shown++; });
+    var empty = document.querySelector(".tz-empty");
+    if (empty) empty.hidden = shown > 0;
+  }
+  var btn = document.querySelector(".tz-status");
+  if (!btn) return;
+  var dlg = document.querySelector(".tz-dialog"), current = null;
+  dlg.querySelectorAll(".tz-card").forEach(function (c) {
+    if (!current && age(c) < DAY) current = c; else c.hidden = true;
+  });
+  if (!current) return;
+  btn.hidden = false;
+  var key = current.dataset.ts;
+  try { if (localStorage.getItem("tz-seen") === key) btn.classList.add("seen"); } catch (e) {}
+  btn.addEventListener("click", function () {
+    var left = Math.max(0, Math.min(1, 1 - (Date.now() - Date.parse(key)) / DAY));
+    dlg.style.setProperty("--tz-left", left * 100 + "%");
+    dlg.showModal();
+    btn.classList.add("seen");
+    try { localStorage.setItem("tz-seen", key); } catch (e) {}
+  });
+  dlg.querySelector(".tz-close").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+})();

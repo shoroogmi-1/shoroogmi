@@ -823,3 +823,30 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 @media (max-width: 1080px) { .nav .theme-toggle { order: 3; margin-inline-start: 8px; } .nav .menu-toggle { order: 4; margin-inline-start: 8px; } }
 @media (max-width: 370px) { .nav .logo { font-size: 1.05rem; gap: 7px; } .nav .search-link { margin-inline-start: auto; } }
 @media (max-width: 1080px) { .nav .search-link { margin-inline-end: 0; } }
+
+/* ---------- تذكرة ---------- */
+.tz-bar { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .9rem 1rem .7rem; background: var(--sky-top); }
+.tz-status { display: flex; flex-direction: column; align-items: center; gap: .35rem; background: none; border: 0; cursor: pointer; font: inherit; color: var(--ink); }
+.tz-status[hidden] { display: none; }
+.tz-ring { width: 74px; height: 74px; border-radius: 50%; border: 3px solid var(--sun); padding: 4px; display: block; }
+.tz-ring span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--card); font-size: 1.8rem; }
+.tz-status.seen .tz-ring { border-color: var(--muted); }
+.tz-prev { font-size: .85rem; color: var(--ink); }
+.tz-dialog { border: 0; padding: 0; margin: auto; width: min(92vw, 400px); background: transparent; overflow: visible; }
+.tz-dialog::backdrop { background: rgba(8, 16, 28, .86); }
+.tz-dialog .tz-card { min-height: min(72vh, 620px); max-height: 80vh; overflow-y: auto; }
+.tz-progress { height: 4px; border-radius: 4px; background: rgba(255,255,255,.3); margin-bottom: .6rem; overflow: hidden; }
+.tz-progress::after { content: ""; display: block; height: 100%; width: var(--tz-left, 100%); background: #fff; }
+.tz-close { position: absolute; top: 1.4rem; left: .8rem; z-index: 1; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(0,0,0,.18); color: #fff; font-size: 1rem; cursor: pointer; }
+.tz-card { display: flex; flex-direction: column; justify-content: center; gap: 1rem; text-align: center; padding: 3.5rem 1.5rem 1.5rem; border-radius: 22px; color: #16324f; overflow-wrap: anywhere; }
+.tz-card[hidden] { display: none; }
+.tz-text { margin-block: auto 0; font-size: 1.45rem; line-height: 2; font-family: var(--font-sans); }
+.tz-long .tz-text { font-size: 1.1rem; }
+.tz-card cite { font-style: normal; font-size: .9rem; opacity: .8; }
+.tz-card time { margin-top: auto; font-size: .8rem; opacity: .7; }
+.tz-sky { background: #cdeaf8; } .tz-sun { background: #ffe9a3; } .tz-green { background: #d3ecd9; }
+.tz-rose { background: #f8dce2; } .tz-violet { background: #e4ddf6; } .tz-sand { background: #f1e6d3; }
+.tz-night { background: #1b3654; color: #fff; }
+.tz-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.tz-grid .tz-card { min-height: 300px; padding-top: 1.5rem; }
+.tz-grid .tz-text { font-size: 1.15rem; }
