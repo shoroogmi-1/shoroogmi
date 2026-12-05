@@ -2,12 +2,6 @@
  "updated": "2026-12-05",
  "items": [
   {
-   "slug": "nazariyyat-dharhum",
-   "reads": 4,
-   "likes": 3,
-   "score": 10
-  },
-  {
    "slug": "ya-man-adhabahu",
    "reads": 8,
    "likes": 0,
@@ -57,6 +51,12 @@
   },
   {
    "slug": "tajarubi-maa-sinaat-al-anime",
+   "reads": 3,
+   "likes": 0,
+   "score": 3
+  },
+  {
+   "slug": "taml-in-ashor",
    "reads": 3,
    "likes": 0,
    "score": 3
