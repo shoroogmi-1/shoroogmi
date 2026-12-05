@@ -1424,7 +1424,6 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
         s.className = k < at ? "on" : k === at ? "run" : "";
       });
       card.querySelector(".tz-back").disabled = at === 0;
-      card.querySelector(".tz-when").style.visibility = at > 0 ? "hidden" : ""; // التاريخ على البطاقة الأولى فقط
       fit(slides[at][1]);
       run(SECONDS * 1000);
       requestAnimationFrame(refit);
