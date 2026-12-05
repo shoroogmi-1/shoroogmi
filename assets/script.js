@@ -1325,7 +1325,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     });
     if (!live.length) return false;
     btn.hidden = false;
-    var slides = [], at = 0, timer, left = 0, since = 0, downAt = 0, held = false;
+    var slides = [], from, at = 0, timer, left = 0, since = 0, downAt = 0, held = false;
     live.forEach(function (c) {
       c.querySelectorAll(".tz-page").forEach(function (p) { slides.push([c, p]); });
     });
@@ -1336,7 +1336,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       (gap ? ' stroke-dasharray="' + (360 / n - gap) + " " + gap + '" stroke-dashoffset="' + (-gap / 2) + '"' : "") + ' transform="rotate(-90 54 54)"/></svg>');
     live.forEach(function (c) {
       c.insertAdjacentHTML("afterbegin", '<div class="tz-segs tz-timed" aria-hidden="true">' + "<i></i>".repeat(slides.length) +
-        '</div><div class="tz-nav"><button type="button" class="tz-back">السابق</button></div>' + tzStub(c.dataset.ts));
+        '</div>' + tzStub(c.dataset.ts));
     });
     // يصغّر الخط في النص الطويل حتى تبقى كل البطاقات بالشكل نفسه ولا يُقص شيء
     function fit(page) {
@@ -1348,7 +1348,6 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
         return Math.max(page.scrollHeight, last.bottom - first.top) > page.clientHeight + 1;
       };
       while (over() && size > 12) text.style.fontSize = --size + "px";
-      page.style.touchAction = over() ? "pan-y" : "none";
       page.scrollTop = 0;
     }
     function refit() { if (dlg.open && slides[at]) fit(slides[at][1]); }
@@ -1364,8 +1363,15 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       left = Math.max(0, left - (Date.now() - since));
       dlg.classList.add("tz-paused");
     }
-    function resume() {
+    // وتمرير الإصبع أفقيًا: نحو اليسار للبطاقة السابقة، ونحو اليمين للتالية
+    function resume(e) {
       if (!downAt) return;
+      var dx = e.clientX - from[0], dy = e.clientY - from[1];
+      if (e.type === "pointerup" && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        held = true;
+        show(dx < 0 ? at - 1 : at + 1);
+        return;
+      }
       held = Date.now() - downAt > 250;
       downAt = 0;
       dlg.classList.remove("tz-paused");
@@ -1417,7 +1423,6 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
         void s.offsetWidth; // يعيد تشغيل شريط الوقت من أوله
         s.className = k < at ? "on" : k === at ? "run" : "";
       });
-      card.querySelector(".tz-back").disabled = at === 0;
       fit(slides[at][1]);
       run(SECONDS * 1000);
       requestAnimationFrame(refit);
@@ -1426,8 +1431,9 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     window.addEventListener("resize", refit);
     dlg.addEventListener("pointerdown", function (e) {
       held = false;
-      if (e.button || e.target.closest(".tz-close, .tz-nav, .tz-save, .tz-share")) return;
+      if (e.button || e.target.closest(".tz-close, .tz-save, .tz-share")) return;
       downAt = Date.now();
+      from = [e.clientX, e.clientY];
       pause();
     });
     window.addEventListener("pointerup", resume);
@@ -1448,8 +1454,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
         else if (e.target.closest("a")) setTimeout(function () { unshare(); saved(); }, 300); // بعد أن يبدأ التنزيل
       }
       else if (e.target.closest(".tz-save")) save();
-      else if (e.target.closest(".tz-back")) { if (at > 0) show(at - 1); }
-      else if (!e.target.closest(".tz-nav") && !held) show(at + 1);
+      else if (!held) show(at + 1);
       held = false;
     });
     dlg.addEventListener("close", function () { clearTimeout(timer); var o = dlg.querySelector(".tz-share"); if (o) o.remove(); });
