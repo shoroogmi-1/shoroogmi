@@ -6,6 +6,7 @@ on:
     paths:
       - 'build.py'
       - 'content/**'
+      - 'templates/tazkira-logo.svg'
       - 'tools/**'
       - '.github/workflows/generate-site.yml'
   workflow_dispatch:
