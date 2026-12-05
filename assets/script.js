@@ -1310,7 +1310,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     });
     live.forEach(function (c) {
       c.insertAdjacentHTML("afterbegin", '<div class="tz-segs tz-timed" aria-hidden="true">' + "<i></i>".repeat(slides.length) +
-        '</div><div class="tz-nav"><button type="button" class="tz-back">السابق</button><button type="button" class="tz-save">حفظ كصورة</button></div>');
+        '</div><div class="tz-nav"><button type="button" class="tz-back">السابق</button><button type="button" class="tz-save" aria-label="حفظ كصورة" title="حفظ كصورة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 3h3.6v7.4h3.4L12 16l-5.2-5.6h3.4zM4 15v5h16v-5"/></svg></button></div>');
     });
     // يصغّر الخط في النص الطويل حتى تبقى كل البطاقات بالشكل نفسه ولا يُقص شيء
     function fit(page) {
