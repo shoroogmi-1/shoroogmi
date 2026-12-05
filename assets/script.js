@@ -1267,12 +1267,33 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     return [f("ar-EG", { weekday: "long" }) + " " + hijri + " هـ", f("ar-EG-u-ca-gregory-nu-arab", Object.assign({}, full)) + " م"];
   }
 
+  // خطوط الباركود: عرض كل خط ثم الفراغ بعده بالتناوب
+  var BARS = "31121131221311213112213111322112131122113121311".split("").map(Number);
+  function tzBars(draw) {
+    var total = BARS.reduce(function (a, b) { return a + b; }, 0), at = 0;
+    BARS.forEach(function (w, i) { if (i % 2 === 0) draw(at / total, w / total); at += w; });
+  }
+  function tzStub(ts) {
+    var rects = "";
+    tzBars(function (x, w) { rects += '<rect x="' + (x * 1000) + '" width="' + (w * 1000) + '" height="100"/>'; });
+    return '<div class="tz-stub"><div class="tz-info" dir="ltr"><span><small>FROM</small><b>تذكرة</b></span><span><small>GATE</small><b>shoroogmi.com</b></span></div>' +
+      '<svg class="tz-bars" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">' + rects + '</svg><p class="tz-when">' + tzDates(ts).join(" · ") + "</p></div>";
+  }
+
   // يرسم البطاقة بمقاس الستوري والحالات (١٠٨٠×١٩٢٠) بلونها ونصها، والتاريخ لتذكرة اليوم وحدها
   function tzImage(card, page) {
     var W = 1080, H = 1920, canvas = document.createElement("canvas"), x = canvas.getContext("2d");
     canvas.width = W; canvas.height = H;
     var style = getComputedStyle(card), family = getComputedStyle(page.querySelector(".tz-text")).fontFamily;
-    x.fillStyle = style.backgroundColor; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#0b1626"; x.fillRect(0, 0, W, H);
+    var L = 50, T = 90, R = W - 50, B = H - 90, r = 56, cut = H - 520;
+    x.fillStyle = style.backgroundColor;
+    x.beginPath(); x.moveTo(L + r, T);
+    x.arcTo(R, T, R, B, r); x.arcTo(R, B, L, B, r); x.arcTo(L, B, L, T, r); x.arcTo(L, T, R, T, r); x.fill();
+    x.fillStyle = "#0b1626";
+    [L, R].forEach(function (px) { x.beginPath(); x.arc(px, cut, 44, 0, 7); x.fill(); });
+    x.save(); x.globalAlpha = .35; x.strokeStyle = style.color; x.lineWidth = 4; x.setLineDash([18, 14]);
+    x.beginPath(); x.moveTo(L + 70, cut); x.lineTo(R - 70, cut); x.stroke(); x.restore();
     x.fillStyle = style.color; x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "rtl";
     var parts = Array.prototype.map.call(page.children, function (el) {
       var c = el.cloneNode(true);
@@ -1287,25 +1308,31 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
         var line = "";
         p.split(/\s+/).forEach(function (w) {
           var next = line ? line + " " + w : w;
-          if (line && x.measureText(next).width > W - 160) { lines.push(line); line = w; }
+          if (line && x.measureText(next).width > W - 230) { lines.push(line); line = w; }
           else line = next;
         });
         lines.push(line);
       });
     };
     wrap();
-    while (lines.length * size * 1.9 > 1360 && size > 24) { size -= 2; wrap(); }
-    var step = size * 1.9, y = H / 2 - (lines.length - 1) * step / 2;
+    while (lines.length * size * 1.9 > 1160 && size > 24) { size -= 2; wrap(); }
+    var step = size * 1.9, y = (T + cut) / 2 - (lines.length - 1) * step / 2;
     lines.forEach(function (l, i) { x.fillText(l, W / 2, y + i * step); });
-    x.globalAlpha = .7;
-    x.font = "400 34px " + family;
-    if (card.closest(".tz-bar")) {
-      var dates = tzDates(card.dataset.ts);
-      x.fillText(dates[0], W / 2, H - 220);
-      x.fillText(dates[1], W / 2, H - 170);
-    }
+    // القسم السفلي: FROM وGATE ثم الباركود، والتاريخ تحته لتذكرة اليوم وحدها
     x.direction = "ltr";
-    x.fillText("shoroogmi.com", W / 2, H - 110);
+    [["FROM", "تذكرة", W * .3], ["GATE", "shoroogmi.com", W * .68]].forEach(function (c) {
+      x.globalAlpha = .6; x.font = "500 28px " + family; x.fillText(c[0], c[2], cut + 85);
+      x.globalAlpha = 1; x.font = "700 42px " + family; x.fillText(c[1], c[2], cut + 140);
+    });
+    x.fillStyle = card.classList.contains("tz-night") ? "#fff" : "#111";
+    var today = !!card.closest(".tz-bar");
+    tzBars(function (at, w) { x.fillRect(200 + at * 680, cut + (today ? 200 : 220), w * 680, today ? 105 : 140); });
+    if (today) {
+      var dates = tzDates(card.dataset.ts);
+      x.fillStyle = style.color; x.direction = "rtl"; x.globalAlpha = .85; x.font = "400 34px " + family;
+      x.fillText(dates[0], W / 2, cut + 348);
+      x.fillText(dates[1], W / 2, cut + 394);
+    }
     return canvas.toDataURL("image/png");
   }
 
@@ -1323,7 +1350,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     });
     live.forEach(function (c) {
       c.insertAdjacentHTML("afterbegin", '<div class="tz-segs tz-timed" aria-hidden="true">' + "<i></i>".repeat(slides.length) +
-        '</div><div class="tz-nav"><button type="button" class="tz-back">السابق</button><button type="button" class="tz-save" aria-label="حفظ كصورة" title="حفظ كصورة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 3h3.6v7.4h3.4L12 16l-5.2-5.6h3.4zM4 15v5h16v-5"/></svg></button></div>');
+        '</div><div class="tz-nav"><button type="button" class="tz-back">السابق</button><button type="button" class="tz-save" title="حفظ كصورة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 3h3.6v7.4h3.4L12 16l-5.2-5.6h3.4zM4 15v5h16v-5"/></svg><span>اقتطع تذكرة!</span></button></div>' + tzStub(c.dataset.ts));
     });
     // يصغّر الخط في النص الطويل حتى تبقى كل البطاقات بالشكل نفسه ولا يُقص شيء
     function fit(page) {
@@ -1398,7 +1425,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
         s.className = k < at ? "on" : k === at ? "run" : "";
       });
       card.querySelector(".tz-back").disabled = at === 0;
-      card.querySelector("time").hidden = at > 0; // التاريخ على البطاقة الأولى فقط
+      card.querySelector(".tz-when").style.visibility = at > 0 ? "hidden" : ""; // التاريخ على البطاقة الأولى فقط
       fit(slides[at][1]);
       run(SECONDS * 1000);
       requestAnimationFrame(refit);

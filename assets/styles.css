@@ -895,3 +895,24 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 .tz-share a, .tz-share button { font: inherit; font-size: .9rem; color: #fff; background: rgba(255,255,255,.16); border: 0; border-radius: 99px; padding: .35rem 1.3rem; text-decoration: none; cursor: pointer; }
 .tz-nav .tz-save { display: grid; place-items: center; padding: .4rem 1.1rem; }
 .tz-save svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+/* البطاقة على شكل تذكرة: فتحتان جانبيتان وخط تثقيب فوق الأزرار */
+.tz-dialog .tz-card { --cut: 6.2rem; position: relative;
+  -webkit-mask: radial-gradient(circle at 0 calc(100% - var(--cut)), transparent 16px, #000 17px) left / 51% 100% no-repeat, radial-gradient(circle at 100% calc(100% - var(--cut)), transparent 16px, #000 17px) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle at 0 calc(100% - var(--cut)), transparent 16px, #000 17px) left / 51% 100% no-repeat, radial-gradient(circle at 100% calc(100% - var(--cut)), transparent 16px, #000 17px) right / 51% 100% no-repeat; }
+.tz-dialog .tz-card::after { content: ""; position: absolute; left: 26px; right: 26px; bottom: calc(var(--cut) - 1px); border-top: 2px dashed currentColor; opacity: .35; }
+.tz-dialog .tz-nav { margin-top: 1rem; height: 2.5rem; }
+.tz-dialog .tz-card time { height: 1.3rem; line-height: 1.3rem; }
+.tz-dialog .tz-card time[hidden] { display: block; visibility: hidden; }
+.tz-dialog .tz-card { --cut: 7.5rem; padding-bottom: .7rem; gap: .6rem; }
+.tz-dialog .tz-segs { margin-bottom: 2.6rem; }
+.tz-dialog .tz-nav { margin-top: 0; }
+.tz-dialog .tz-card time, .tz-dialog .tz-card time[hidden] { display: none; }
+.tz-stub { order: 4; flex: none; height: 6.2rem; margin-top: .7rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.tz-info { display: flex; justify-content: space-around; align-self: stretch; line-height: 1.15; }
+.tz-info span { display: flex; flex-direction: column; }
+.tz-info small { font-size: .6rem; letter-spacing: .12em; opacity: .65; }
+.tz-info b { font-size: .85rem; }
+.tz-bars { width: 72%; height: 2rem; fill: #111; direction: ltr; }
+.tz-night .tz-bars { fill: #fff; }
+.tz-when { margin: 0; font-size: .68rem; line-height: 1.3; opacity: .85; white-space: nowrap; }
+.tz-nav .tz-save { display: flex; align-items: center; gap: .4rem; }
