@@ -1258,6 +1258,44 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
   var DAY = 864e5, SECONDS = 10, now = Date.now();
   var age = function (c) { return now - Date.parse(c.dataset.ts); };
 
+  // يرسم البطاقة بمقاس الستوري والحالات (١٠٨٠×١٩٢٠) بلونها ونصها وتاريخها
+  function tzImage(card, page) {
+    var W = 1080, H = 1920, canvas = document.createElement("canvas"), x = canvas.getContext("2d");
+    canvas.width = W; canvas.height = H;
+    var style = getComputedStyle(card), family = getComputedStyle(page.querySelector(".tz-text")).fontFamily;
+    x.fillStyle = style.backgroundColor; x.fillRect(0, 0, W, H);
+    x.fillStyle = style.color; x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "rtl";
+    var parts = Array.prototype.map.call(page.children, function (el) {
+      var c = el.cloneNode(true);
+      c.querySelectorAll("br").forEach(function (b) { b.replaceWith("\n"); });
+      return c.textContent;
+    }).join("\n\n").split("\n");
+    var size = 64, lines;
+    var wrap = function () {
+      x.font = "400 " + size + "px " + family;
+      lines = [];
+      parts.forEach(function (p) {
+        var line = "";
+        p.split(/\s+/).forEach(function (w) {
+          var next = line ? line + " " + w : w;
+          if (line && x.measureText(next).width > W - 160) { lines.push(line); line = w; }
+          else line = next;
+        });
+        lines.push(line);
+      });
+    };
+    wrap();
+    while (lines.length * size * 1.9 > 1420 && size > 24) { size -= 2; wrap(); }
+    var step = size * 1.9, y = H / 2 - (lines.length - 1) * step / 2;
+    lines.forEach(function (l, i) { x.fillText(l, W / 2, y + i * step); });
+    x.globalAlpha = .7;
+    x.font = "400 34px " + family;
+    x.fillText(card.querySelector("time").textContent, W / 2, H - 170);
+    x.direction = "ltr";
+    x.fillText("shoroogmi.com", W / 2, H - 110);
+    return canvas.toDataURL("image/png");
+  }
+
   // دائرة تفتح بطاقاتها متتابعة كحالات الواتساب: الأقدم أولًا، و١٠ ثوانٍ لكل بطاقة
   function player(btn, dlg, wanted) {
     var live = [];
@@ -1272,7 +1310,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     });
     live.forEach(function (c) {
       c.insertAdjacentHTML("afterbegin", '<div class="tz-segs tz-timed" aria-hidden="true">' + "<i></i>".repeat(slides.length) +
-        '</div><div class="tz-nav"><button type="button">السابق</button></div>');
+        '</div><div class="tz-nav"><button type="button" class="tz-back">السابق</button><button type="button" class="tz-save">حفظ كصورة</button></div>');
     });
     // يصغّر الخط في النص الطويل حتى تبقى كل البطاقات بالشكل نفسه ولا يُقص شيء
     function fit(page) {
@@ -1307,7 +1345,32 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       dlg.classList.remove("tz-paused");
       if (dlg.open) run(left);
     }
+    // حفظ البطاقة المعروضة صورةً: نافذة المشاركة في الجوال، وإلا تُعرض الصورة لحفظها بالضغط المطوّل
+    function unshare() {
+      var o = dlg.querySelector(".tz-share");
+      if (o) o.remove();
+      if (dlg.open) { dlg.classList.remove("tz-paused"); run(left); }
+    }
+    function preview(url) {
+      dlg.insertAdjacentHTML("beforeend", '<div class="tz-share"><img alt="صورة التذكرة"><p>اضغط مطولًا على الصورة لحفظها</p><a download="tazkira.png">تنزيل</a><button type="button">رجوع</button></div>');
+      var o = dlg.querySelector(".tz-share");
+      o.querySelector("img").src = o.querySelector("a").href = url;
+    }
+    function save() {
+      var url = tzImage(slides[at][0], slides[at][1]), file = null;
+      pause();
+      try {
+        var bin = atob(url.split(",")[1]), buf = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+        file = new File([buf], "tazkira.png", { type: "image/png" });
+      } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).then(unshare, function (e) { if (e.name === "AbortError") unshare(); else preview(url); });
+      } else preview(url);
+    }
     function show(i) {
+      var old = dlg.querySelector(".tz-share");
+      if (old) old.remove();
       clearTimeout(timer);
       downAt = 0;
       dlg.classList.remove("tz-paused");
@@ -1321,7 +1384,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
         void s.offsetWidth; // يعيد تشغيل شريط الوقت من أوله
         s.className = k < at ? "on" : k === at ? "run" : "";
       });
-      card.querySelector(".tz-nav button").disabled = at === 0;
+      card.querySelector(".tz-back").disabled = at === 0;
       card.querySelector("time").hidden = at > 0; // التاريخ على البطاقة الأولى فقط
       fit(slides[at][1]);
       run(SECONDS * 1000);
@@ -1331,13 +1394,13 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     window.addEventListener("resize", refit);
     dlg.addEventListener("pointerdown", function (e) {
       held = false;
-      if (e.button || e.target.closest(".tz-close, .tz-nav")) return;
+      if (e.button || e.target.closest(".tz-close, .tz-nav, .tz-share")) return;
       downAt = Date.now();
       pause();
     });
     window.addEventListener("pointerup", resume);
     window.addEventListener("pointercancel", resume);
-    dlg.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    dlg.addEventListener("contextmenu", function (e) { if (e.target.tagName !== "IMG") e.preventDefault(); });
     var key = live[live.length - 1].dataset.ts;
     try { if (localStorage.getItem("tz-seen-" + key)) btn.classList.add("seen"); } catch (e) {}
     btn.addEventListener("click", function () {
@@ -1348,11 +1411,13 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     });
     dlg.addEventListener("click", function (e) {
       if (e.target.closest(".tz-close")) dlg.close();
-      else if (e.target.closest(".tz-nav button")) { if (at > 0) show(at - 1); }
+      else if (e.target.closest(".tz-share")) { if (e.target.closest("button")) unshare(); }
+      else if (e.target.closest(".tz-save")) save();
+      else if (e.target.closest(".tz-back")) { if (at > 0) show(at - 1); }
       else if (!e.target.closest(".tz-nav") && !held) show(at + 1);
       held = false;
     });
-    dlg.addEventListener("close", function () { clearTimeout(timer); });
+    dlg.addEventListener("close", function () { clearTimeout(timer); var o = dlg.querySelector(".tz-share"); if (o) o.remove(); });
     return true;
   }
 
