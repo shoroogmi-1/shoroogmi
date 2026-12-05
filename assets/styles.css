@@ -867,3 +867,16 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 .tz-timed i.on { opacity: 1; background: currentColor; }
 .tz-timed i.run::after { content: ""; position: absolute; inset: 0; background: currentColor; transform-origin: right; animation: tz-fill 10s linear forwards; }
 @keyframes tz-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* كل بطاقات «تذكرة اليوم» بمقاس وترتيب واحد: الشريط أعلى، النص في الوسط، السابق أسفل */
+.tz-dialog .tz-card { height: min(78vh, 620px); height: min(82dvh, 620px); min-height: 0; max-height: none; overflow: hidden; justify-content: flex-start; gap: .8rem; padding: 1.1rem 1.4rem 1rem; }
+.tz-dialog .tz-segs { margin: 0 0 3rem; flex: none; }
+.tz-dialog .tz-close { top: 2rem; }
+.tz-dialog .tz-page { flex: 1; min-height: 0; margin: 0; overflow-y: auto; justify-content: safe center; }
+.tz-dialog .tz-page[hidden] { display: none; }
+.tz-dialog .tz-page > * { flex: none; }
+.tz-dialog .tz-text { line-height: 1.85; }
+.tz-dialog .tz-nav, .tz-dialog .tz-card time { flex: none; }
+.tz-hint { position: fixed; z-index: 60; bottom: calc(.8rem + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 1.6rem); display: flex; align-items: center; gap: .5rem; padding: .55rem .6rem .55rem 1rem; padding-inline: 1rem .5rem; border-radius: 99px; background: var(--card); color: var(--ink); border: 2px solid var(--sun); box-shadow: var(--shadow); font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; font-size: .88rem; }
+.tz-hint a { color: inherit; text-decoration: none; font-weight: 500; }
+.tz-hint button { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 0; background: var(--bg-alt); color: inherit; cursor: pointer; }

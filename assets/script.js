@@ -1300,6 +1300,14 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     c.insertAdjacentHTML("afterbegin", '<div class="tz-segs tz-timed" aria-hidden="true">' + "<i></i>".repeat(slides.length) +
       '</div><div class="tz-nav"><button type="button">السابق</button></div>');
   });
+  // يصغّر الخط في النص الطويل حتى تبقى كل البطاقات بالشكل نفسه ولا يُقص شيء
+  function fit(page) {
+    var text = page.querySelector(".tz-text");
+    text.style.fontSize = "";
+    var size = parseFloat(getComputedStyle(text).fontSize);
+    while (page.scrollHeight > page.clientHeight + 1 && size > 12) text.style.fontSize = --size + "px";
+    page.scrollTop = 0;
+  }
   function show(i) {
     clearTimeout(timer);
     if (i >= slides.length) { dlg.close(); return; }
@@ -1314,7 +1322,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     });
     card.querySelector(".tz-nav button").disabled = at === 0;
     card.querySelector("time").hidden = at > 0; // التاريخ على البطاقة الأولى فقط
-    card.scrollTop = 0;
+    fit(slides[at][1]);
     timer = setTimeout(function () { show(at + 1); }, SECONDS * 1000);
   }
   var key = live[live.length - 1].dataset.ts;
@@ -1331,4 +1339,23 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     else if (!e.target.closest(".tz-nav")) show(at + 1);
   });
   dlg.addEventListener("close", function () { clearTimeout(timer); });
+  btn.tzOpen = true;
+  if (location.hash === "#tazkira") btn.click();
+})();
+
+// ---------- تلميحة التعريف بميزة «تذكرة»: في كل صفحات الموقع العربية لمدة شهرين ----------
+(function () {
+  if (document.documentElement.lang !== "ar" || Date.now() >= Date.parse("2027-02-05T00:00:00+03:00")) return;
+  try { if (localStorage.getItem("tz-hint-off")) return; } catch (e) {}
+  var box = document.createElement("aside");
+  box.className = "tz-hint";
+  box.innerHTML = '<a href="/#tazkira">🎫 جديد: «تذكرة» اليوم، تبقى ٢٤ ساعة فقط!</a><button type="button" aria-label="إغلاق التلميحة">✕</button>';
+  document.body.appendChild(box);
+  function off() { box.remove(); try { localStorage.setItem("tz-hint-off", "1"); } catch (e) {} }
+  box.querySelector("button").addEventListener("click", off);
+  box.querySelector("a").addEventListener("click", function (e) {
+    var btn = document.querySelector(".tz-status");
+    off();
+    if (btn && btn.tzOpen) { e.preventDefault(); btn.click(); }
+  });
 })();
