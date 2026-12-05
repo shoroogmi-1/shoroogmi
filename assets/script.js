@@ -1286,7 +1286,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     canvas.width = W; canvas.height = H;
     var style = getComputedStyle(card), family = getComputedStyle(page.querySelector(".tz-text")).fontFamily;
     x.fillStyle = "#0b1626"; x.fillRect(0, 0, W, H);
-    var L = 50, T = 90, R = W - 50, B = H - 90, r = 56, cut = H - 520;
+    var L = 50, T = 90, R = W - 50, B = H - 90, r = 56, cut = H - 400;
     x.fillStyle = style.backgroundColor;
     x.beginPath(); x.moveTo(L + r, T);
     x.arcTo(R, T, R, B, r); x.arcTo(R, B, L, B, r); x.arcTo(L, B, L, T, r); x.arcTo(L, T, R, T, r); x.fill();
@@ -1300,7 +1300,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       c.querySelectorAll("br").forEach(function (b) { b.replaceWith("\n"); });
       return c.textContent;
     }).join("\n\n").split("\n");
-    var size = 64, lines;
+    var size = 80, lines;
     var wrap = function () {
       x.font = "400 " + size + "px " + family;
       lines = [];
@@ -1315,23 +1315,23 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       });
     };
     wrap();
-    while (lines.length * size * 1.9 > 1160 && size > 24) { size -= 2; wrap(); }
+    while (lines.length * size * 1.9 > 1320 && size > 24) { size -= 2; wrap(); }
     var step = size * 1.9, y = (T + cut) / 2 - (lines.length - 1) * step / 2;
     lines.forEach(function (l, i) { x.fillText(l, W / 2, y + i * step); });
     // القسم السفلي: FROM ثم رمز QR ثم GATE، والتاريخ تحتها
     x.direction = "ltr";
-    var n = QR.length, cell = 8, side = n * cell, top = cut + 75;
+    var n = QR.length, cell = 6, side = n * cell, top = cut + 60;
     [["FROM", "تذكرة", 235], ["GATE", "shoroogmi.com", W - 255]].forEach(function (c) {
-      x.globalAlpha = .6; x.font = "500 28px " + family; x.fillText(c[0], c[2], top + side / 2 - 28);
-      x.globalAlpha = 1; x.font = "700 36px " + family; x.fillText(c[1], c[2], top + side / 2 + 25);
+      x.globalAlpha = .6; x.font = "500 24px " + family; x.fillText(c[0], c[2], top + side / 2 - 28);
+      x.globalAlpha = 1; x.font = "700 31px " + family; x.fillText(c[1], c[2], top + side / 2 + 25);
     });
-    x.fillStyle = "#fff"; x.fillRect((W - side) / 2 - 20, top - 20, side + 40, side + 40);
+    x.fillStyle = "#fff"; x.fillRect((W - side) / 2 - 14, top - 14, side + 28, side + 28);
     x.fillStyle = "#111";
     tzQr(function (qx, qy) { x.fillRect((W - side) / 2 + qx * cell, top + qy * cell, cell, cell); });
     var dates = tzDates(card.dataset.ts);
-    x.fillStyle = style.color; x.direction = "rtl"; x.globalAlpha = .85; x.font = "400 34px " + family;
-    x.fillText(dates[0], W / 2, cut + 348);
-    x.fillText(dates[1], W / 2, cut + 394);
+    x.fillStyle = style.color; x.direction = "rtl"; x.globalAlpha = .85; x.font = "400 28px " + family;
+    x.fillText(dates[0], W / 2, cut + 246);
+    x.fillText(dates[1], W / 2, cut + 282);
     return canvas.toDataURL("image/png");
   }
 
