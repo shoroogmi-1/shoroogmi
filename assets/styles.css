@@ -924,3 +924,9 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 .tz-arcs { position: absolute; top: -3px; left: -3px; width: 108px; height: 108px; fill: none; stroke: var(--sun); stroke-width: 3; pointer-events: none; }
 .tz-status.seen .tz-arcs { stroke: var(--muted); }
 .tz-home { color: inherit; text-decoration: none; display: inline-block; padding: .35rem 0; }
+
+/* أسفل التذكرة: الموقع والتاريخ فقط، والخط المتقطع منخفض ليتسع النص */
+.tz-dialog .tz-card { --cut: 3.55rem; padding-bottom: .55rem; }
+.tz-stub { height: 2.2rem; margin-top: .45rem; justify-content: center; gap: .15rem; }
+.tz-site { font-size: .78rem; line-height: 1.2; }
+.tz-when { font-size: .66rem; }
