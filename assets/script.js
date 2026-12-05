@@ -1268,7 +1268,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
   }
 
   function tzStub(ts) {
-    return '<div class="tz-stub"><b class="tz-site" dir="ltr">shoroogmi.com</b><p class="tz-when">' + tzDates(ts).join(" · ") + "</p></div>";
+    return '<div class="tz-stub"><button type="button" class="tz-save" title="حفظ كصورة" aria-label="اقتطع التذكرة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 3h3.6v7.4h3.4L12 16l-5.2-5.6h3.4zM4 15v5h16v-5"/></svg></button><b class="tz-site" dir="ltr">shoroogmi.com</b><p class="tz-when">' + tzDates(ts).join(" · ") + "</p></div>";
   }
 
   // يرسم البطاقة بمقاس الستوري والحالات (١٠٨٠×١٩٢٠) بلونها ونصها، واليوم والتاريخ
@@ -1336,7 +1336,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       (gap ? ' stroke-dasharray="' + (360 / n - gap) + " " + gap + '" stroke-dashoffset="' + (-gap / 2) + '"' : "") + ' transform="rotate(-90 54 54)"/></svg>');
     live.forEach(function (c) {
       c.insertAdjacentHTML("afterbegin", '<div class="tz-segs tz-timed" aria-hidden="true">' + "<i></i>".repeat(slides.length) +
-        '</div><div class="tz-nav"><button type="button" class="tz-back">السابق</button><button type="button" class="tz-save" title="حفظ كصورة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 3h3.6v7.4h3.4L12 16l-5.2-5.6h3.4zM4 15v5h16v-5"/></svg><span>اقتطع تذكرة!</span></button></div>' + tzStub(c.dataset.ts));
+        '</div><div class="tz-nav"><button type="button" class="tz-back">السابق</button></div>' + tzStub(c.dataset.ts));
     });
     // يصغّر الخط في النص الطويل حتى تبقى كل البطاقات بالشكل نفسه ولا يُقص شيء
     function fit(page) {
@@ -1377,6 +1377,13 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       if (o) o.remove();
       if (dlg.open) { dlg.classList.remove("tz-paused"); run(left); }
     }
+    function saved() {
+      var old = dlg.querySelector(".tz-toast");
+      if (old) old.remove();
+      dlg.insertAdjacentHTML("beforeend", '<p class="tz-toast" role="status">تم اقتطاع التذكرة!</p>');
+      var t = dlg.querySelector(".tz-toast");
+      setTimeout(function () { t.remove(); }, 2500);
+    }
     function preview(url) {
       dlg.insertAdjacentHTML("beforeend", '<div class="tz-share"><img alt="صورة التذكرة"><p>اضغط مطولًا على الصورة لحفظها</p><a download="tazkira.png">تنزيل</a><button type="button">رجوع</button></div>');
       var o = dlg.querySelector(".tz-share");
@@ -1391,7 +1398,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
         file = new File([buf], "tazkira.png", { type: "image/png" });
       } catch (e) {}
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file] }).then(unshare, function (e) { if (e.name === "AbortError") unshare(); else preview(url); });
+        navigator.share({ files: [file] }).then(function () { unshare(); saved(); }, function (e) { if (e.name === "AbortError") unshare(); else preview(url); });
       } else preview(url);
     }
     function show(i) {
@@ -1419,7 +1426,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     window.addEventListener("resize", refit);
     dlg.addEventListener("pointerdown", function (e) {
       held = false;
-      if (e.button || e.target.closest(".tz-close, .tz-nav, .tz-share")) return;
+      if (e.button || e.target.closest(".tz-close, .tz-nav, .tz-save, .tz-share")) return;
       downAt = Date.now();
       pause();
     });
@@ -1436,7 +1443,10 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     });
     dlg.addEventListener("click", function (e) {
       if (e.target.closest(".tz-close")) dlg.close();
-      else if (e.target.closest(".tz-share")) { if (e.target.closest("button")) unshare(); }
+      else if (e.target.closest(".tz-share")) {
+        if (e.target.closest("button")) unshare();
+        else if (e.target.closest("a")) setTimeout(function () { unshare(); saved(); }, 300); // بعد أن يبدأ التنزيل
+      }
       else if (e.target.closest(".tz-save")) save();
       else if (e.target.closest(".tz-back")) { if (at > 0) show(at - 1); }
       else if (!e.target.closest(".tz-nav") && !held) show(at + 1);
