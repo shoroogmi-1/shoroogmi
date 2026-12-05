@@ -1282,15 +1282,41 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
   }
   var btn = document.querySelector(".tz-status");
   if (!btn) return;
-  var dlg = document.querySelector(".tz-dialog"), current = null;
+  var dlg = document.querySelector(".tz-dialog");
+  // كل تذاكر آخر ٢٤ ساعة تُعرض متتابعة: الأقدم أولًا كحالات الواتساب
+  var live = [];
   dlg.querySelectorAll(".tz-card").forEach(function (c) {
-    if (!current && age(c) < DAY) current = c; else c.hidden = true;
+    if (age(c) < DAY) live.unshift(c); else c.hidden = true;
   });
-  if (!current) return;
+  if (!live.length) return;
   btn.hidden = false;
-  var key = current.dataset.ts;
+  var slides = [], at = 0;
+  live.forEach(function (c) {
+    c.querySelectorAll(".tz-page").forEach(function (p) { slides.push([c, p]); });
+  });
+  if (slides.length > 1) live.forEach(function (c) {
+    // نستبدل أزرار البطاقة الواحدة بأزرار تتنقل بين كل التذاكر
+    c.querySelectorAll(".tz-segs, .tz-nav").forEach(function (el) { el.remove(); });
+    c.insertAdjacentHTML("afterbegin", '<div class="tz-segs" aria-hidden="true">' + "<i></i>".repeat(slides.length) +
+      '</div><div class="tz-nav"><button type="button" data-step="-1">السابق</button><button type="button" data-step="1">التالي</button></div>');
+    c.querySelectorAll(".tz-nav button").forEach(function (b) {
+      b.addEventListener("click", function () { show(at + Number(b.dataset.step)); });
+    });
+  });
+  function show(i) {
+    at = Math.max(0, Math.min(slides.length - 1, i));
+    var card = slides[at][0];
+    live.forEach(function (c) { c.hidden = c !== card; });
+    slides.forEach(function (s) { s[1].hidden = s[1] !== slides[at][1]; });
+    card.querySelectorAll(".tz-segs i").forEach(function (s, k) { s.classList.toggle("on", k <= at); });
+    var steps = card.querySelectorAll(".tz-nav button");
+    if (steps.length) { steps[0].disabled = at === 0; steps[1].disabled = at === slides.length - 1; }
+    card.scrollTop = 0;
+  }
+  var key = live[live.length - 1].dataset.ts;
   try { if (localStorage.getItem("tz-seen") === key) btn.classList.add("seen"); } catch (e) {}
   btn.addEventListener("click", function () {
+    show(0);
     dlg.showModal();
     btn.classList.add("seen");
     try { localStorage.setItem("tz-seen", key); } catch (e) {}

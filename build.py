@@ -766,7 +766,7 @@ def build(lang):
     </section>
 """
     if lang == "ar" and TAZKIRA:
-        recent = "".join(tazkira_card(x) for x in TAZKIRA[:5])
+        recent = "".join(tazkira_card(x) for x in TAZKIRA[:30])
         home = f"""    <section class="tz-bar" aria-label="تذكرة">
       <button class="tz-status" type="button" hidden><span class="tz-ring"><span aria-hidden="true">🎫</span></span><b>تذكرة اليوم</b></button>
       <a class="tz-prev" href="tazkira.html">تذكرة الأمس ←</a>
