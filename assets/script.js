@@ -1257,104 +1257,94 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
 (function () {
   var DAY = 864e5, SECONDS = 10, now = Date.now();
   var age = function (c) { return now - Date.parse(c.dataset.ts); };
-  var grid = document.querySelector(".tz-grid");
-  if (grid) {
-    var cards = grid.querySelectorAll(".tz-card"), shown = 0;
-    cards.forEach(function (c) { c.hidden = age(c) < DAY; if (!c.hidden) shown++; });
-    var empty = document.querySelector(".tz-empty");
-    if (empty) empty.hidden = shown > 0;
-    // التذكرة الطويلة في الأرشيف: الضغط في أي مكان ينقل للتالي (ثم يعود للأولى)، بلا مؤقت
-    cards.forEach(function (card) {
-      var pages = card.querySelectorAll(".tz-page"), segs = card.querySelectorAll(".tz-segs i");
-      var back = card.querySelector(".tz-nav button"), at = 0;
-      var date = card.querySelector("time"), noDate = date.hidden;
-      if (pages.length < 2) return;
-      function show(i) {
-        at = (i + pages.length) % pages.length;
-        pages.forEach(function (p, k) { p.hidden = k !== at; });
-        segs.forEach(function (s, k) { s.classList.toggle("on", k <= at); });
-        back.disabled = at === 0;
-        date.hidden = noDate || at > 0; // التاريخ على البطاقة الأولى فقط
-      }
-      card.style.cursor = "pointer";
-      card.addEventListener("click", function (e) { show(e.target.closest(".tz-nav button") ? at - 1 : at + 1); });
+
+  // دائرة تفتح بطاقاتها متتابعة كحالات الواتساب: الأقدم أولًا، و١٠ ثوانٍ لكل بطاقة
+  function player(btn, dlg, wanted) {
+    var live = [];
+    dlg.querySelectorAll(".tz-card").forEach(function (c) {
+      if (wanted(c)) live.unshift(c); else c.hidden = true;
+    });
+    if (!live.length) return false;
+    btn.hidden = false;
+    var slides = [], at = 0, timer;
+    live.forEach(function (c) {
+      c.querySelectorAll(".tz-page").forEach(function (p) { slides.push([c, p]); });
+    });
+    live.forEach(function (c) {
+      c.insertAdjacentHTML("afterbegin", '<div class="tz-segs tz-timed" aria-hidden="true">' + "<i></i>".repeat(slides.length) +
+        '</div><div class="tz-nav"><button type="button">السابق</button></div>');
+    });
+    // يصغّر الخط في النص الطويل حتى تبقى كل البطاقات بالشكل نفسه ولا يُقص شيء
+    function fit(page) {
+      var text = page.querySelector(".tz-text");
+      text.style.fontSize = "";
+      var size = parseFloat(getComputedStyle(text).fontSize);
+      while (page.scrollHeight > page.clientHeight + 1 && size > 12) text.style.fontSize = --size + "px";
+      page.scrollTop = 0;
+    }
+    function show(i) {
+      clearTimeout(timer);
+      if (i >= slides.length) { dlg.close(); return; }
+      at = Math.max(0, i);
+      var card = slides[at][0];
+      live.forEach(function (c) { c.hidden = c !== card; });
+      slides.forEach(function (s) { s[1].hidden = s[1] !== slides[at][1]; });
+      card.querySelectorAll(".tz-segs i").forEach(function (s, k) {
+        s.className = "";
+        void s.offsetWidth; // يعيد تشغيل شريط الوقت من أوله
+        s.className = k < at ? "on" : k === at ? "run" : "";
+      });
+      card.querySelector(".tz-nav button").disabled = at === 0;
+      card.querySelector("time").hidden = at > 0; // التاريخ على البطاقة الأولى فقط
+      fit(slides[at][1]);
+      timer = setTimeout(function () { show(at + 1); }, SECONDS * 1000);
+    }
+    var key = live[live.length - 1].dataset.ts;
+    try { if (localStorage.getItem("tz-seen-" + key)) btn.classList.add("seen"); } catch (e) {}
+    btn.addEventListener("click", function () {
+      dlg.showModal();
       show(0);
+      btn.classList.add("seen");
+      try { localStorage.setItem("tz-seen-" + key, "1"); } catch (e) {}
     });
-  }
-  var btn = document.querySelector(".tz-status");
-  if (!btn) return;
-  var dlg = document.querySelector(".tz-dialog");
-  // كل تذاكر آخر ٢٤ ساعة تُعرض متتابعة: الأقدم أولًا كحالات الواتساب
-  var live = [];
-  dlg.querySelectorAll(".tz-card").forEach(function (c) {
-    if (age(c) < DAY) live.unshift(c); else c.hidden = true;
-  });
-  if (!live.length) return;
-  btn.hidden = false;
-  var slides = [], at = 0, timer;
-  live.forEach(function (c) {
-    c.querySelectorAll(".tz-page").forEach(function (p) { slides.push([c, p]); });
-  });
-  live.forEach(function (c) {
-    c.querySelectorAll(".tz-segs, .tz-nav").forEach(function (el) { el.remove(); });
-    c.insertAdjacentHTML("afterbegin", '<div class="tz-segs tz-timed" aria-hidden="true">' + "<i></i>".repeat(slides.length) +
-      '</div><div class="tz-nav"><button type="button">السابق</button></div>');
-  });
-  // يصغّر الخط في النص الطويل حتى تبقى كل البطاقات بالشكل نفسه ولا يُقص شيء
-  function fit(page) {
-    var text = page.querySelector(".tz-text");
-    text.style.fontSize = "";
-    var size = parseFloat(getComputedStyle(text).fontSize);
-    while (page.scrollHeight > page.clientHeight + 1 && size > 12) text.style.fontSize = --size + "px";
-    page.scrollTop = 0;
-  }
-  function show(i) {
-    clearTimeout(timer);
-    if (i >= slides.length) { dlg.close(); return; }
-    at = Math.max(0, i);
-    var card = slides[at][0];
-    live.forEach(function (c) { c.hidden = c !== card; });
-    slides.forEach(function (s) { s[1].hidden = s[1] !== slides[at][1]; });
-    card.querySelectorAll(".tz-segs i").forEach(function (s, k) {
-      s.className = "";
-      void s.offsetWidth; // يعيد تشغيل شريط الوقت من أوله
-      s.className = k < at ? "on" : k === at ? "run" : "";
+    dlg.addEventListener("click", function (e) {
+      if (e.target.closest(".tz-close")) dlg.close();
+      else if (e.target.closest(".tz-nav button")) { if (at > 0) show(at - 1); }
+      else if (!e.target.closest(".tz-nav")) show(at + 1);
     });
-    card.querySelector(".tz-nav button").disabled = at === 0;
-    card.querySelector("time").hidden = at > 0; // التاريخ على البطاقة الأولى فقط
-    fit(slides[at][1]);
-    timer = setTimeout(function () { show(at + 1); }, SECONDS * 1000);
+    dlg.addEventListener("close", function () { clearTimeout(timer); });
+    return true;
   }
-  var key = live[live.length - 1].dataset.ts;
-  try { if (localStorage.getItem("tz-seen") === key) btn.classList.add("seen"); } catch (e) {}
-  btn.addEventListener("click", function () {
-    dlg.showModal();
-    show(0);
-    btn.classList.add("seen");
-    try { localStorage.setItem("tz-seen", key); } catch (e) {}
+
+  var days = document.querySelectorAll(".tz-day"), shown = 0;
+  days.forEach(function (d) {
+    if (player(d.querySelector(".tz-status"), d.querySelector(".tz-dialog"), function (c) { return age(c) >= DAY; })) {
+      d.hidden = false;
+      shown++;
+    }
   });
-  dlg.addEventListener("click", function (e) {
-    if (e.target.closest(".tz-close")) dlg.close();
-    else if (e.target.closest(".tz-nav button")) { if (at > 0) show(at - 1); }
-    else if (!e.target.closest(".tz-nav")) show(at + 1);
-  });
-  dlg.addEventListener("close", function () { clearTimeout(timer); });
-  btn.tzOpen = true;
-  if (location.hash === "#tazkira") btn.click();
+  var empty = document.querySelector(".tz-empty");
+  if (empty) empty.hidden = shown > 0;
+
+  var btn = document.querySelector(".tz-bar .tz-status");
+  if (btn && player(btn, document.querySelector(".tz-bar .tz-dialog"), function (c) { return age(c) < DAY; })) {
+    btn.tzOpen = true;
+    if (location.hash === "#tazkira") btn.click();
+  }
 })();
 
 // ---------- تلميحة التعريف بميزة «تذكرة»: في كل صفحات الموقع العربية لمدة شهرين ----------
 (function () {
   if (document.documentElement.lang !== "ar" || Date.now() >= Date.parse("2027-02-05T00:00:00+03:00")) return;
-  try { if (localStorage.getItem("tz-hint-off")) return; } catch (e) {}
+  try { if (localStorage.getItem("tz-hint-off2")) return; } catch (e) {}
   var box = document.createElement("aside");
   box.className = "tz-hint";
-  box.innerHTML = '<a href="/#tazkira">🎫 جديد: «تذكرة» اليوم، تبقى ٢٤ ساعة فقط!</a><button type="button" aria-label="إغلاق التلميحة">✕</button>';
+  box.innerHTML = '<a href="/#tazkira">💡ميزة جديدة: تذكرة فيها اقتباسات تختفي في ٢٤ ساعة جرّبها من هنا!</a><button type="button" aria-label="إغلاق التلميحة">✕</button>';
   document.body.appendChild(box);
-  function off() { box.remove(); try { localStorage.setItem("tz-hint-off", "1"); } catch (e) {} }
+  function off() { box.remove(); try { localStorage.setItem("tz-hint-off2", "1"); } catch (e) {} }
   box.querySelector("button").addEventListener("click", off);
   box.querySelector("a").addEventListener("click", function (e) {
-    var btn = document.querySelector(".tz-status");
+    var btn = document.querySelector(".tz-bar .tz-status");
     off();
     if (btn && btn.tzOpen) { e.preventDefault(); btn.click(); }
   });
