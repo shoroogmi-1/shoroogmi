@@ -781,7 +781,7 @@ def build(lang):
 """
     if lang == "ar" and TAZKIRA:
         home = f"""    <section class="tz-bar" aria-label="تذكرة">
-      {tazkira_status(TAZKIRA[:30], "تذكرة اليوم", 0)}
+      {tazkira_status(TAZKIRA[:100], "تذكرة اليوم", 0)}
       <a class="tz-prev" href="tazkira.html">تذاكر الأمس ←</a>
     </section>
 """ + home

@@ -1367,7 +1367,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
   if (empty) empty.hidden = shown > 0;
 
   var btn = document.querySelector(".tz-bar .tz-status");
-  if (btn && player(btn, document.querySelector(".tz-bar .tz-dialog"), function (c) { return age(c) < DAY; })) {
+  if (btn && player(btn, document.querySelector(".tz-bar .tz-dialog"), function (c) { return age(c) >= 0 && age(c) < DAY; })) {
     btn.tzOpen = true;
     if (location.hash === "#tazkira") btn.click();
   }
