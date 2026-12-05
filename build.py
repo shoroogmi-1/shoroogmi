@@ -543,6 +543,51 @@ TERMS = _sections("terms")
 TZ_COLORS = {"سماوي": "sky", "شمسي": "sun", "أخضر": "green", "وردي": "rose", "بنفسجي": "violet", "رملي": "sand", "ليلي": "night"}
 
 
+TZ_PER_CARD, TZ_MAX = 70, 700  # كلمات البطاقة الواحدة، وحد التذكرة
+
+
+def split_tazkira(text, limit=TZ_PER_CARD):
+    """يقسم النص الطويل على بطاقات دون تغيير أي كلمة: عند نهاية فقرة أو جملة، ثم فاصلة، ثم بين الكلمات.
+    لا يُقطع ما بين قوسي الآية ﴿﴾ إلا إذا تجاوز وحده سعة البطاقة."""
+    units = []  # (الفاصل قبل المقطع، المقطع)
+
+    def add(sep, piece, patterns):
+        if len(piece.split()) <= limit:
+            units.append((sep, piece))
+            return
+        if not patterns:
+            words = piece.split()
+            for i in range(0, len(words), limit):
+                units.append((sep if i == 0 else " ", " ".join(words[i:i + limit])))
+            return
+        parts, start = [], 0
+        for m in re.finditer(patterns[0], piece):
+            before = piece[:m.start()]
+            if before.count("﴿") == before.count("﴾"):
+                parts.append(piece[start:m.start()])
+                start = m.end()
+        parts.append(piece[start:])
+        for i, part in enumerate(parts):
+            add(sep if i == 0 else " ", part, patterns[1:])
+
+    sep = ""
+    for line in text.split("\n"):
+        if not line.strip():
+            sep += "\n"
+            continue
+        add(sep, line.strip(), [r"(?<=[.!؟…])\s+", r"(?<=[،؛:])\s+"])
+        sep = "\n"
+    cards, cur, n = [], "", 0
+    for sep, piece in units:
+        w = len(piece.split())
+        if cur and n + w > limit:
+            cards.append(cur)
+            cur, n = "", 0
+        cur = cur + sep + piece if cur else piece
+        n += w
+    return cards + [cur] if cur else cards
+
+
 def load_tazkira():
     """ملف لكل تذكرة في content/tazkira/ واسمه وقت نشرها بتوقيت السعودية: 2026-12-05-0900.md"""
     out = []
@@ -555,8 +600,10 @@ def load_tazkira():
         meta = yaml.safe_load(text.split("---\n", 2)[1]) or {}
         body = str(meta.get("text") or "").strip()
         if body:
+            if len(body.split()) > TZ_MAX:
+                print(f"تنبيه: {f}: التذكرة أطول من {TZ_MAX} كلمة")
             out.append({"iso": m.group(1), "ts": f"{m.group(1)}T{m.group(2)}:{m.group(3)}:00+03:00",
-                        "text": html_lib.escape(body).replace("\n", "<br>"),
+                        "parts": [html_lib.escape(p).replace("\n", "<br>") for p in split_tazkira(body)],
                         "source": html_lib.escape(str(meta.get("source") or "").strip()),
                         "color": TZ_COLORS.get(meta.get("color"), "sky")})
     return out
@@ -566,11 +613,17 @@ TAZKIRA = load_tazkira()
 
 
 def tazkira_card(x):
+    n = len(x["parts"])
     src = f'<cite>{x["source"]}</cite>' if x["source"] else ""
-    long = " tz-long" if len(x["text"]) > 220 else ""
-    return (f'<article class="tz-card tz-{x["color"]}{long}" data-ts="{x["ts"]}">'
-            f'<p class="tz-text">{x["text"]}</p>{src}'
-            f'<time datetime="{x["ts"]}">{fmt_date("ar", x["iso"])}</time></article>')
+    pages = "".join(f'<div class="tz-page"{" hidden" if i else ""}><p class="tz-text">{p}</p>{src if i == n - 1 else ""}</div>'
+                    for i, p in enumerate(x["parts"]))
+    nav = ""
+    if n > 1:
+        nav = (f'<div class="tz-segs" aria-hidden="true">{"<i></i>" * n}</div>'
+               '<div class="tz-nav"><button type="button" data-step="-1" disabled>السابق</button>'
+               '<button type="button" data-step="1">التالي</button></div>')
+    return (f'<article class="tz-card tz-{x["color"]}{" tz-long" if n > 1 or len(x["parts"][0]) > 220 else ""}" data-ts="{x["ts"]}">'
+            f'{nav}{pages}<time datetime="{x["ts"]}">{fmt_date("ar", x["iso"])}</time></article>')
 
 
 def build(lang):
@@ -717,7 +770,7 @@ def build(lang):
         home = f"""    <section class="tz-bar" aria-label="تذكرة">
       <button class="tz-status" type="button" hidden><span class="tz-ring"><span aria-hidden="true">🎫</span></span><b>تذكرة اليوم</b></button>
       <a class="tz-prev" href="tazkira.html">تذكرة الأمس ←</a>
-      <dialog class="tz-dialog"><div class="tz-progress"></div><button class="tz-close" type="button" aria-label="إغلاق">✕</button><div class="tz-today">{recent}</div></dialog>
+      <dialog class="tz-dialog"><button class="tz-close" type="button" aria-label="إغلاق">✕</button><div class="tz-today">{recent}</div></dialog>
     </section>
 """ + home
         page("ar", "tazkira.html", "tazkira", f"تذكرة الأمس · {me}",

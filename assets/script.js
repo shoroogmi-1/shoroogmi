@@ -1256,6 +1256,22 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
 // ---------- «تذكرة»: تبقى ٢٤ ساعة من وقت نشرها ثم تنتقل إلى «تذكرة الأمس» ----------
 (function () {
   var DAY = 864e5, now = Date.now();
+  // التنقل بين بطاقات التذكرة الطويلة
+  document.querySelectorAll(".tz-card").forEach(function (card) {
+    var pages = card.querySelectorAll(".tz-page"), segs = card.querySelectorAll(".tz-segs i");
+    var steps = card.querySelectorAll(".tz-nav button"), at = 0;
+    if (pages.length < 2) return;
+    function show(i) {
+      at = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.hidden = k !== at; });
+      segs.forEach(function (s, k) { s.classList.toggle("on", k <= at); });
+      steps[0].disabled = at === 0;
+      steps[1].disabled = at === pages.length - 1;
+      card.scrollTop = 0;
+    }
+    steps.forEach(function (b) { b.addEventListener("click", function () { show(at + Number(b.dataset.step)); }); });
+    show(0);
+  });
   var age = function (c) { return now - Date.parse(c.dataset.ts); };
   var grid = document.querySelector(".tz-grid");
   if (grid) {
@@ -1275,8 +1291,6 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
   var key = current.dataset.ts;
   try { if (localStorage.getItem("tz-seen") === key) btn.classList.add("seen"); } catch (e) {}
   btn.addEventListener("click", function () {
-    var left = Math.max(0, Math.min(1, 1 - (Date.now() - Date.parse(key)) / DAY));
-    dlg.style.setProperty("--tz-left", left * 100 + "%");
     dlg.showModal();
     btn.classList.add("seen");
     try { localStorage.setItem("tz-seen", key); } catch (e) {}

@@ -26,7 +26,7 @@ content:
       fields: [text, color]
     fields:
       - name: text
-        label: نص التذكرة
+        label: نص التذكرة (حتى ٧٠٠ كلمة، ويتقسم على بطاقات تلقائيًا)
         type: text
         required: true
       - name: source
