@@ -774,7 +774,7 @@ def build(lang):
     </section>
 """ + home
         page("ar", "tazkira.html", "tazkira", f"تذكرة الأمس · {me}",
-             page_head("تذكرة", "تذكرة الأمس", "التذاكر السابقة بتاريخ نشرها.") + f"""    <section class="section">
+             page_head("تذكرة", "تذكرة الأمس", "").replace('        <p class="lead"></p>\n', "") + f"""    <section class="section">
       <div class="container tz-grid">
         {"".join(tazkira_card(x) for x in TAZKIRA)}
       </div>
