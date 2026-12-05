@@ -1258,7 +1258,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
   var DAY = 864e5, SECONDS = 10, now = Date.now();
   var age = function (c) { return now - Date.parse(c.dataset.ts); };
 
-  // اليوم والتاريخ للصورة المحفوظة من «تذكرة اليوم»: الهجري أولًا ثم الميلادي
+  // اليوم والتاريخ على البطاقة والصورة المحفوظة: الهجري أولًا ثم الميلادي
   function tzDates(ts) {
     var d = new Date(ts);
     var f = function (locale, o) { o.timeZone = "Asia/Riyadh"; return new Intl.DateTimeFormat(locale, o).format(d); };
@@ -1280,7 +1280,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       '<span><small>GATE</small><b>shoroogmi.com</b></span></div><p class="tz-when">' + tzDates(ts).join(" · ") + "</p></div>";
   }
 
-  // يرسم البطاقة بمقاس الستوري والحالات (١٠٨٠×١٩٢٠) بلونها ونصها، والتاريخ لتذكرة اليوم وحدها
+  // يرسم البطاقة بمقاس الستوري والحالات (١٠٨٠×١٩٢٠) بلونها ونصها، واليوم والتاريخ
   function tzImage(card, page) {
     var W = 1080, H = 1920, canvas = document.createElement("canvas"), x = canvas.getContext("2d");
     canvas.width = W; canvas.height = H;
@@ -1318,10 +1318,9 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     while (lines.length * size * 1.9 > 1160 && size > 24) { size -= 2; wrap(); }
     var step = size * 1.9, y = (T + cut) / 2 - (lines.length - 1) * step / 2;
     lines.forEach(function (l, i) { x.fillText(l, W / 2, y + i * step); });
-    // القسم السفلي: FROM ثم رمز QR ثم GATE، والتاريخ تحتها لتذكرة اليوم وحدها
+    // القسم السفلي: FROM ثم رمز QR ثم GATE، والتاريخ تحتها
     x.direction = "ltr";
-    var today = !!card.closest(".tz-bar");
-    var n = QR.length, cell = 8, side = n * cell, top = cut + (today ? 75 : 120);
+    var n = QR.length, cell = 8, side = n * cell, top = cut + 75;
     [["FROM", "تذكرة", 235], ["GATE", "shoroogmi.com", W - 255]].forEach(function (c) {
       x.globalAlpha = .6; x.font = "500 28px " + family; x.fillText(c[0], c[2], top + side / 2 - 28);
       x.globalAlpha = 1; x.font = "700 36px " + family; x.fillText(c[1], c[2], top + side / 2 + 25);
@@ -1329,12 +1328,10 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     x.fillStyle = "#fff"; x.fillRect((W - side) / 2 - 20, top - 20, side + 40, side + 40);
     x.fillStyle = "#111";
     tzQr(function (qx, qy) { x.fillRect((W - side) / 2 + qx * cell, top + qy * cell, cell, cell); });
-    if (today) {
-      var dates = tzDates(card.dataset.ts);
-      x.fillStyle = style.color; x.direction = "rtl"; x.globalAlpha = .85; x.font = "400 34px " + family;
-      x.fillText(dates[0], W / 2, cut + 348);
-      x.fillText(dates[1], W / 2, cut + 394);
-    }
+    var dates = tzDates(card.dataset.ts);
+    x.fillStyle = style.color; x.direction = "rtl"; x.globalAlpha = .85; x.font = "400 34px " + family;
+    x.fillText(dates[0], W / 2, cut + 348);
+    x.fillText(dates[1], W / 2, cut + 394);
     return canvas.toDataURL("image/png");
   }
 
