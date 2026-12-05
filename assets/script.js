@@ -1267,17 +1267,17 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     return [f("ar-EG", { weekday: "long" }) + " " + hijri + " هـ", f("ar-EG-u-ca-gregory-nu-arab", Object.assign({}, full)) + " م"];
   }
 
-  // خطوط الباركود: عرض كل خط ثم الفراغ بعده بالتناوب
-  var BARS = "31121131221311213112213111322112131122113121311".split("").map(Number);
-  function tzBars(draw) {
-    var total = BARS.reduce(function (a, b) { return a + b; }, 0), at = 0;
-    BARS.forEach(function (w, i) { if (i % 2 === 0) draw(at / total, w / total); at += w; });
+  // رمز QR يفتح https://shoroogmi.com
+  var QR = "1111111001011100001111111 1000001001000111101000001 1011101010101001001011101 1011101011101110001011101 1011101011000000101011101 1000001010100101101000001 1111111010101010101111111 0000000011101011100000000 1011111001100110001111100 0011110101010100100100010 1110011110001111100111011 1111110111110010101000001 1001001101111111011110111 1110100101100100100101010 1001001010011011110111011 1001000000110010110110001 1001011111110000111110100 0000000010101101100011000 1111111001000110101010111 1000001010001100100011011 1011101011101011111110111 1011101010000000111011111 1011101011011000110001101 1000001000110011101111001 1111111010110000000111111".split(" ");
+  function tzQr(draw) {
+    QR.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row[x] === "1") draw(x, y); });
   }
   function tzStub(ts) {
-    var rects = "";
-    tzBars(function (x, w) { rects += '<rect x="' + (x * 1000) + '" width="' + (w * 1000) + '" height="100"/>'; });
-    return '<div class="tz-stub"><div class="tz-info" dir="ltr"><span><small>FROM</small><b>تذكرة</b></span><span><small>GATE</small><b>shoroogmi.com</b></span></div>' +
-      '<svg class="tz-bars" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">' + rects + '</svg><p class="tz-when">' + tzDates(ts).join(" · ") + "</p></div>";
+    var n = QR.length, d = "";
+    tzQr(function (x, y) { d += "M" + x + " " + y + "h1v1h-1z"; });
+    return '<div class="tz-stub"><div class="tz-info" dir="ltr"><span><small>FROM</small><b>تذكرة</b></span>' +
+      '<svg class="tz-qr" viewBox="-2 -2 ' + (n + 4) + " " + (n + 4) + '" role="img" aria-label="رمز يفتح الموقع"><rect x="-2" y="-2" width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#111"/></svg>' +
+      '<span><small>GATE</small><b>shoroogmi.com</b></span></div><p class="tz-when">' + tzDates(ts).join(" · ") + "</p></div>";
   }
 
   // يرسم البطاقة بمقاس الستوري والحالات (١٠٨٠×١٩٢٠) بلونها ونصها، والتاريخ لتذكرة اليوم وحدها
@@ -1318,15 +1318,17 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     while (lines.length * size * 1.9 > 1160 && size > 24) { size -= 2; wrap(); }
     var step = size * 1.9, y = (T + cut) / 2 - (lines.length - 1) * step / 2;
     lines.forEach(function (l, i) { x.fillText(l, W / 2, y + i * step); });
-    // القسم السفلي: FROM وGATE ثم الباركود، والتاريخ تحته لتذكرة اليوم وحدها
+    // القسم السفلي: FROM ثم رمز QR ثم GATE، والتاريخ تحتها لتذكرة اليوم وحدها
     x.direction = "ltr";
-    [["FROM", "تذكرة", W * .3], ["GATE", "shoroogmi.com", W * .68]].forEach(function (c) {
-      x.globalAlpha = .6; x.font = "500 28px " + family; x.fillText(c[0], c[2], cut + 85);
-      x.globalAlpha = 1; x.font = "700 42px " + family; x.fillText(c[1], c[2], cut + 140);
-    });
-    x.fillStyle = card.classList.contains("tz-night") ? "#fff" : "#111";
     var today = !!card.closest(".tz-bar");
-    tzBars(function (at, w) { x.fillRect(200 + at * 680, cut + (today ? 200 : 220), w * 680, today ? 105 : 140); });
+    var n = QR.length, cell = 8, side = n * cell, top = cut + (today ? 75 : 120);
+    [["FROM", "تذكرة", 235], ["GATE", "shoroogmi.com", W - 255]].forEach(function (c) {
+      x.globalAlpha = .6; x.font = "500 28px " + family; x.fillText(c[0], c[2], top + side / 2 - 28);
+      x.globalAlpha = 1; x.font = "700 36px " + family; x.fillText(c[1], c[2], top + side / 2 + 25);
+    });
+    x.fillStyle = "#fff"; x.fillRect((W - side) / 2 - 20, top - 20, side + 40, side + 40);
+    x.fillStyle = "#111";
+    tzQr(function (qx, qy) { x.fillRect((W - side) / 2 + qx * cell, top + qy * cell, cell, cell); });
     if (today) {
       var dates = tzDates(card.dataset.ts);
       x.fillStyle = style.color; x.direction = "rtl"; x.globalAlpha = .85; x.font = "400 34px " + family;
