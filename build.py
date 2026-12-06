@@ -602,7 +602,8 @@ def split_tazkira(text):
 
 
 def load_tazkira():
-    """ملف لكل تذكرة في content/tazkira/ واسمه وقت نشرها بتوقيت السعودية: 2026-12-05-0900.md"""
+    """ملف لكل تذكرة في content/tazkira/ واسمه وقت نشرها بتوقيت السعودية: 2026-12-05-0900.md
+    ولتذاكر الوقت نفسه رقم ترتيب: 2026-12-05-0900-1.md ثم 2026-12-05-0900-2.md"""
     out = []
     for f in sorted(glob.glob(os.path.join(ROOT, "content", "tazkira", "*.md")), reverse=True):
         m = re.match(r"(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})", os.path.basename(f))
@@ -613,7 +614,8 @@ def load_tazkira():
         meta = yaml.safe_load(text.split("---\n", 2)[1]) or {}
         body = str(meta.get("text") or "").strip()
         if body:
-            out.append({"iso": m.group(1), "ts": f"{m.group(1)}T{m.group(2)}:{m.group(3)}:00+03:00",
+            seq = re.search(r"-\d{4}-(\d+)\.md$", f)
+        out.append({"n": int(seq.group(1)) if seq else 1, "iso": m.group(1), "ts": f"{m.group(1)}T{m.group(2)}:{m.group(3)}:00+03:00",
                         "parts": [html_lib.escape(p).replace("\n", "<br>") for p in ([body] if meta.get("whole") else split_tazkira(body))],
                         "source": html_lib.escape(str(meta.get("source") or "").strip()),
                         "color": TZ_COLORS.get(meta.get("color"), "sky")})
@@ -629,7 +631,7 @@ def tazkira_card(x):
     src = f'<cite>{x["source"]}</cite>' if x["source"] else ""
     pages = "".join(f'<div class="tz-page"{" hidden" if i else ""}><p class="tz-text">{p}</p>{src if i == n - 1 else ""}</div>'
                     for i, p in enumerate(x["parts"]))
-    return (f'<article class="tz-card tz-{x["color"]}{" tz-long" if n > 1 or len(x["parts"][0]) > 220 else ""}" data-ts="{x["ts"]}">'
+    return (f'<article class="tz-card tz-{x["color"]}{" tz-long" if n > 1 or len(x["parts"][0]) > 220 else ""}" data-ts="{x["ts"]}" data-n="{x["n"]}">'
             f'{pages}<time datetime="{x["ts"]}">{fmt_date("ar", x["iso"])}</time></article>')
 
 

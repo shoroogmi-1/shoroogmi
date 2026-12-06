@@ -1276,7 +1276,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
   if (views) counter("get", "tz-views").then(showViews);
 
   // عدّاد تحميلات كل تذكرة، ولا يظهر الرقم قبل أول تحميل
-  function dlKey(card) { return "tz-dl-" + card.dataset.ts.replace(/\D/g, "").slice(0, 12); }
+  function dlKey(card) { return "tz-dl-" + card.dataset.ts.replace(/\D/g, "").slice(0, 12) + (card.dataset.n > 1 ? "-" + card.dataset.n : ""); }
   function showDl(card, v) {
     var el = card.querySelector(".tz-count");
     if (!v) return;
