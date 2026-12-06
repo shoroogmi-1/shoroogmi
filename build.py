@@ -757,11 +757,6 @@ def build(lang):
           <a href="blog/index.html" class="btn btn-primary">{t("سجل الرحلات", "Travel Log")}</a>
           <a href="sira.html" class="btn btn-ghost">{t("جواز سفر", "Passport")}</a>
         </div>
-        <ul class="site-stats" aria-label="{t("إحصاءات الموقع", "Site stats")}">
-          <li>🧳 {t("زيارات الموقع", "Site visits")}: <b data-stat="visitors">…</b></li>
-          <li>🔁 {t("قرّاء دائمون", "Regular readers")}: <b data-stat="returning">…</b></li>
-          <li><a href="blog/articles.html">✍️ {t("عدد المقالات", "Articles")}: <b>{num(len(ALL_ARTICLES))}</b></a></li>{tz_stats(lang)}
-        </ul>
       </div>
     </section>
 
@@ -778,6 +773,16 @@ def build(lang):
 
 {latest("blog/", "blog/articles.html", hook=True) if ARTICLES else ""}
 {readers_picks("blog/")}
+
+    <section class="stats-end">
+      <div class="container">
+        <ul class="site-stats" aria-label="{t("إحصاءات الموقع", "Site stats")}">
+          <li>🧳 {t("زيارات الموقع", "Site visits")}: <b data-stat="visitors">…</b></li>
+          <li>🔁 {t("قرّاء دائمون", "Regular readers")}: <b data-stat="returning">…</b></li>
+          <li><a href="blog/articles.html">✍️ {t("عدد المقالات", "Articles")}: <b>{num(len(ALL_ARTICLES))}</b></a></li>{tz_stats(lang)}
+        </ul>
+      </div>
+    </section>
 
 {testimonials_html(limit=12, home=True)}
 {rate_section}

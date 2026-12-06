@@ -946,3 +946,7 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 /* عدد تحميلات التذكرة بجانب الأيقونة */
 .tz-stub .tz-count { position: absolute; left: 2.25rem; top: -.35rem; line-height: 1.9rem; font-size: .8rem; font-weight: 700; }
 .tz-stub .tz-count[hidden] { display: none; }
+
+/* الإحصاءات في الرئيسية بعد «اختيارات القراء» */
+.stats-end { padding: 2rem 0 2.5rem; }
+.stats-end .site-stats { justify-content: center; margin: 0; padding: 0; }
