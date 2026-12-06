@@ -1483,9 +1483,17 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     return true;
   }
 
+  // الجديدة: تذاكر آخر يوم نُشر فيه، ولم تتجاوز ٢٤ ساعة. وما سواها من المنشور ينتقل فورًا إلى «تذاكر قديمة»
+  var latest = "";
+  document.querySelectorAll(".tz-card").forEach(function (c) {
+    var d = c.dataset.ts.slice(0, 10);
+    if (age(c) >= 0 && d > latest) latest = d;
+  });
+  function current(c) { return age(c) >= 0 && age(c) < DAY && c.dataset.ts.slice(0, 10) === latest; }
+
   var days = document.querySelectorAll(".tz-day"), shown = 0;
   days.forEach(function (d) {
-    if (player(d.querySelector(".tz-status"), d.querySelector(".tz-dialog"), function (c) { return age(c) >= DAY; })) {
+    if (player(d.querySelector(".tz-status"), d.querySelector(".tz-dialog"), function (c) { return age(c) >= 0 && !current(c); })) {
       d.hidden = false;
       shown++;
     }
@@ -1494,7 +1502,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
   if (empty) empty.hidden = shown > 0;
 
   var btn = document.querySelector(".tz-bar .tz-status");
-  if (btn && player(btn, document.querySelector(".tz-bar .tz-dialog"), function (c) { return age(c) >= 0 && age(c) < DAY; })) {
+  if (btn && player(btn, document.querySelector(".tz-bar .tz-dialog"), current)) {
     btn.tzOpen = true;
     if (location.hash === "#tazkira") btn.click();
   }
