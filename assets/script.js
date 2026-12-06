@@ -1393,8 +1393,6 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       if (dlg.open) { dlg.classList.remove("tz-paused"); run(left); }
     }
     function saved() {
-      var card = slides[at][0];
-      counter("hit", dlKey(card)).then(function (v) { showDl(card, v); });
       var old = dlg.querySelector(".tz-toast");
       if (old) old.remove();
       dlg.insertAdjacentHTML("beforeend", '<p class="tz-toast" role="status">تم اقتطاع التذكرة!</p>');
@@ -1443,6 +1441,11 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     window.addEventListener("resize", refit);
     dlg.addEventListener("pointerdown", function (e) {
       held = false;
+      // تُحسب كل ضغطة على أيقونة الحفظ أو الصورة أو «تنزيل»، قصيرة أو مطوّلة، ولو تكررت
+      if (!e.button && e.target.closest(".tz-save, .tz-share img, .tz-share a")) {
+        var card = slides[at][0];
+        counter("hit", dlKey(card)).then(function (v) { showDl(card, v); });
+      }
       if (e.button || e.target.closest(".tz-close, .tz-save, .tz-share")) return;
       downAt = Date.now();
       from = [e.clientX, e.clientY];
