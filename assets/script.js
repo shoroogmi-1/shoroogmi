@@ -1267,6 +1267,14 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     return [f("ar-EG", { weekday: "long" }) + " " + hijri + " هـ", f("ar-EG-u-ca-gregory-nu-arab", Object.assign({}, full)) + " م"];
   }
 
+  // إحصاءات الرئيسية: عدد التذاكر المنشورة، ومجموع مشاهداتها (كل عرض لبطاقة يُحسب ولو تكرر)
+  document.querySelectorAll("[data-tz-count]").forEach(function (el) {
+    el.textContent = arNum.format(el.dataset.tzCount.split(" ").filter(function (t) { return Date.parse(t) <= now; }).length);
+  });
+  var views = document.querySelector("[data-tz-views]");
+  function showViews(v) { if (views) views.textContent = v === null ? "—" : arNum.format(v); }
+  if (views) counter("get", "tz-views").then(showViews);
+
   // عدّاد تحميلات كل تذكرة، ولا يظهر الرقم قبل أول تحميل
   function dlKey(card) { return "tz-dl-" + card.dataset.ts.replace(/\D/g, "").slice(0, 12); }
   function showDl(card, v) {
@@ -1437,6 +1445,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       });
       fit(slides[at][1]);
       counter("get", dlKey(card)).then(function (v) { showDl(card, v); });
+      counter("hit", "tz-views").then(showViews);
       run(SECONDS * 1000);
       requestAnimationFrame(refit);
       if (document.fonts) document.fonts.ready.then(refit);

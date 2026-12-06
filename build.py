@@ -543,6 +543,16 @@ TERMS = _sections("terms")
 TZ_COLORS = {"سماوي": "sky", "شمسي": "sun", "أخضر": "green", "وردي": "rose", "بنفسجي": "violet", "رملي": "sand", "ليلي": "night"}
 
 
+def tz_stats(lang):
+    """عنصرا «تذكرة» في إحصاءات الرئيسية العربية: عدد المنشور منها حتى الآن (يحسبه المتصفح فلا تُعد المجدولة) ومشاهداتها."""
+    if lang != "ar" or not TAZKIRA:
+        return ""
+    stamps = " ".join(t["ts"] for t in TAZKIRA)
+    return f"""
+          <li><a href="tazkira.html">🎫 عدد التذاكر: <b data-tz-count="{stamps}">…</b></a></li>
+          <li>👀 مشاهدات التذاكر: <b data-tz-views>…</b></li>"""
+
+
 TZ_CHARS, TZ_LINES, TZ_WIDTH = 700, 10, 40  # حد البطاقة: ٧٠٠ حرف و١٠ أسطر (السطر نحو ٤٠ حرفًا)
 
 
@@ -750,7 +760,7 @@ def build(lang):
         <ul class="site-stats" aria-label="{t("إحصاءات الموقع", "Site stats")}">
           <li>🧳 {t("زيارات الموقع", "Site visits")}: <b data-stat="visitors">…</b></li>
           <li>🔁 {t("قرّاء دائمون", "Regular readers")}: <b data-stat="returning">…</b></li>
-          <li><a href="blog/articles.html">✍️ {t("عدد المقالات", "Articles")}: <b>{num(len(ALL_ARTICLES))}</b></a></li>
+          <li><a href="blog/articles.html">✍️ {t("عدد المقالات", "Articles")}: <b>{num(len(ALL_ARTICLES))}</b></a></li>{tz_stats(lang)}
         </ul>
       </div>
     </section>
