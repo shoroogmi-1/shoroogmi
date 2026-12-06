@@ -2,12 +2,6 @@
  "updated": "2026-12-06",
  "items": [
   {
-   "slug": "nazariyyat-dharhum",
-   "reads": 4,
-   "likes": 3,
-   "score": 10
-  },
-  {
    "slug": "ya-man-adhabahu",
    "reads": 8,
    "likes": 0,
@@ -117,6 +111,12 @@
   },
   {
    "slug": "al-hawiyya",
+   "reads": 1,
+   "likes": 0,
+   "score": 1
+  },
+  {
+   "slug": "al-ijtima-bad-al-iftiraq",
    "reads": 1,
    "likes": 0,
    "score": 1
