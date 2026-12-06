@@ -880,7 +880,7 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 .tz-hint { position: fixed; z-index: 60; bottom: calc(.8rem + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 1.6rem); display: flex; align-items: center; gap: .5rem; padding: .55rem .6rem .55rem 1rem; padding-inline: 1rem .5rem; border-radius: 99px; background: var(--card); color: var(--ink); border: 2px solid var(--sun); box-shadow: var(--shadow); font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; font-size: .88rem; }
 .tz-hint a { color: inherit; text-decoration: none; font-weight: 500; }
 .tz-hint button { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 0; background: var(--bg-alt); color: inherit; cursor: pointer; }
-/* «تذاكر الأمس»: دائرة لكل يوم وتحتها تاريخه بالذهبي */
+/* «تذاكر قديمة»: دائرة لكل يوم وتحتها تاريخه بالذهبي */
 .tz-days { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.8rem 1.2rem; }
 .tz-day { text-align: center; }
 .tz-day[hidden] { display: none; }
@@ -942,3 +942,7 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 /* التنقل بتمرير الإصبع: أفقي للبطاقات، ويبقى التمرير العمودي للنص الطويل */
 .tz-dialog .tz-card, .tz-dialog .tz-card .tz-page { touch-action: pan-y; }
 .tz-dialog .tz-stub { margin-top: .45rem; }
+
+/* عدد تحميلات التذكرة بجانب الأيقونة */
+.tz-stub .tz-count { position: absolute; left: 2.25rem; top: -.35rem; line-height: 1.9rem; font-size: .8rem; font-weight: 700; }
+.tz-stub .tz-count[hidden] { display: none; }

@@ -539,7 +539,7 @@ PRIVACY = _sections("privacy")
 TERMS = _sections("terms")
 
 
-# ---------- «تذكرة اليوم»: بطاقة تبقى ٢٤ ساعة في أعلى الرئيسية ثم تنتقل إلى «تذاكر الأمس» ----------
+# ---------- «تذكرة اليوم»: بطاقة تبقى ٢٤ ساعة في أعلى الرئيسية ثم تنتقل إلى «تذاكر قديمة» ----------
 TZ_COLORS = {"سماوي": "sky", "شمسي": "sun", "أخضر": "green", "وردي": "rose", "بنفسجي": "violet", "رملي": "sand", "ليلي": "night"}
 
 
@@ -782,11 +782,11 @@ def build(lang):
     if lang == "ar" and TAZKIRA:
         home = f"""    <section class="tz-bar" aria-label="تذكرة">
       {tazkira_status(TAZKIRA[:100], "تذكرة اليوم", 0)}
-      <a class="tz-prev" href="tazkira.html">تذاكر الأمس ←</a>
+      <a class="tz-prev" href="tazkira.html">تذاكر قديمة ←</a>
     </section>
 """ + home
-        page("ar", "tazkira.html", "tazkira", f"تذاكر الأمس · {me}",
-             page_head('<a class="tz-home" href="index.html">تذكرة</a>', "تذاكر الأمس", "").replace('        <p class="lead"></p>\n', "") + f"""    <section class="section">
+        page("ar", "tazkira.html", "tazkira", f"تذاكر قديمة · {me}",
+             page_head('<a class="tz-home" href="index.html">تذكرة</a>', "تذاكر قديمة", "").replace('        <p class="lead"></p>\n', "") + f"""    <section class="section">
       <div class="container tz-days">
         {tazkira_archive()}
       </div>

@@ -1253,7 +1253,7 @@ if (searchForm) {
 
 document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-// ---------- «تذكرة»: تبقى ٢٤ ساعة من وقت نشرها ثم تنتقل إلى «تذاكر الأمس» ----------
+// ---------- «تذكرة»: تبقى ٢٤ ساعة من وقت نشرها ثم تنتقل إلى «تذاكر قديمة» ----------
 (function () {
   var DAY = 864e5, SECONDS = 10, now = Date.now();
   var age = function (c) { return now - Date.parse(c.dataset.ts); };
@@ -1267,8 +1267,17 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     return [f("ar-EG", { weekday: "long" }) + " " + hijri + " هـ", f("ar-EG-u-ca-gregory-nu-arab", Object.assign({}, full)) + " م"];
   }
 
+  // عدّاد تحميلات كل تذكرة، ولا يظهر الرقم قبل أول تحميل
+  function dlKey(card) { return "tz-dl-" + card.dataset.ts.replace(/\D/g, "").slice(0, 12); }
+  function showDl(card, v) {
+    var el = card.querySelector(".tz-count");
+    if (!v) return;
+    el.textContent = arNum.format(v);
+    el.hidden = false;
+  }
+
   function tzStub(ts) {
-    return '<div class="tz-stub"><button type="button" class="tz-save" title="حفظ كصورة" aria-label="اقتطع التذكرة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 3h3.6v7.4h3.4L12 16l-5.2-5.6h3.4zM4 15v5h16v-5"/></svg></button><b class="tz-site" dir="ltr">shoroogmi.com</b><p class="tz-when">' + tzDates(ts).join(" · ") + "</p></div>";
+    return '<div class="tz-stub"><button type="button" class="tz-save" title="حفظ كصورة" aria-label="اقتطع التذكرة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 3h3.6v7.4h3.4L12 16l-5.2-5.6h3.4zM4 15v5h16v-5"/></svg></button><span class="tz-count" hidden></span><b class="tz-site" dir="ltr">shoroogmi.com</b><p class="tz-when">' + tzDates(ts).join(" · ") + "</p></div>";
   }
 
   // يرسم البطاقة بمقاس الستوري والحالات (١٠٨٠×١٩٢٠) بلونها ونصها، واليوم والتاريخ
@@ -1384,6 +1393,8 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       if (dlg.open) { dlg.classList.remove("tz-paused"); run(left); }
     }
     function saved() {
+      var card = slides[at][0];
+      counter("hit", dlKey(card)).then(function (v) { showDl(card, v); });
       var old = dlg.querySelector(".tz-toast");
       if (old) old.remove();
       dlg.insertAdjacentHTML("beforeend", '<p class="tz-toast" role="status">تم اقتطاع التذكرة!</p>');
@@ -1424,6 +1435,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
         s.className = k < at ? "on" : k === at ? "run" : "";
       });
       fit(slides[at][1]);
+      counter("get", dlKey(card)).then(function (v) { showDl(card, v); });
       run(SECONDS * 1000);
       requestAnimationFrame(refit);
       if (document.fonts) document.fonts.ready.then(refit);
