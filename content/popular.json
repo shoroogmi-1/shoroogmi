@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "items": [
   {
    "slug": "nazariyyat-dharhum",
@@ -32,16 +32,16 @@
    "score": 6
   },
   {
+   "slug": "zaman-as-suhula",
+   "reads": 6,
+   "likes": 0,
+   "score": 6
+  },
+  {
    "slug": "ruyat-allah-bil-qamar",
    "reads": 4,
    "likes": 1,
    "score": 6
-  },
-  {
-   "slug": "zaman-as-suhula",
-   "reads": 5,
-   "likes": 0,
-   "score": 5
   },
   {
    "slug": "al-makana-as-samawiyya",
@@ -54,6 +54,12 @@
    "reads": 4,
    "likes": 0,
    "score": 4
+  },
+  {
+   "slug": "raaytu-athar-as-safh",
+   "reads": 3,
+   "likes": 0,
+   "score": 3
   },
   {
    "slug": "shuab-al-alaqa",
@@ -111,12 +117,6 @@
   },
   {
    "slug": "2026-10-24-0015",
-   "reads": 1,
-   "likes": 0,
-   "score": 1
-  },
-  {
-   "slug": "akhtar-ash-shuhra",
    "reads": 1,
    "likes": 0,
    "score": 1
