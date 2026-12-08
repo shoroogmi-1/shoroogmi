@@ -1120,7 +1120,8 @@ if (post) {
     if (!h) return;
     pending = { existing: h };
     bar.innerHTML = (h.note ? `<p class="hl-note">✍️ ${h.note.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</p>` : "") +
-      `<button type="button" data-a="note">✍️ ${h.note ? tr("عدّل الملاحظة", "Edit note") : tr("أضف ملاحظة", "Add note")}</button><button type="button" data-a="share">🔗 ${tr("شارك", "Share")}</button><button type="button" data-a="del">🗑 ${tr("أزل التظليل", "Remove")}</button>`;
+      `<button type="button" data-a="note">✍️ ${h.note ? tr("عدّل الملاحظة", "Edit note") : tr("أضف ملاحظة", "Add note")}</button><button type="button" data-a="share">🔗 ${tr("شارك", "Share")}</button>${h.note ? `<button type="button" data-a="delnote">✖️ ${tr("احذف الملاحظة", "Delete note")}</button>` : ""}<button type="button" data-a="del">🗑 ${tr("أزل التظليل", "Remove")}</button>` +
+      (list.length > 1 ? `<button type="button" data-a="clear">🧹 ${tr("امسح كل تظليلي وملاحظاتي هنا", "Clear all my highlights here")}</button>` : "");
     place(m.getBoundingClientRect());
   });
 
@@ -1131,6 +1132,13 @@ if (post) {
     if (pending.existing) {
       const h = pending.existing;
       if (a === "del") { list = list.filter((x) => x !== h); save(list); render(); hide(); }
+      if (a === "delnote") { h.note = ""; save(list); render(); flash(tr("✓ حُذفت الملاحظة", "✓ Note deleted")); }
+      if (a === "clear") {
+        // ضغطة أولى للتنبيه، والثانية للمسح؛ حتى لا يُمسح كل شيء بلمسة خاطئة
+        const btn = e.target.closest("button");
+        if (!btn.dataset.sure) { btn.dataset.sure = "1"; btn.textContent = tr("⚠️ متأكد؟ اضغط مرة ثانية للمسح", "⚠️ Sure? Tap again to clear"); return; }
+        list = []; save(list); render(); flash(tr("✓ مُسح كل التظليل والملاحظات", "✓ All highlights cleared"));
+      }
       if (a === "note") { hide(); noteDialog(h); }
       if (a === "share") shareQuote(h.t);
       return;
