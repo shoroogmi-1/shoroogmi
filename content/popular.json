@@ -1,11 +1,17 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "items": [
   {
    "slug": "nazariyyat-dharhum",
    "reads": 4,
    "likes": 3,
    "score": 10
+  },
+  {
+   "slug": "ya-man-adhabahu",
+   "reads": 8,
+   "likes": 0,
+   "score": 8
   },
   {
    "slug": "al-faris-al-qawwal",
@@ -111,12 +117,6 @@
   },
   {
    "slug": "2026-10-24-0015",
-   "reads": 1,
-   "likes": 0,
-   "score": 1
-  },
-  {
-   "slug": "akhtar-ash-shuhra",
    "reads": 1,
    "likes": 0,
    "score": 1
