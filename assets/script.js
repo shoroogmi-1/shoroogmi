@@ -1271,6 +1271,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     var d = new Date(ts);
     var f = function (locale, o) { o.timeZone = "Asia/Riyadh"; return new Intl.DateTimeFormat(locale, o).format(d); };
     var full = { day: "numeric", month: "long", year: "numeric" };
+    if (EN) return [f("en-GB", { weekday: "long" }) + " " + f("en-GB-u-ca-islamic-umalqura", Object.assign({}, full)), f("en-GB", Object.assign({}, full))];
     var hijri = f("ar-SA-u-ca-islamic-umalqura-nu-arab", Object.assign({}, full)).replace(/\s*هـ$/, "");
     return [f("ar-EG", { weekday: "long" }) + " " + hijri + " هـ", f("ar-EG-u-ca-gregory-nu-arab", Object.assign({}, full)) + " م"];
   }
@@ -1293,7 +1294,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
   }
 
   function tzStub(ts) {
-    return '<div class="tz-stub"><button type="button" class="tz-save" title="حفظ كصورة" aria-label="اقتطع التذكرة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 3h3.6v7.4h3.4L12 16l-5.2-5.6h3.4zM4 15v5h16v-5"/></svg></button><span class="tz-count" hidden></span><b class="tz-site" dir="ltr">shoroogmi.com</b><p class="tz-when">' + tzDates(ts).join(" · ") + "</p></div>";
+    return '<div class="tz-stub"><button type="button" class="tz-save" title="' + tr("حفظ كصورة", "Save as image") + '" aria-label="' + tr("اقتطع التذكرة", "Tear off the ticket") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 3h3.6v7.4h3.4L12 16l-5.2-5.6h3.4zM4 15v5h16v-5"/></svg></button><span class="tz-count" hidden></span><b class="tz-site" dir="ltr">shoroogmi.com</b><p class="tz-when">' + tzDates(ts).join(" · ") + "</p></div>";
   }
 
   // يرسم البطاقة بمقاس الستوري والحالات (١٠٨٠×١٩٢٠) بلونها ونصها، واليوم والتاريخ
@@ -1310,7 +1311,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     [L, R].forEach(function (px) { x.beginPath(); x.arc(px, cut, 46, 0, 7); x.fill(); });
     x.save(); x.globalAlpha = .35; x.strokeStyle = style.color; x.lineWidth = 4; x.setLineDash([18, 14]);
     x.beginPath(); x.moveTo(L + 80, cut); x.lineTo(R - 80, cut); x.stroke(); x.restore();
-    x.fillStyle = style.color; x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "rtl";
+    x.fillStyle = style.color; x.textAlign = "center"; x.textBaseline = "middle"; x.direction = EN ? "ltr" : "rtl";
     var parts = Array.prototype.map.call(page.children, function (el) {
       var c = el.cloneNode(true);
       c.querySelectorAll("br").forEach(function (b) { b.replaceWith("\n"); });
@@ -1337,7 +1338,7 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
     // القسم السفلي: اسم الموقع والتاريخ فقط
     x.direction = "ltr"; x.font = "700 31px " + family;
     x.fillText("shoroogmi.com", W / 2, cut + 62);
-    x.direction = "rtl"; x.globalAlpha = .85; x.font = "400 26px " + family;
+    x.direction = EN ? "ltr" : "rtl"; x.globalAlpha = .85; x.font = "400 26px " + family;
     x.fillText(tzDates(card.dataset.ts).join(" · "), W / 2, cut + 108);
     return canvas.toDataURL("image/png");
   }
@@ -1414,12 +1415,12 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
       counter("hit", dlKey(card)).then(function (v) { showDl(card, v); });
       var old = dlg.querySelector(".tz-toast");
       if (old) old.remove();
-      dlg.insertAdjacentHTML("beforeend", '<p class="tz-toast" role="status">تم اقتطاع التذكرة!</p>');
+      dlg.insertAdjacentHTML("beforeend", '<p class="tz-toast" role="status">' + tr("تم اقتطاع التذكرة!", "Ticket torn off!") + '</p>');
       var t = dlg.querySelector(".tz-toast");
       setTimeout(function () { t.remove(); }, 2500);
     }
     function preview(url) {
-      dlg.insertAdjacentHTML("beforeend", '<div class="tz-share"><img alt="صورة التذكرة"><p>اضغط مطولًا على الصورة لحفظها</p><a download="tazkira.png">تنزيل</a><button type="button">رجوع</button></div>');
+      dlg.insertAdjacentHTML("beforeend", '<div class="tz-share"><img alt="' + tr("صورة التذكرة", "Ticket image") + '"><p>' + tr("اضغط مطولًا على الصورة لحفظها", "Press and hold the image to save it") + '</p><a download="tazkira.png">' + tr("تنزيل", "Download") + '</a><button type="button">' + tr("رجوع", "Back") + '</button></div>');
       var o = dlg.querySelector(".tz-share");
       o.querySelector("img").src = o.querySelector("a").href = url;
     }

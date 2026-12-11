@@ -974,3 +974,7 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 .footer-social .ci-whatsapp { background: #25D366; color: #fff; border-color: transparent; }
 .footer-social .ci-substack { background: #FF6719; color: #fff; border-color: transparent; }
 .footer-social .ci-facebook { background: #1877F2; color: #fff; border-color: transparent; }
+
+/* نموذج النشرة في التذييل لا يتجاوز عرض الشاشة في الجوال */
+.newsletter-box.footer-nl { min-width: 0; max-width: min(480px, 100%); box-sizing: border-box; }
+@media (max-width: 480px) { .footer-nl .nl-row .btn { padding-inline: 14px; } }
