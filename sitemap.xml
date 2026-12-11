@@ -3,6 +3,7 @@
   <url>
     <loc>https://shoroogmi.com/tazkira.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/tazkira.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/tazkira.html"/>
   </url>
   <url>
     <loc>https://shoroogmi.com/</loc>
@@ -839,6 +840,11 @@
     <lastmod>2023-05-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/inhani-ayyatuha-al-jadawil.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/blog/articles/inhani-ayyatuha-al-jadawil.html"/>
+  </url>
+  <url>
+    <loc>https://shoroogmi.com/en/tazkira.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/tazkira.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/tazkira.html"/>
   </url>
   <url>
     <loc>https://shoroogmi.com/en/</loc>
