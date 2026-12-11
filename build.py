@@ -129,6 +129,7 @@ def page(lang, path, key, title, body, desc, alt=None, icon=None, image=None, og
       <a href="{h}index.html" class="logo"><span class="logo-sun" aria-hidden="true"></span>{t("شروق المحمادي", "Shoroog Almehmadi")}</a>
       <a class="search-link{" active" if key == "search" else ""}" href="{h}search.html" aria-label="{t("ابحث في الموقع", "Search the site")}">🔍</a>
       <button class="theme-toggle" aria-label="{t("تبديل الوضع الليلي", "Toggle dark mode")}">🌙</button>
+      <a class="lang-icon" href="{switch}" hreflang="{other}" lang="{other}" aria-label="{t("English", "العربية")}">{t("EN", "ع")}</a>
       <button class="menu-toggle" aria-label="{t("فتح القائمة", "Open menu")}" aria-expanded="false">☰</button>
       <nav class="nav-links" aria-label="{t("القائمة الرئيسية", "Main menu")}">
         <a href="{h}index.html"{act("home")}>{t("مُشعشعة", "Radiant")}</a>
@@ -170,6 +171,7 @@ def page(lang, path, key, title, body, desc, alt=None, icon=None, image=None, og
         <a href="{h}testimonials.html">{t("ما قاله المسافرون", "What Travelers Said")}</a>
         <a href="{h}contact.html">{t("برج المراقبة", "Control Tower")}</a>
       </nav>
+      <div class="footer-social">{"".join(f'<a class="ci ci-{ic}" href="{u}" target="_blank" rel="noopener me" aria-label="{t(*lb)}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="{BRAND_ICONS[ic]}"/></svg></a>' for ic, lb, _, u in CONTACTS if u and not u.startswith("mailto:"))}</div>
       <p class="legal-links"><a href="{h}privacy.html">{t("سياسة الخصوصية", "Privacy Policy")}</a> · <a href="{h}terms.html">{t("شروط الاستخدام", "Terms of Use")}</a></p>
       <p class="copy">© <span class="year"></span> {t("جميع الحقوق محفوظة", "All rights reserved")}</p>
     </div>
