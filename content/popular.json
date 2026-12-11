@@ -1,11 +1,17 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "items": [
   {
    "slug": "nazariyyat-dharhum",
    "reads": 4,
    "likes": 3,
    "score": 10
+  },
+  {
+   "slug": "ya-man-adhabahu",
+   "reads": 8,
+   "likes": 0,
+   "score": 8
   },
   {
    "slug": "al-faris-al-qawwal",
@@ -69,12 +75,6 @@
   },
   {
    "slug": "tajarubi-maa-sinaat-al-anime",
-   "reads": 3,
-   "likes": 0,
-   "score": 3
-  },
-  {
-   "slug": "whatsapp-digital-being",
    "reads": 3,
    "likes": 0,
    "score": 3
