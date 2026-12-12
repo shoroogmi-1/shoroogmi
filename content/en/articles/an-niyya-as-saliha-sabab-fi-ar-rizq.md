@@ -22,4 +22,6 @@ And in the authentic reports: the Messenger of Allah ﷺ said: **"Allah is with 
 
 That is, Allah is with the one who intends to fulfil what is owed, "with accompaniment, success and rectitude, and with any righteous intention, when it is within Allah's pleasure, such as spending on one's family and dependents and giving charity in the rightful calamities that befall" (Al-Durar al-Saniyyah).
 
+And I know of no miserliness like miserliness in intention: being unable to form a righteous intention, together with stinginess in a vast imagination that is sincere about giving lavishly!
+
 May Allah set right our intentions and our deeds.
