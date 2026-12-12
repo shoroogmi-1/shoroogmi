@@ -1205,7 +1205,21 @@ def build(lang):
 
     def render_body(a):
         if not a["poem"]:
-            return chr(10).join(render_block(k, x) for k, x in a["blocks"])
+            blocks, dropped = [], not a["cover_in_body"]
+            for k, x in a["blocks"]:
+                if k == "img" and not dropped:  # صورة الغلاف صارت أعلى المقال فلا تُكرَّر هنا
+                    keep = []
+                    for line in x.split("\n"):
+                        mm = IMG_RE.fullmatch(line)
+                        if not dropped and mm and media_path(mm.group(2)) == a["cover"]:
+                            dropped = True
+                            continue
+                        keep.append(line)
+                    if not keep:
+                        continue
+                    x = "\n".join(keep)
+                blocks.append((k, x))
+            return chr(10).join(render_block(k, x) for k, x in blocks)
         # a poem: one line per verse half, with a gap after every couplet
         return chr(10).join(f'        <p{" class=\"verse-end\"" if i % 2 else ""}>{x}</p>' for i, (_, x) in enumerate(a["blocks"]))
 
@@ -1226,9 +1240,8 @@ def build(lang):
             nav += f'<a class="pn next" href="{newer["slug"]}.html"><span>{t("الرحلة التالية", "Next journey")}</span>{newer["title"]}</a>'
         related = [r for r in group if set(r["tag"]) & set(tag) and r is not a][:2]
         lead_blocks = [x for k, x in a["blocks"] if k != "h2"][:2]
-        body = f"""    <section class="page-hero article-hero">
-      <div class="clouds" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c2"></span></div>
-      <div class="container narrow">
+        body = f"""    <section class="page-hero article-hero{" has-cover" if a["cover"] else ""}">
+{f'      <img class="hero-cover" src="{art_root}{a["cover"]}" alt="{plain_alt(title)}" fetchpriority="high">{chr(10)}' if a["cover"] else '      <div class="clouds" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c2"></span></div>' + chr(10)}      <div class="container narrow">
         <nav class="crumbs" aria-label="{t("مسار التنقل", "Breadcrumb")}"><a href="../index.html">{t("سجل الرحلات", "Travel Log")}</a> / <a href="../articles.html">{t("رحلات طويلة", "Long Journeys")}</a></nav>
 {tags_html(tag, "        ")}
         <h1>{title}</h1>
@@ -1246,7 +1259,7 @@ def build(lang):
 
     <article class="section" id="post" data-slug="{slug}" data-minutes="{a["minutes"]:.2f}">
       <div class="container narrow prose{" poem" if a["poem"] else ""}">
-{f'        <p class="satire-note" role="note">{SATIRE_NOTE}</p>{chr(10)}' if lang == "ar" and SATIRE_TAG in tag else ""}{f'        <figure class="post-figure post-cover"><img src="{art_root}{a["cover"]}" alt="{plain_alt(title)}"></figure>{chr(10)}' if a["cover"] and not a["cover_in_body"] else ""}{audio_player(lang, slug) or LISTEN_HTML(t)}
+{f'        <p class="satire-note" role="note">{SATIRE_NOTE}</p>{chr(10)}' if lang == "ar" and SATIRE_TAG in tag else ""}{audio_player(lang, slug) or LISTEN_HTML(t)}
 {"" if a["poem"] or not a["has_excerpt"] or excerpt in lead_blocks else f'        <p class="excerpt">{excerpt}</p>{chr(10)}'}{render_body(a)}
         <p class="signature">— {me}</p>
         <section class="comments" hidden aria-labelledby="comments-title" data-email="{EMAIL}" data-title="{plain_alt(title)}">
