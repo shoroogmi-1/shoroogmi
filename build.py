@@ -7,6 +7,7 @@
   النص الذي يختلف بين اللغتين يُكتب زوجًا: ("النص العربي", "English text").
 - بعد أي تعديل شغّلي الأمر أعلاه لتحديث ملفات HTML.
 """
+import datetime
 import hashlib
 import html as html_lib
 import json
@@ -252,6 +253,15 @@ EN_MONTHS = ["January", "February", "March", "April", "May", "June",
              "July", "August", "September", "October", "November", "December"]
 
 
+AR_WEEKDAYS = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
+EN_WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+
+def fmt_weekday(lang, iso):
+    wd = datetime.date.fromisoformat(iso).weekday()
+    return AR_WEEKDAYS[wd] if lang == "ar" else EN_WEEKDAYS[wd]
+
+
 def fmt_date(lang, iso):
     y, m, d = (int(x) for x in iso.split("-"))
     if lang == "ar":
@@ -432,6 +442,17 @@ for _s in _en_files:
         raise SystemExit(f"content/en/articles/{_s}.md: لا يوجد مقال عربي بالاسم نفسه")
 
 
+def publish_ts(m, slug):
+    """لحظة نشر المقال بتوقيت السعودية (تعتمدها «مقال اليوم»): التاريخ + «الوقت» من الترويسة؛
+    وإن لم يُكتب وقت وكان اسم الملف من لوحة التحكم (2026-12-12-0947) فوقته من الاسم؛ وإلا بداية يوم التاريخ."""
+    hhmm = m.get("time")
+    if not hhmm:
+        fm = re.match(r"\d{4}-\d{2}-\d{2}-(\d{2})(\d{2})$", slug)
+        hhmm = f"{fm.group(1)}:{fm.group(2)}" if fm else "00:00"
+    h, mi = (int(x) for x in hhmm.split(":"))
+    return f"{m['date']}T{h:02d}:{mi:02d}:00+03:00"
+
+
 def articles_for(lang):
     """The articles of one language, newest first. English shows only the translated ones."""
     out = []
@@ -466,6 +487,7 @@ def articles_for(lang):
             "has_excerpt": bool(m.get("excerpt")) if lang == "ar" else bool(excerpt and en.get("excerpt")), "quote": quote, "blocks": blocks, "poem": poem,
             "date": fmt_date(lang, m["date"]), "iso": m["date"], "read": read_time(lang, blocks),
             "time": fmt_time(lang, m["time"]) if m.get("time") else "",
+            "ts": publish_ts(m, slug),
             "minutes": word_count(blocks) / 200,
         })
     return out
@@ -717,6 +739,32 @@ def build(lang):
     </section>
 """
 
+    # ---------- «مقال اليوم»: المقال المنشور خلال آخر ٢٤ ساعة، ثم يختفي من هنا ويبقى في المقالات ----------
+    # الصفحة ثابتة، فالحكم على الـ٢٤ ساعة يتولاه script.js من وقت النشر (data-ts) وقت فتح الصفحة.
+    def today_article(prefix):
+        recent = sorted(ALL_ARTICLES, key=lambda a: a["ts"], reverse=True)[:3]
+        items = "\n".join(f"""          <div class="today-item" data-ts="{a["ts"]}" hidden>
+            <div class="today-date">
+              <span class="today-cap">{t("تاريخ النشر", "Published")}</span>
+              <span class="today-weekday">{fmt_weekday(lang, a["iso"])}</span>
+              <b class="today-num">{num(int(a["iso"][8:]))}</b>
+              <span class="today-month">{t(AR_MONTHS[int(a["iso"][5:7]) - 1], EN_MONTHS[int(a["iso"][5:7]) - 1])} {num(int(a["iso"][:4]))}</span>{f'{chr(10)}              <span class="today-time">🕘 {a["time"]}</span>' if a["time"] else ""}
+            </div>
+{article_card(a, prefix, hook=True)}
+          </div>""" for a in recent)
+        return f"""    <section class="section today-article" id="today-article">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">{t("مقال اليوم", "Article of the Day")}</h2>
+        </div>
+        <div class="today-list">
+{items}
+        </div>
+        <p class="today-empty" role="status" hidden><span aria-hidden="true">✈️</span> {t("استقرار، لا توجد رحلة!", "Stable, no journey!")}</p>
+      </div>
+    </section>
+"""
+
     # ---------- «ما قاله المسافرون» و«قيّمنا» ----------
     def testimonials_html(limit, home=False):
         """التقييمات الإيجابية تُحمَّل من قاعدة البيانات؛ في الرئيسية شريط يُمرَّر أفقيًا ورابط للصفحة الكاملة."""
@@ -770,6 +818,7 @@ def build(lang):
       </div>
     </section>
 
+{today_article("blog/")}
     <section class="section">
       <div class="container">
         <h2 class="section-title">{t("مُشعشعة", "Radiant")}</h2>

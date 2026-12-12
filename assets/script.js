@@ -1517,6 +1517,19 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
   }
 })();
 
+// ---------- «مقال اليوم»: يظهر ٢٤ ساعة من وقت نشره، ثم يختفي من الرئيسية (ويبقى في المقالات) ----------
+(function () {
+  var box = document.querySelector(".today-article");
+  if (!box) return;
+  var DAY = 864e5, now = Date.now(), shown = 0;
+  box.querySelectorAll(".today-item").forEach(function (item) {
+    var age = now - Date.parse(item.dataset.ts);
+    if (age >= 0 && age < DAY) { item.hidden = false; shown++; }
+  });
+  box.querySelector(".today-list").hidden = !shown;
+  box.querySelector(".today-empty").hidden = shown > 0;
+})();
+
 // ---------- تلميحة التعريف بميزة «تذكرة»: في كل صفحات الموقع العربية لمدة شهرين ----------
 (function () {
   if (document.documentElement.lang !== "ar" || Date.now() >= Date.parse("2027-02-05T00:00:00+03:00")) return;

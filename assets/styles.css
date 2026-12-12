@@ -978,3 +978,28 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 /* نموذج النشرة في التذييل لا يتجاوز عرض الشاشة في الجوال */
 .newsletter-box.footer-nl { min-width: 0; max-width: min(480px, 100%); box-sizing: border-box; }
 @media (max-width: 480px) { .footer-nl .nl-row .btn { padding-inline: 14px; } }
+
+/* «مقال اليوم»: يبقى ٢٤ ساعة من نشره؛ تاريخ النشر شارة كبيرة مشعّة بجانب البطاقة */
+.today-article { padding-bottom: 0.5rem; }
+.today-list { display: grid; gap: 22px; }
+.today-list[hidden], .today-item[hidden], .today-empty[hidden] { display: none; }
+.today-item { display: flex; align-items: stretch; gap: 18px; }
+.today-item .post-card { flex: 1; min-width: 0; justify-content: center; border: 2px solid var(--sun); }
+.today-date { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 150px; padding: 18px 20px; border-radius: 24px; text-align: center; color: #16324f;
+  background: radial-gradient(circle at 50% 0%, var(--sun-soft), var(--sun) 70%); box-shadow: 0 6px 0 #d99a12, 0 0 0 0 rgba(251, 201, 61, 0.55);
+  animation: today-glow 3.2s ease-in-out infinite; }
+.today-cap { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em; opacity: 0.8; }
+.today-weekday { font-size: 1.15rem; font-weight: 700; }
+.today-num { font-size: 4.4rem; font-weight: 800; line-height: 1.05; }
+.today-month { font-size: 1.1rem; font-weight: 700; }
+.today-time { margin-top: 6px; font-size: 0.9rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); }
+@keyframes today-glow { 0%, 100% { box-shadow: 0 6px 0 #d99a12, 0 0 0 0 rgba(251, 201, 61, 0.5); } 50% { box-shadow: 0 6px 0 #d99a12, 0 0 0 14px rgba(251, 201, 61, 0); } }
+.today-empty { margin: 0; padding: 26px 20px; text-align: center; font-size: 1.35rem; font-weight: 700; color: var(--muted);
+  background: var(--card); border: 2px dashed var(--border); border-radius: var(--radius); }
+@media (max-width: 760px) {
+  .today-item { flex-direction: column; }
+  .today-date { min-width: 0; padding: 14px 18px; }
+  .today-num { font-size: 3.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .today-date { animation: none; } }
