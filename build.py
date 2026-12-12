@@ -742,7 +742,9 @@ def build(lang):
     # ---------- «مقال اليوم»: المقال المنشور خلال آخر ٢٤ ساعة، ثم يختفي من هنا ويبقى في المقالات ----------
     # الصفحة ثابتة، فالحكم على الـ٢٤ ساعة يتولاه script.js من وقت النشر (data-ts) وقت فتح الصفحة.
     def today_article(prefix):
-        recent = sorted(ALL_ARTICLES, key=lambda a: a["ts"], reverse=True)[:3]
+        # كل مقال نُشر في الأيام الثلاثة الأخيرة (أو مجدول لاحقًا) يُكتب في الصفحة مخفيًا، ويختار script.js منه ما لم يتجاوز ٢٤ ساعة
+        floor = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=3)).astimezone(datetime.timezone(datetime.timedelta(hours=3)))
+        recent = sorted((a for a in ALL_ARTICLES if datetime.datetime.fromisoformat(a["ts"]) >= floor), key=lambda a: a["ts"], reverse=True)
         items = "\n".join(f"""          <div class="today-item" data-ts="{a["ts"]}" hidden>
             <div class="today-date">
               <span class="today-cap">{t("تاريخ النشر", "Published")}</span>
