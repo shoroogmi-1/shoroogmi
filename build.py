@@ -692,6 +692,9 @@ def build(lang):
         """p is the path prefix from the current page to the blog folder.
         hook: show the article's chosen quote (اقتباس) instead of the excerpt, used on the home page."""
         thumb = (f'\n            <img class="card-cover" src="/{a["cover"]}" alt="" loading="lazy">' if a["cover"] else "")
+        if a["cover"] and a["cover_full"]:  # غلاف كتاب طولي: يُعرض كاملًا فوق خلفية ضبابية منه
+            thumb = (f'\n            <span class="card-cover-wrap" style="--bg:url(/{a["cover"]})">'
+                     f'<img class="card-cover" src="/{a["cover"]}" alt="" loading="lazy"></span>')
         return f"""          <article class="post-card{" has-cover" if a["cover"] else ""}" data-tag="{'|'.join(a["tag"])}" data-ts="{a["ts"]}">{thumb}
 {tags_html(a["tag"], "            ")}
             <h3><a class="stretched" href="{p}articles/{a["slug"]}.html">{a["title"]}</a></h3>

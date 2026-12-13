@@ -805,6 +805,10 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 /* صورة المقال في البطاقات وأعلى المقال */
 .post-card .card-cover { display: block; width: calc(100% + 2 * var(--card-pad, 24px)); max-width: none; aspect-ratio: 16 / 9; object-fit: cover;
   margin: calc(-1 * var(--card-pad, 24px)) calc(-1 * var(--card-pad, 24px)) 14px; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.post-card .card-cover-wrap { display: block; position: relative; overflow: hidden; width: calc(100% + 2 * var(--card-pad, 24px)); aspect-ratio: 16 / 9;
+  margin: calc(-1 * var(--card-pad, 24px)) calc(-1 * var(--card-pad, 24px)) 14px; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; background: #0b1726; }
+.post-card .card-cover-wrap::before { content: ""; position: absolute; inset: -24px; background: var(--bg) center / cover; filter: blur(22px) brightness(0.55) saturate(1.15); }
+.post-card .card-cover-wrap .card-cover { position: relative; width: auto; max-width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; margin: 0 auto; border-radius: 0; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
 .post-cover { margin-top: 0; }
 
 /* «ما قاله المسافرون»: كل تعليقات المقالات */
