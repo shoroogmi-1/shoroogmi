@@ -986,7 +986,7 @@ def build(lang):
 
     # ---------- Blog hub: صارت تعرض كل المقالات مع التصنيف والترتيب (بلا بطاقة «رحلات طويلة» المكررة) ----------
     blog = page_head(t("سجل الرحلات", "Travel Log"), t("سجل الرحلات", "Travel Log"),
-                     t("مقالات وتأملات وتقارير.", "Essays, reflections and reports.")) + articles_section
+                     t("مقالات.", "Essays.")) + articles_section
     page(lang, "blog/index.html", "blog", f"{t('سجل الرحلات', 'Travel Log')} · {me}", blog,
          t("سجل رحلات شروق المحمادي: رحلات طويلة.", "Shoroog Almehmadi's travel log: Long Journeys."))
 
