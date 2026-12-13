@@ -738,6 +738,36 @@ def build(lang):
     </section>
 """
 
+    # ---------- «أمتعة السفر» في الرئيسية: أبرز كتاب فقط (الأول في الترتيب) ----------
+    def featured_book():
+        if not BOOKS:
+            return ""
+        title, sub, pub, year, url, front, _back, _desc, _pdf = BOOKS[0]
+        title = L(title)
+        root = "../" * out_path(lang, "index.html").count("/")
+        store = (f'\n              <a class="btn btn-primary book-link" href="{url}" target="_blank" rel="noopener">🛒 {t("زيارة المتجر", "Visit the store")}</a>'
+                 if url else "")
+        return f"""    <section class="section featured-book">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">{t("أمتعة السفر", "Luggage")}</h2><a class="more" href="books.html">{t("كل الأمتعة ←", "All the luggage →")}</a>
+        </div>
+        <div class="books mine-list">
+          <article class="book mine">
+            <div class="covers"><a href="books.html"><img src="{root}assets/books/{front}" alt="{t("الغلاف الأمامي لكتاب", "Front cover of")} {title}" width="900" height="1253" loading="lazy"></a></div>
+            <div class="book-info">
+              <h3>{title}</h3>
+              <p class="subtitle">{L(sub)}</p>
+              <p class="author">{L(pub)} · {L(year)}</p>
+              <div class="book-actions">{store}
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+"""
+
     # ---------- «مقال اليوم»: المقال المنشور خلال آخر ٢٤ ساعة، ثم يختفي من هنا ويبقى في المقالات ----------
     # الصفحة ثابتة، فالحكم على الـ٢٤ ساعة يتولاه script.js من وقت النشر (data-ts) وقت فتح الصفحة.
     def today_article(prefix):
@@ -831,6 +861,7 @@ def build(lang):
 
 {latest("blog/", "blog/articles.html", hook=True) if ARTICLES else ""}
 {readers_picks("blog/")}
+{featured_book()}
 
     <section class="stats-end">
       <div class="container">
