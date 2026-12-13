@@ -56,6 +56,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/contact.html"/>
   </url>
   <url>
+    <loc>https://shoroogmi.com/blog/articles/mustadhbu-al-alam.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/mustadhbu-al-alam.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/blog/articles/mustadhbu-al-alam.html"/>
+  </url>
+  <url>
     <loc>https://shoroogmi.com/blog/articles/sabab-tasmiyat-surat-al-anam.html</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/sabab-tasmiyat-surat-al-anam.html"/>
@@ -913,6 +919,12 @@
     <loc>https://shoroogmi.com/en/contact.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://shoroogmi.com/en/blog/articles/mustadhbu-al-alam.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/mustadhbu-al-alam.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/blog/articles/mustadhbu-al-alam.html"/>
   </url>
   <url>
     <loc>https://shoroogmi.com/en/blog/articles/sabab-tasmiyat-surat-al-anam.html</loc>
