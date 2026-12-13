@@ -144,7 +144,6 @@ def page(lang, path, key, title, body, desc, alt=None, icon=None, image=None, og
         <a href="{h}books.html"{act("books")}>{t("أمتعة السفر", "Luggage")}</a>
         <a href="{h}testimonials.html"{act("testimonials")}>{t("ما قاله المسافرون", "Reviews")}</a>
         <a href="{h}contact.html"{act("contact")}>{t("برج المراقبة", "Control Tower")}</a>
-        <a class="lang-switch" href="{switch}" hreflang="{other}" lang="{other}">{t("English", "العربية")}</a>
       </nav>
     </div>
   </header>
