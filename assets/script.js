@@ -1551,19 +1551,3 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
   box.querySelector(".today-list").hidden = !shown;
   box.querySelector(".today-empty").hidden = shown > 0;
 })();
-
-// ---------- تلميحة التعريف بميزة «تذكرة»: في كل صفحات الموقع العربية لمدة شهرين ----------
-(function () {
-  if (document.documentElement.lang !== "ar" || Date.now() >= Date.parse("2027-02-05T00:00:00+03:00")) return;
-  var box = document.createElement("aside");
-  box.className = "tz-hint";
-  box.innerHTML = '<a href="/#tazkira">💡ميزة جديدة: تذكرة فيها اقتباسات تختفي في ٢٤ ساعة جرّبها من هنا!</a><button type="button" aria-label="إغلاق التلميحة">✕</button>';
-  document.body.appendChild(box);
-  function off() { box.remove(); } // الإغلاق للصفحة الحالية فقط، وتعود في غيرها طوال الشهرين
-  box.querySelector("button").addEventListener("click", off);
-  box.querySelector("a").addEventListener("click", function (e) {
-    var btn = document.querySelector(".tz-bar .tz-status");
-    off();
-    if (btn && btn.tzOpen) { e.preventDefault(); btn.click(); }
-  });
-})();
