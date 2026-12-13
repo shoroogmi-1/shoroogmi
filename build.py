@@ -815,7 +815,6 @@ def build(lang):
         <p class="lead">{L(HOME["lead"])}</p>
         <div class="hero-actions">
           <a href="blog/index.html" class="btn btn-primary">{t("سجل الرحلات", "Travel Log")}</a>
-          <a href="sira.html" class="btn btn-ghost">{t("جواز سفر", "Passport")}</a>
         </div>
       </div>
     </section>
@@ -825,7 +824,6 @@ def build(lang):
       <div class="container">
         <h2 class="section-title">{t("مُشعشعة", "Radiant")}</h2>
         <div class="tiles">
-          <a class="tile" href="sira.html"><span class="tile-icon">🛂</span><h3>{t("جواز سفر", "Passport")}</h3><p>{t("هوية الكاتبة وسيرة موجزة.", "The writer's identity and a brief biography.")}</p></a>
           <a class="tile" href="blog/index.html"><span class="tile-icon">✍️</span><h3>{t("سجل الرحلات", "Travel Log")}</h3><p>{t("مقالات وتأملات وتقارير.", "Essays, reflections and reports.")}</p></a>
           <a class="tile" href="books.html"><span class="tile-icon">📚</span><h3>{t("أمتعة السفر", "Luggage")}</h3><p>{t("كتب تسليك في الرحلة.", "Books to keep you company on the journey.")}</p></a>
         </div>
