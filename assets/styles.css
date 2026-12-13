@@ -486,6 +486,12 @@ h1, h2, h3 { font-family: var(--font-sans); font-weight: 700; line-height: 1.45;
   border: 1px solid var(--border); background: var(--card); color: var(--ink); cursor: pointer;
 }
 .filter.active { background: var(--sun); border-color: var(--sun); color: #16324f; font-weight: 700; }
+.select-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+.select-field select {
+  font-family: inherit; font-size: 0.95rem; padding: 8px 16px; border-radius: 999px; min-width: 190px;
+  border: 1px solid var(--border); background: var(--card); color: var(--ink); cursor: pointer;
+}
+.select-field select:focus-visible { outline: 2px solid var(--sun); outline-offset: 1px; }
 .search {
   font-family: inherit; font-size: 1rem; padding: 10px 18px; border-radius: 999px; min-width: 240px;
   border: 1px solid var(--border); background: var(--card); color: var(--ink);

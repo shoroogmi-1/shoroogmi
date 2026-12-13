@@ -60,6 +60,28 @@ if (grid) {
   const fromHash = decodeURIComponent(location.hash.slice(1));
   const hashBtn = fromHash && [...buttons].find((b) => b.dataset.filter === fromHash);
   if (hashBtn) choose(hashBtn);
+
+  // صفحة الرحلات الطويلة: قائمة منسدلة للتصنيف حسب الموضوع، وأخرى للترتيب حسب التاريخ
+  const topicSelect = document.querySelector(".filter-select");
+  const sortSelect = document.querySelector(".sort-select");
+  if (topicSelect) {
+    topicSelect.addEventListener("change", () => {
+      tag = topicSelect.value;
+      intros.forEach((el) => (el.hidden = el.dataset.for !== tag));
+      apply();
+    });
+    if (fromHash && [...topicSelect.options].some((o) => o.value === fromHash)) {
+      topicSelect.value = fromHash;
+      topicSelect.dispatchEvent(new Event("change"));
+    }
+  }
+  if (sortSelect) {
+    const original = [...items];
+    sortSelect.addEventListener("change", () => {
+      const list = sortSelect.value === "old" ? [...original].reverse() : original;
+      list.forEach((el) => grid.appendChild(el));
+    });
+  }
 }
 
 // Reveal on scroll

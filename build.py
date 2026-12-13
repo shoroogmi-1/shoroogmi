@@ -698,7 +698,7 @@ def build(lang):
         """p is the path prefix from the current page to the blog folder.
         hook: show the article's chosen quote (اقتباس) instead of the excerpt, used on the home page."""
         thumb = (f'\n            <img class="card-cover" src="/{a["cover"]}" alt="" loading="lazy">' if a["cover"] else "")
-        return f"""          <article class="post-card{" has-cover" if a["cover"] else ""}" data-tag="{'|'.join(a["tag"])}">{thumb}
+        return f"""          <article class="post-card{" has-cover" if a["cover"] else ""}" data-tag="{'|'.join(a["tag"])}" data-ts="{a["ts"]}">{thumb}
 {tags_html(a["tag"], "            ")}
             <h3><a class="stretched" href="{p}articles/{a["slug"]}.html">{a["title"]}</a></h3>
             <p>{q1 + a["quote"] + q2 if hook else a["excerpt"]}</p>
@@ -750,7 +750,7 @@ def build(lang):
               <span class="today-cap">{t("تاريخ النشر", "Published")}</span>
               <span class="today-weekday">{fmt_weekday(lang, a["iso"])}</span>
               <b class="today-num">{num(int(a["iso"][8:]))}</b>
-              <span class="today-month">{t(AR_MONTHS[int(a["iso"][5:7]) - 1], EN_MONTHS[int(a["iso"][5:7]) - 1])} {num(int(a["iso"][:4]))}</span>{f'{chr(10)}              <span class="today-time">🕘 {a["time"]}</span>' if a["time"] else ""}
+              <span class="today-month">{t(AR_MONTHS[int(a["iso"][5:7]) - 1], EN_MONTHS[int(a["iso"][5:7]) - 1])} {num(int(a["iso"][:4]))}</span>
             </div>
 {article_card(a, prefix, hook=True)}
           </div>""" for a in recent)
@@ -970,8 +970,16 @@ def build(lang):
       <div class="container">
         <div class="toolbar">
           <div class="filters">
-            <button class="filter active" data-filter="all">{t("الكل", "All")}</button>
-{chr(10).join(f'            <button class="filter" data-filter="{c}">{c}</button>' for c in cats)}
+            <label class="select-field"><span>{t("التصنيف حسب الموضوع", "Filter by topic")}</span>
+              <select class="filter-select" aria-label="{t("التصنيف حسب الموضوع", "Filter by topic")}">
+                <option value="all">{t("الكل", "All")}</option>
+{chr(10).join(f'                <option value="{c}">{c}</option>' for c in cats)}
+              </select></label>
+            <label class="select-field"><span>{t("الترتيب حسب التاريخ", "Sort by date")}</span>
+              <select class="sort-select" aria-label="{t("الترتيب حسب التاريخ", "Sort by date")}">
+                <option value="new">{t("من الأحدث إلى الأقدم", "Newest to oldest")}</option>
+                <option value="old">{t("من الأقدم إلى الأحدث", "Oldest to newest")}</option>
+              </select></label>
           </div>
           <input class="search" type="search" placeholder="{t("ابحث في الرحلات…", "Search the journeys…")}" aria-label="{t("ابحث في الرحلات الطويلة", "Search the long journeys")}">
         </div>
@@ -1246,7 +1254,7 @@ def build(lang):
 {tags_html(tag, "        ")}
         <h1>{title}</h1>
         <ul class="post-meta">
-          <li>📅 {a["date"]}</li>{f"{chr(10)}          <li>🕘 {a['time']}</li>" if a["time"] else ""}
+          <li>📅 {a["date"]}</li>
           <li>⏱️ {a["read"]} {t("قراءة", "read")}</li>
           <li>👤 <b class="visit-count">…</b> {t("قرّاء", "readers")}</li>
         </ul>
