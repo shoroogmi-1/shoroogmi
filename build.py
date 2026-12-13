@@ -954,37 +954,8 @@ def build(lang):
     page(lang, "sira.html", "sira", f"{t('جواز سفر', 'Passport')} · {me}", sira,
          t("جواز سفر شروق المحمادي: خريطة رحلتها من ١٩٩٩.", "Shoroog Almehmadi's passport: the map of her journey since 1999."))
 
-    # ---------- Blog hub ----------
-    blog = page_head(t("سجل الرحلات", "Travel Log"), t("سجل الرحلات", "Travel Log"),
-                     t("مقالات وتأملات وتقارير.", "Essays, reflections and reports.")) + f"""
-    <section class="section">
-      <div class="container">
-        <div class="blog-split">
-          <a class="blog-door" href="articles.html">
-            <span class="door-icon">✍️</span>
-            <h2>{t("رحلات طويلة", "Long Journeys")}</h2>
-            <p>{t("مقالات وتأملات بين الثقيلة والخفيفة.", "Essays and reflections, from the weighty to the light.")}</p>
-            <span class="count">{num(len(ARTICLES))} {t("رحلات", "journeys")}</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-{latest("", "articles.html") if ARTICLES else ""}
-"""
-    page(lang, "blog/index.html", "blog", f"{t('سجل الرحلات', 'Travel Log')} · {me}", blog,
-         t("سجل رحلات شروق المحمادي: رحلات طويلة.", "Shoroog Almehmadi's travel log: Long Journeys."))
-
-    crumbs_tpl = (f'        <nav class="crumbs" aria-label="{t("مسار التنقل", "Breadcrumb")}"><a href="index.html">'
-                  f'{t("سجل الرحلات", "Travel Log")}</a> / <span>{{}}</span></nav>\n')
-
-    # ---------- Articles ----------
     cats = CATEGORIES if lang == "ar" else [CATEGORIES_EN[c] for c in CATEGORIES]
-    articles = page_head(t("سجل الرحلات", "Travel Log"), t("رحلات طويلة", "Long Journeys"),
-                         t("تأملات في القرآن والسنة، ومقالات نفسية واجتماعية وفكرية وإعلامية، والزاوية ٣٦، وقصائد.",
-                           "Reflections on the Quran and Sunnah, psychological, social, intellectual and media essays, Corner 36, and poems."),
-                         crumbs_tpl.format(t("رحلات طويلة", "Long Journeys"))) + f"""
-    <section class="section">
+    articles_section = f"""    <section class="section">
       <div class="container">
         <div class="toolbar">
           <div class="filters">
@@ -1012,6 +983,21 @@ def build(lang):
       </div>
     </section>
 """
+
+    # ---------- Blog hub: صارت تعرض كل المقالات مع التصنيف والترتيب (بلا بطاقة «رحلات طويلة» المكررة) ----------
+    blog = page_head(t("سجل الرحلات", "Travel Log"), t("سجل الرحلات", "Travel Log"),
+                     t("مقالات وتأملات وتقارير.", "Essays, reflections and reports.")) + articles_section
+    page(lang, "blog/index.html", "blog", f"{t('سجل الرحلات', 'Travel Log')} · {me}", blog,
+         t("سجل رحلات شروق المحمادي: رحلات طويلة.", "Shoroog Almehmadi's travel log: Long Journeys."))
+
+    crumbs_tpl = (f'        <nav class="crumbs" aria-label="{t("مسار التنقل", "Breadcrumb")}"><a href="index.html">'
+                  f'{t("سجل الرحلات", "Travel Log")}</a> / <span>{{}}</span></nav>\n')
+
+    # ---------- Articles ----------
+    articles = page_head(t("سجل الرحلات", "Travel Log"), t("رحلات طويلة", "Long Journeys"),
+                         t("تأملات في القرآن والسنة، ومقالات نفسية واجتماعية وفكرية وإعلامية، والزاوية ٣٦، وقصائد.",
+                           "Reflections on the Quran and Sunnah, psychological, social, intellectual and media essays, Corner 36, and poems."),
+                         crumbs_tpl.format(t("رحلات طويلة", "Long Journeys"))) + articles_section
     page(lang, "blog/articles.html", "blog-articles", f"{t('رحلات طويلة', 'Long Journeys')} · {me}", articles,
          t("رحلات شروق المحمادي الطويلة.", "Shoroog Almehmadi's long journeys."))
 
