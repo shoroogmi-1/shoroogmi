@@ -355,8 +355,8 @@ if (post) {
     likeBtn.setAttribute("aria-pressed", "true");
     likeBtn.querySelector(".heart").textContent = "❤️";
   }
-  if (store(`sm-liked-${slug}`)) markLiked();
-  likeBtn.addEventListener("click", async () => {
+  if (likeBtn && store(`sm-liked-${slug}`)) markLiked();
+  if (likeBtn) likeBtn.addEventListener("click", async () => {
     likeBtn.classList.remove("pop");
     void likeBtn.offsetWidth;
     likeBtn.classList.add("pop");

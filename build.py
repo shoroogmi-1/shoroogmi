@@ -1255,11 +1255,8 @@ def build(lang):
         <h1>{title}</h1>
         <ul class="post-meta">
           <li>📅 {a["date"]}</li>
-          <li>⏱️ {a["read"]} {t("قراءة", "read")}</li>
-          <li>👤 <b class="visit-count">…</b> {t("قرّاء", "readers")}</li>
         </ul>
         <div class="engage">
-          <button class="like-btn" type="button" aria-pressed="false" aria-label="{t("جميل!", "Lovely!")}"><span class="heart" aria-hidden="true">❤️</span> <b class="like-count" hidden></b></button>
           {share_btn(lang, f"blog/articles/{slug}.html", title).replace(f' {t("شارك الرابط", "Share the link")}</button>', ' <b class="share-count" hidden></b></button>').replace('<button class="share-btn"', f'<button class="share-btn" aria-label="{t("شارك الرابط", "Share the link")}"', 1)}
         </div>
       </div>
