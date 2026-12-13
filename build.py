@@ -849,16 +849,6 @@ def build(lang):
     </section>
 
 {today_article("blog/")}
-    <section class="section">
-      <div class="container">
-        <h2 class="section-title">{t("مُشعشعة", "Radiant")}</h2>
-        <div class="tiles">
-          <a class="tile" href="blog/index.html"><span class="tile-icon">✍️</span><h3>{t("سجل الرحلات", "Travel Log")}</h3><p>{t("مقالات وتأملات وتقارير.", "Essays, reflections and reports.")}</p></a>
-          <a class="tile" href="books.html"><span class="tile-icon">📚</span><h3>{t("أمتعة السفر", "Luggage")}</h3><p>{t("كتب تسليك في الرحلة.", "Books to keep you company on the journey.")}</p></a>
-        </div>
-      </div>
-    </section>
-
 {latest("blog/", "blog/articles.html", hook=True) if ARTICLES else ""}
 {readers_picks("blog/")}
 {featured_book()}
