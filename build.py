@@ -165,10 +165,6 @@ def page(lang, path, key, title, body, desc, alt=None, icon=None, image=None, og
         <p class="form-status" role="status"></p>
       </form>
       <nav class="footer-links" aria-label="{t("روابط التذييل", "Footer links")}">
-        <a href="{h}sira.html">{t("جواز سفر", "Passport")}</a>
-        <a href="{h}blog/articles.html">{t("رحلات طويلة", "Long Journeys")}</a>
-        <a href="{h}books.html">{t("أمتعة السفر", "Luggage")}</a>
-        <a href="{h}testimonials.html">{t("ما قاله المسافرون", "What Travelers Said")}</a>
         <a href="{h}contact.html">{t("برج المراقبة", "Control Tower")}</a>
       </nav>
       <div class="footer-social">{"".join(f'<a class="ci ci-{ic}" href="{u}" target="_blank" rel="noopener me" aria-label="{t(*lb)}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="{BRAND_ICONS[ic]}"/></svg></a>' for ic, lb, _, u in CONTACTS if u and not u.startswith("mailto:"))}</div>
