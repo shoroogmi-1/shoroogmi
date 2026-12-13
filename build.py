@@ -572,10 +572,9 @@ def tz_stats(lang):
     if not TAZKIRA:
         return ""
     stamps = " ".join(t["ts"] for t in TAZKIRA)
-    a, b = ("عدد التذاكر", "مشاهدات التذاكر") if lang == "ar" else ("Tickets", "Ticket views")
+    a = "عدد التذاكر" if lang == "ar" else "Tickets"
     return f"""
-          <li><a href="tazkira.html">🎫 {a}: <b data-tz-count="{stamps}">…</b></a></li>
-          <li>👀 {b}: <b data-tz-views>…</b></li>"""
+          <li><a href="tazkira.html">🎫 {a}: <b data-tz-count="{stamps}">…</b></a></li>"""
 
 
 TZ_CHARS, TZ_LINES, TZ_WIDTH = 700, 10, 40  # حد البطاقة: ٧٠٠ حرف و١٠ أسطر (السطر نحو ٤٠ حرفًا)
