@@ -477,7 +477,7 @@ def articles_for(lang):
                       if mm and mm.group(2).lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".gif")) and media_path(mm.group(2))), None)
         cover = media_path(m["image"]) if m.get("image") and media_path(m["image"]) else (media_path(first) if first else None)
         out.append({
-            "slug": slug, "tag": tags, "title": title, "excerpt": excerpt, "cover": cover,
+            "slug": slug, "tag": tags, "title": title, "excerpt": excerpt, "cover": cover, "cover_full": m.get("cover_fit") == "full",
             "cover_in_body": bool(cover and first and media_path(first) == cover),
             "has_excerpt": bool(m.get("excerpt")) if lang == "ar" else bool(excerpt and en.get("excerpt")), "quote": quote, "blocks": blocks, "poem": poem,
             "date": fmt_date(lang, m["date"]), "iso": m["date"], "read": read_time(lang, blocks),
@@ -1247,8 +1247,8 @@ def build(lang):
             nav += f'<a class="pn next" href="{newer["slug"]}.html"><span>{t("الرحلة التالية", "Next journey")}</span>{newer["title"]}</a>'
         related = [r for r in group if set(r["tag"]) & set(tag) and r is not a][:2]
         lead_blocks = [x for k, x in a["blocks"] if k != "h2"][:2]
-        body = f"""    <section class="page-hero article-hero{" has-cover" if a["cover"] else ""}">
-{f'      <img class="hero-cover" src="{art_root}{a["cover"]}" alt="{plain_alt(title)}" fetchpriority="high">{chr(10)}' if a["cover"] else '      <div class="clouds" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c2"></span></div>' + chr(10)}      <div class="container narrow">
+        body = f"""    <section class="page-hero article-hero{" has-cover" if a["cover"] else ""}{" cover-full" if a["cover_full"] and a["cover"] else ""}">
+{f'      <img class="hero-cover-bg" src="{art_root}{a["cover"]}" alt="" aria-hidden="true">{chr(10)}' if a["cover_full"] and a["cover"] else ""}{f'      <img class="hero-cover" src="{art_root}{a["cover"]}" alt="{plain_alt(title)}" fetchpriority="high">{chr(10)}' if a["cover"] else '      <div class="clouds" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c2"></span></div>' + chr(10)}      <div class="container narrow">
         <nav class="crumbs" aria-label="{t("مسار التنقل", "Breadcrumb")}"><a href="../index.html">{t("سجل الرحلات", "Travel Log")}</a> / <a href="../articles.html">{t("رحلات طويلة", "Long Journeys")}</a></nav>
 {tags_html(tag, "        ")}
         <h1>{title}</h1>

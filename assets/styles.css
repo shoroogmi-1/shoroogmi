@@ -1022,5 +1022,12 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 .article-hero.has-cover .post-meta li { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.3); color: #fff;
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 
+/* غلاف كامل (مقالات غلافها كتاب طولي): يُعرض الغلاف كاملًا بلا قصّ فوق خلفية ضبابية منه */
+.article-hero.cover-full { flex-direction: column; justify-content: flex-start; align-items: center; min-height: 0; padding: 34px 0 0; overflow: hidden; }
+.article-hero.cover-full .hero-cover-bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(28px) brightness(0.55) saturate(1.15); }
+.article-hero.cover-full .hero-cover { position: relative; inset: auto; z-index: 1; width: auto; height: auto; max-width: min(74vw, 340px); max-height: 66vh; object-fit: contain; border-radius: 8px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); }
+.article-hero.cover-full::after { background: linear-gradient(180deg, rgba(8, 18, 32, 0) 40%, rgba(8, 18, 32, 0.75) 100%); }
+.article-hero.cover-full .container { align-self: stretch; padding-top: 26px; padding-bottom: 34px; }
+
 /* أمتعة السفر في الرئيسية: غلاف واحد */
 .featured-book .covers { grid-template-columns: 1fr; max-width: 280px; margin-inline: auto; }
