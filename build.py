@@ -849,7 +849,6 @@ def build(lang):
     </section>
 
 {today_article("blog/")}
-{latest("blog/", "blog/articles.html", hook=True) if ARTICLES else ""}
 {readers_picks("blog/")}
 {featured_book()}
 
