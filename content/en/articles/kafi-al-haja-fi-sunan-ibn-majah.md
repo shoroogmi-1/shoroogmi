@@ -116,7 +116,7 @@ His saying **(will sit with Allah)** means: their nearness to Allah is in propor
 
 On the authority of the Messenger of Allah ﷺ, who said: **"When the first night of Ramadan comes, the devils and the rebellious jinn are chained, the gates of the Fire are closed and not one of them is opened, and the gates of Paradise are opened and not one of them is closed."** (Authentic).
 
-(And the gates of Paradise are opened): that is, to bring mercy near to the servants. For this reason, in some narrations it is "the gates of mercy" and in others "the gates of heaven". This indicates that the gates of Paradise had been closed, and it does not contradict His saying, Exalted is He: ﴿جَنَّٰتِ عَدۡنٖ مُّفَتَّحَةٗ لَّهُمُ ٱلۡأَبۡوَٰبُ﴾ ("Gardens of perpetual residence, their gates open to them") (Al-Sindi).
+(And the gates of Paradise are opened): that is, to bring mercy near to the servants. For this reason, in some narrations it is "the gates of mercy" and in others "the gates of heaven". This indicates that the gates of Paradise had been closed, and it does not contradict His saying, Exalted is He: ﴿جَنَّاتِ عَدْنٍ مُفَتَّحَةً لَهُمُ الْأَبْوَابُ﴾ ("Gardens of perpetual residence, their gates open to them") (Al-Sindi).
 
 **"He used to take care to fast on Mondays and Thursdays."**
 That is: he would seek them out and intend them, as the more fitting and preferable (Authentic).
@@ -129,7 +129,7 @@ The angels pray for the one who is fasting.
 
 On the authority of the Prophet ﷺ, who said: **"The one who eats and is grateful has the status of the one who fasts and is patient."** (Authentic).
 
-Al-Hakim al-Tirmidhi, in *Nawadir al-Usul*: The nation of Muhammad ﷺ has been singled out among the nations in the matter of supplication, as Allah, Exalted is He, says ﴿ٱدۡعُونِيٓ أَسۡتَجِبۡ لَكُمۡ﴾ ("Call upon Me; I will respond to you") [Ghafir: 60]; that was only for the Prophets, and this nation was given what the Prophets were given. When confusion entered their affairs because of the desires that took hold of their hearts, their hearts were veiled. Fasting restrains the self from desires, so when a person leaves desire out of his heart, the heart becomes pure and his supplication comes from an empty heart, from which the darkness of desires has departed and which the lights have taken over. If what he asked for is in what is decreed for him, it is hastened; if not, it is stored up for him in the Hereafter. End. And Allah knows best. (Quoted from al-Sindi).
+Al-Hakim al-Tirmidhi, in *Nawadir al-Usul*: The nation of Muhammad ﷺ has been singled out among the nations in the matter of supplication, as Allah, Exalted is He, says ﴿ادْعُونِي أَسْتَجِبْ لَكُمْ﴾ ("Call upon Me; I will respond to you") [Ghafir: 60]; that was only for the Prophets, and this nation was given what the Prophets were given. When confusion entered their affairs because of the desires that took hold of their hearts, their hearts were veiled. Fasting restrains the self from desires, so when a person leaves desire out of his heart, the heart becomes pure and his supplication comes from an empty heart, from which the darkness of desires has departed and which the lights have taken over. If what he asked for is in what is decreed for him, it is hastened; if not, it is stored up for him in the Hereafter. End. And Allah knows best. (Quoted from al-Sindi).
 
 ## Zakat
 
@@ -219,7 +219,7 @@ His saying: **(May you be good)**: al-Tibi said: it is a supplication for him th
 
 On the authority of the Prophet ﷺ, who said: **"Allah has not sent down a disease except that He sent down a cure for it."** - Authentic.
 
-His saying: (Allah has not sent down): that is, created. Since creation from Allah, Exalted is He, comes through some heavenly causes, He expressed it as "sending down", and expressed creation as sending down, because the creative command descends from the heaven. Exalted is He, who says: ﴿يُدَبِّرُ ٱلۡأَمۡرَ مِنَ ٱلسَّمَآءِ إِلَىٰ ٱلۡأَرۡضِ﴾ ("He arranges [each] matter from the heaven to the earth").
+His saying: (Allah has not sent down): that is, created. Since creation from Allah, Exalted is He, comes through some heavenly causes, He expressed it as "sending down", and expressed creation as sending down, because the creative command descends from the heaven. Exalted is He, who says: ﴿يُدَبِّرُ الْأَمْرَ مِنَ السَّمَاءِ إِلَى الْأَرْضِ﴾ ("He arranges [each] matter from the heaven to the earth").
 
 He said: The Messenger of Allah ﷺ said: **"Do not force your sick to eat and drink, for Allah feeds them and gives them drink."** - Good (hasan).
 
@@ -419,7 +419,7 @@ So it is known that the validity of a kunya does not depend on having a child, b
 
 The believer is trusting and noble; and it was said it may be a statement: that is, the praised believer is the shrewd and resolute one, who is not approached from the side of heedlessness and deceived time after time without noticing it; and it may be a prohibition: that is, he should not be heedless, but should be alert and sensible. And Allah knows best.
 
-﴿وَلَا تَنَابَزُواْ بِٱلۡأَلۡقَٰبِ﴾ ("And do not insult one another by nicknames") [Al-Hujurat: 11] That is: do not call one another by bad nicknames; *nabz* is customarily specific to what is bad. Al-Sindi.
+﴿وَلَا تَنَابَزُوا بِالْأَلْقَابِ﴾ ("And do not insult one another by nicknames") [Al-Hujurat: 11] That is: do not call one another by bad nicknames; *nabz* is customarily specific to what is bad. Al-Sindi.
 
 **"No one tells stories to the people except an emir, one under an emir, or one who shows off."** - Authentic.
 
@@ -473,7 +473,7 @@ Keep up good expectation and hold fast to it until death comes while you are in 
 
 So whoever does not keep up good expectation of Allah during his life, how will he die upon it? For whoever lives on something dies on it.
 
-**"That the Messenger of Allah ﷺ recited this verse ﴿هُوَ أَهۡلُ ٱلتَّقۡوَىٰ وَأَهۡلُ ٱلۡمَغۡفِرَةِ﴾ ("He is the Lord of righteousness and the Lord of forgiveness") [Al-Muddaththir: 56] and said: Allah, Mighty and Majestic, said: I am worthy to be feared, so let no other god be set up with Me; so whoever fears setting up another god with Me, I am worthy to forgive him."** - Weak.
+**"That the Messenger of Allah ﷺ recited this verse ﴿هُوَ أَهْلُ التَّقْوَى وَأَهْلُ الْمَغْفِرَةِ﴾ ("He is the Lord of righteousness and the Lord of forgiveness") [Al-Muddaththir: 56] and said: Allah, Mighty and Majestic, said: I am worthy to be feared, so let no other god be set up with Me; so whoever fears setting up another god with Me, I am worthy to forgive him."** - Weak.
 
 ## Dreams
 
