@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "items": [
   {
    "slug": "nazariyyat-dharhum",
@@ -92,6 +92,12 @@
    "score": 2
   },
   {
+   "slug": "sana-barqih",
+   "reads": 2,
+   "likes": 0,
+   "score": 2
+  },
+  {
    "slug": "2026-10-24-0011",
    "reads": 1,
    "likes": 0,
@@ -111,12 +117,6 @@
   },
   {
    "slug": "al-hawiyya",
-   "reads": 1,
-   "likes": 0,
-   "score": 1
-  },
-  {
-   "slug": "al-ijtima-bad-al-iftiraq",
    "reads": 1,
    "likes": 0,
    "score": 1
