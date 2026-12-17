@@ -56,6 +56,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/contact.html"/>
   </url>
   <url>
+    <loc>https://shoroogmi.com/blog/articles/sikodrama-al-huzn-ash-shii.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/sikodrama-al-huzn-ash-shii.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/blog/articles/sikodrama-al-huzn-ash-shii.html"/>
+  </url>
+  <url>
     <loc>https://shoroogmi.com/blog/articles/anwa-al-qunut.html</loc>
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/anwa-al-qunut.html"/>
@@ -925,6 +931,12 @@
     <loc>https://shoroogmi.com/en/contact.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://shoroogmi.com/en/blog/articles/sikodrama-al-huzn-ash-shii.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/sikodrama-al-huzn-ash-shii.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/blog/articles/sikodrama-al-huzn-ash-shii.html"/>
   </url>
   <url>
     <loc>https://shoroogmi.com/en/blog/articles/anwa-al-qunut.html</loc>
