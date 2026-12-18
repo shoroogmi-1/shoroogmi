@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "items": [
   {
    "slug": "nazariyyat-dharhum",
@@ -35,6 +35,12 @@
    "slug": "zaman-as-suhula",
    "reads": 6,
    "likes": 0,
+   "score": 6
+  },
+  {
+   "slug": "ruyat-allah-bil-qamar",
+   "reads": 4,
+   "likes": 1,
    "score": 6
   },
   {
@@ -111,12 +117,6 @@
   },
   {
    "slug": "akhtar-ash-shuhra",
-   "reads": 1,
-   "likes": 0,
-   "score": 1
-  },
-  {
-   "slug": "al-hawiyya",
    "reads": 1,
    "likes": 0,
    "score": 1
