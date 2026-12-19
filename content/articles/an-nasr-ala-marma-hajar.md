@@ -1,7 +1,7 @@
 ---
 title: "النصر على مرمى حجر"
 date: "2026-12-19"
-time: "11:45"
+time: "11:50"
 category:
 - تأملات في القرآن والسنة
 image: an-nasr-ala-marma-hajar-cover.jpg
