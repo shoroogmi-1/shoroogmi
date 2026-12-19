@@ -56,6 +56,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/contact.html"/>
   </url>
   <url>
+    <loc>https://shoroogmi.com/blog/articles/an-nasr-ala-marma-hajar.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/an-nasr-ala-marma-hajar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/blog/articles/an-nasr-ala-marma-hajar.html"/>
+  </url>
+  <url>
     <loc>https://shoroogmi.com/blog/articles/sikodrama-al-huzn-ash-shii.html</loc>
     <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/sikodrama-al-huzn-ash-shii.html"/>
@@ -931,6 +937,12 @@
     <loc>https://shoroogmi.com/en/contact.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://shoroogmi.com/en/blog/articles/an-nasr-ala-marma-hajar.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/an-nasr-ala-marma-hajar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/blog/articles/an-nasr-ala-marma-hajar.html"/>
   </url>
   <url>
     <loc>https://shoroogmi.com/en/blog/articles/sikodrama-al-huzn-ash-shii.html</loc>
