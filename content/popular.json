@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "items": [
   {
    "slug": "nazariyyat-dharhum",
@@ -68,6 +68,12 @@
    "score": 2
   },
   {
+   "slug": "al-khuluq-as-sabab-fil-hidaya",
+   "reads": 2,
+   "likes": 0,
+   "score": 2
+  },
+  {
    "slug": "an-niyya-as-saliha-sabab-fi-ar-rizq",
    "reads": 2,
    "likes": 0,
@@ -104,22 +110,16 @@
    "score": 2
   },
   {
-   "slug": "sana-barqih",
+   "slug": "sabab-tasmiyat-surat-al-anam",
    "reads": 2,
    "likes": 0,
    "score": 2
   },
   {
-   "slug": "2026-10-24-0011",
-   "reads": 1,
+   "slug": "sana-barqih",
+   "reads": 2,
    "likes": 0,
-   "score": 1
-  },
-  {
-   "slug": "2026-10-24-0015",
-   "reads": 1,
-   "likes": 0,
-   "score": 1
+   "score": 2
   }
  ]
 }
