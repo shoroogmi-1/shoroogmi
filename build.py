@@ -226,12 +226,6 @@ POPULAR = json.load(open(_pop, encoding="utf-8")).get("items", []) if os.path.ex
 # «اختيار الموقع» في الرئيسية: أسماء ملفات المقالات التي تختارها الكاتبة
 SITE_PICKS = ["nazariyyat-dharhum", "sikodrama-al-huzn-ash-shii", "shuab-al-alaqa"]
 
-# شعار الزاوية ٣٦
-ZAWIYA_LOGO = "assets/images/zawiya-36-logo.png"
-
-# شريك الزاوية ٣٦
-CREATIVE_FORUM = "https://creativeforum.sa/%d8%b7%d9%84%d8%a8-%d8%a7%d8%b3%d8%aa%d8%b4%d8%a7%d8%b1%d8%a9/"
-
 # بصمة لكل ملف تنسيق/برمجة تُضاف إلى رابطه، فيحمّل المتصفح النسخة الجديدة فور أي تعديل بدل نسخته المخزّنة
 ASSET_V = {f: hashlib.md5(open(os.path.join(ROOT, "assets", f), "rb").read()).hexdigest()[:8] for f in ("styles.css", "script.js")}
 
@@ -299,11 +293,8 @@ EN_FIELDS = {"Title": "title"}
 # تصنيفات «رحلات طويلة» بالترتيب الذي تظهر به أزرار الفرز. «التصنيف» في كل مقال يجب أن يكون واحدًا منها.
 # تصنيفات «رحلات طويلة» من content/data/journeys.yml، بالترتيب الذي تظهر به أزرار الفرز
 CATEGORIES = [str(c["ar"]).strip() for c in JOURNEYS.get("categories", []) if c.get("ar")]
-# «الزاوية ٣٦» صارت تصنيفًا من تصنيفات رحلات طويلة (صفحتها القديمة تحوّل إليه)
-ZAWIYA_TAG = "الزاوية ٣٦"
 # اسم كل تصنيف في النسخة الإنجليزية
 CATEGORIES_EN = {str(c["ar"]).strip(): str(c.get("en") or c["ar"]).strip() for c in JOURNEYS.get("categories", []) if c.get("ar")}
-CATEGORIES_EN.setdefault(ZAWIYA_TAG, "Corner 36")
 
 
 IMG_RE = re.compile(r"!\[([^\]]*)\]\(<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\)")
@@ -994,10 +985,6 @@ def build(lang):
           </div>
           <input class="search" type="search" placeholder="{t("ابحث في الرحلات…", "Search the journeys…")}" aria-label="{t("ابحث في الرحلات الطويلة", "Search the long journeys")}">
         </div>
-        <div class="cat-intro" data-for="{t(ZAWIYA_TAG, CATEGORIES_EN[ZAWIYA_TAG])}" hidden>
-          <img src="{"../" * out_path(lang, "blog/articles.html").count("/")}{ZAWIYA_LOGO}" alt="{t("شعار الزاوية ٣٦", "Corner 36 logo")}" width="64" height="64">
-          <p>{t("مقالات حديثة نترجمها ونحوّرها بطريقتنا!", "Recent articles we translate and reshape our own way!")}</p>
-        </div>
         <div class="posts" data-filterable>
 {chr(10).join(article_card(a) for a in ARTICLES)}
         </div>
@@ -1017,23 +1004,21 @@ def build(lang):
 
     # ---------- Articles ----------
     articles = page_head(t("سجل الرحلات", "Travel Log"), t("رحلات طويلة", "Long Journeys"),
-                         t("تأملات في القرآن والسنة، ومقالات نفسية واجتماعية وفكرية وإعلامية، والزاوية ٣٦، وقصائد.",
-                           "Reflections on the Quran and Sunnah, psychological, social, intellectual and media essays, Corner 36, and poems."),
+                         t("تأملات في القرآن والسنة، ومقالات نفسية واجتماعية وفكرية وإعلامية، وقصائد.",
+                           "Reflections on the Quran and Sunnah, psychological, social, intellectual and media essays, and poems."),
                          crumbs_tpl.format(t("رحلات طويلة", "Long Journeys"))) + articles_section
     page(lang, "blog/articles.html", "blog-articles", f"{t('رحلات طويلة', 'Long Journeys')} · {me}", articles,
          t("رحلات شروق المحمادي الطويلة.", "Shoroog Almehmadi's long journeys."))
 
-    # ---------- Zawiya 36: صارت تصنيفًا؛ الرابط القديم يحوّل إلى رحلات طويلة مفتوحةً على التصنيف ----------
-    z_target = "articles.html#" + url_quote(t(ZAWIYA_TAG, CATEGORIES_EN[ZAWIYA_TAG]))
+    # ---------- الزاوية ٣٦ حُذفت؛ رابطها القديم يحوّل إلى رحلات طويلة ----------
     with open(os.path.join(ROOT, out_path(lang, "blog/zawiya-36.html")), "w", encoding="utf-8") as f:
         f.write(f"""<!doctype html>
 <html lang="{lang}" dir="{t('rtl', 'ltr')}"><head><meta charset="utf-8">
-<title>{t('الزاوية ٣٦', 'Corner 36')} · {me}</title>
+<title>{t('رحلات طويلة', 'Long Journeys')} · {me}</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="{SITE}{out_path(lang, 'blog/articles.html')}">
-<meta http-equiv="refresh" content="0; url={z_target}">
-<script>location.replace("{z_target}")</script>
-</head><body><p><a href="{z_target}">{t('الزاوية ٣٦', 'Corner 36')}</a></p></body></html>
+<meta http-equiv="refresh" content="0; url=articles.html">
+</head><body><p><a href="articles.html">{t('رحلات طويلة', 'Long Journeys')}</a></p></body></html>
 """)
 
     # ---------- Privacy & Terms ----------
