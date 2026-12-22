@@ -191,6 +191,8 @@ The sorrow of return: to come back without one's need having been fulfilled, or 
 
 Decline after increase: shortfall after abundance. Al-Sindi.
 
+**(O Allah, protect me from Your punishment)** In it: it is fitting for the sensible person to make sleep a means of remembering death and the resurrection that comes after it. Al-Sindi.
+
 Ibn al-Qayyim said: The most pure of existing things, the clearest, the most luminous, the noblest, and the highest in essence and rank, and the middle of them, is the Throne of the Most Merciful, Majestic is His Majesty. The nearer a thing is to the Throne, the more luminous, clear and noble it is than what is far from it. For this reason the Garden of Firdaus is the highest of the Gardens, and the noblest, the most luminous and the most majestic, because of its nearness to the Throne, as the Throne is its ceiling. And the farther a thing is from it, the darker and narrower it is. For this reason the lowest of the low is the worst of places, the narrowest, and the farthest from all good.
 
 O Allah, we ask You for the highest Firdaus of Paradise.
