@@ -4,6 +4,7 @@ date: "2026-12-17"
 time: "10:00"
 category:
 - مقالات نفسية واجتماعية
+- عقيدة ومذاهب
 image: sikodrama-al-huzn-ash-shii-cover.jpg
 ---
 
