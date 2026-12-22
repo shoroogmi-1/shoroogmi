@@ -223,6 +223,9 @@ def LISTEN_HTML(t):
 _pop = os.path.join(ROOT, "content", "popular.json")
 POPULAR = json.load(open(_pop, encoding="utf-8")).get("items", []) if os.path.exists(_pop) else []
 
+# «اختيار الموقع» في الرئيسية: أسماء ملفات المقالات التي تختارها الكاتبة
+SITE_PICKS = ["nazariyyat-dharhum", "sikodrama-al-huzn-ash-shii", "shuab-al-alaqa"]
+
 # شعار الزاوية ٣٦
 ZAWIYA_LOGO = "assets/images/zawiya-36-logo.png"
 
@@ -733,6 +736,25 @@ def build(lang):
     </section>
 """
 
+    # ---------- «اختيار الموقع»: مقالات تختارها الكاتبة بنفسها، بترتيبها ----------
+    def site_picks(prefix):
+        by_slug = {a["slug"]: a for a in ALL_ARTICLES}
+        picks = [by_slug[x] for x in SITE_PICKS if x in by_slug]
+        if not picks:
+            return ""
+        cards = "\n".join(article_card(a, prefix, hook=True) for a in picks)
+        return f"""    <section class="section site-picks">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">{t("اختيار الموقع", "Site's Choice")}</h2>
+        </div>
+        <div class="posts scroller">
+{cards}
+        </div>
+      </div>
+    </section>
+"""
+
     # ---------- «أمتعة السفر» في الرئيسية: أبرز كتاب فقط (الأول في الترتيب) ----------
     def featured_book():
         if not BOOKS:
@@ -846,6 +868,7 @@ def build(lang):
 {today_article("blog/")}
 {latest("blog/", "blog/articles.html", hook=True) if ARTICLES else ""}
 {readers_picks("blog/")}
+{site_picks("blog/")}
 {featured_book()}
 
     <section class="stats-end">
