@@ -65,6 +65,7 @@ if (grid) {
   const topicSelect = document.querySelector(".filter-select");
   const sortSelect = document.querySelector(".sort-select");
   if (topicSelect) {
+    categoryMenu(topicSelect);
     topicSelect.addEventListener("change", () => {
       tag = topicSelect.value;
       intros.forEach((el) => (el.hidden = el.dataset.for !== tag));
@@ -82,6 +83,50 @@ if (grid) {
       list.forEach((el) => grid.appendChild(el));
     });
   }
+}
+
+// قائمة التصنيفات مع عدد مقالات كل تصنيف في دائرة (القائمة الأصلية لا تتسع للدوائر، فنبقيها مخفية ونحدّثها)
+function categoryMenu(select) {
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+  const fill = (btn, o) => btn.replaceChildren(make("span", "cat-name", o.textContent), make("span", "cat-count", o.dataset.count));
+  const box = make("div", "cat-menu");
+  const toggle = make("button", "cat-toggle");
+  const list = make("div", "cat-list");
+  toggle.type = "button";
+  const open = (yes) => {
+    list.hidden = !yes;
+    toggle.setAttribute("aria-expanded", String(yes));
+  };
+  const sync = () => {
+    fill(toggle, select.options[select.selectedIndex]);
+    [...list.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === select.selectedIndex)));
+  };
+  [...select.options].forEach((o) => {
+    const item = make("button", "cat-item");
+    item.type = "button";
+    fill(item, o);
+    item.addEventListener("click", () => {
+      select.value = o.value;
+      select.dispatchEvent(new Event("change"));
+      open(false);
+      toggle.focus();
+    });
+    list.appendChild(item);
+  });
+  toggle.addEventListener("click", () => open(list.hidden));
+  document.addEventListener("click", (e) => { if (!box.contains(e.target)) open(false); });
+  box.addEventListener("keydown", (e) => { if (e.key === "Escape") { open(false); toggle.focus(); } });
+  select.addEventListener("change", sync);
+  select.hidden = true;
+  box.append(toggle, list);
+  select.after(box);
+  open(false);
+  sync();
 }
 
 // Reveal on scroll

@@ -973,15 +973,19 @@ def build(lang):
          t("جواز سفر شروق المحمادي: خريطة رحلتها من ١٩٩٩.", "Shoroog Almehmadi's passport: the map of her journey since 1999."))
 
     cats = CATEGORIES if lang == "ar" else [CATEGORIES_EN[c] for c in CATEGORIES]
+    # عدد المقالات في كل تصنيف (يُحسب مع كل نشر) ويظهر في دائرة بجانب اسمه
+    def cat_count(c):
+        return num(sum(c in a["tag"] for a in ARTICLES))
+
     articles_section = f"""    <section class="section">
       <div class="container">
         <div class="toolbar">
           <div class="filters">
-            <label class="select-field"><span>{t("التصنيف حسب الموضوع", "Filter by topic")}</span>
+            <div class="select-field cat-field"><span>{t("التصنيف حسب الموضوع", "Filter by topic")}</span>
               <select class="filter-select" aria-label="{t("التصنيف حسب الموضوع", "Filter by topic")}">
-                <option value="all">{t("الكل", "All")}</option>
-{chr(10).join(f'                <option value="{c}">{c}</option>' for c in cats)}
-              </select></label>
+                <option value="all" data-count="{num(len(ARTICLES))}">{t("الكل", "All")}</option>
+{chr(10).join(f'                <option value="{c}" data-count="{cat_count(c)}">{c}</option>' for c in cats)}
+              </select></div>
             <label class="select-field"><span>{t("الترتيب حسب التاريخ", "Sort by date")}</span>
               <select class="sort-select" aria-label="{t("الترتيب حسب التاريخ", "Sort by date")}">
                 <option value="new">{t("من الأحدث إلى الأقدم", "Newest to oldest")}</option>
