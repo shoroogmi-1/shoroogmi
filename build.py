@@ -219,7 +219,7 @@ def LISTEN_HTML(t):
         </div>"""
 
 
-# «اختيارات القرّاء»: قائمة يكتبها tools/popular.py يوميًا من عدّاد القراءات والإعجابات
+# «اختيارات القرّاء»: قائمة يكتبها tools/popular.py يوميًا من عدّاد الزوّار والقراءات
 _pop = os.path.join(ROOT, "content", "popular.json")
 POPULAR = json.load(open(_pop, encoding="utf-8")).get("items", []) if os.path.exists(_pop) else []
 
@@ -713,7 +713,7 @@ def build(lang):
     </section>
 """
 
-    # ---------- «اختيارات القرّاء»: الأكثر قراءةً وإعجابًا (تُحدَّث يوميًا من tools/popular.py) ----------
+    # ---------- «اختيارات القرّاء»: الأكثر تفاعلًا في آخر أسبوع (تُحدَّث يوميًا من tools/popular.py) ----------
     def readers_picks(prefix):
         by_slug = {a["slug"]: a for a in ALL_ARTICLES}
         picks = [by_slug[x["slug"]] for x in POPULAR if x["slug"] in by_slug][:6]
