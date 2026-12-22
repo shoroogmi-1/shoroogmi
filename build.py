@@ -239,7 +239,7 @@ _pop = os.path.join(ROOT, "content", "popular.json")
 POPULAR = json.load(open(_pop, encoding="utf-8")).get("items", []) if os.path.exists(_pop) else []
 
 # «اختيار الموقع» في الرئيسية: أسماء ملفات المقالات التي تختارها الكاتبة؛ مقالات القرآن والسنة أولًا
-SITE_PICKS = ["2026-10-24-0947", "shuab-al-alaqa", "nazariyyat-dharhum"]
+SITE_PICKS = ["2026-10-24-0947", "shuab-al-alaqa", "surat-al-hadid", "nazariyyat-dharhum"]
 
 # بصمة لكل ملف تنسيق/برمجة تُضاف إلى رابطه، فيحمّل المتصفح النسخة الجديدة فور أي تعديل بدل نسخته المخزّنة
 ASSET_V = {f: hashlib.md5(open(os.path.join(ROOT, "assets", f), "rb").read()).hexdigest()[:8] for f in ("styles.css", "script.js")}
