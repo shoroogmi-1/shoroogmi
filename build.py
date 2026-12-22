@@ -222,7 +222,7 @@ def pdf_button(lang, slug, title, root, t):
     name = re.sub(r'[\\/:*?"<>|]+', " ", re.sub(r"<[^>]+>", "", title)).strip()
     label = t("تحميل المقال PDF", "Download the article as PDF")
     return (f'<a class="share-btn pdf-btn" href="{root}assets/pdf/{lang}/{slug}.pdf?v={version}" download="{name}.pdf" '
-            f'aria-label="{label}" title="{label}"><span aria-hidden="true">⬇️</span> PDF</a>')
+            f'aria-label="{label}" title="{label}"><span aria-hidden="true">⬇️</span> PDF <b class="art-dl" hidden></b></a>')
 
 
 def LISTEN_HTML(t):

@@ -243,7 +243,7 @@ async function counter(action, key) {
 function showCount(selector, value) {
   document.querySelectorAll(selector).forEach((el) => {
     // Like and share counts stay hidden until the first one (no zero shown)
-    if (el.classList.contains("like-count") || el.classList.contains("share-count")) {
+    if (el.classList.contains("like-count") || el.classList.contains("share-count") || el.classList.contains("art-dl")) {
       el.hidden = !value;
       el.textContent = value ? arNum.format(value) : "";
       return;
@@ -1070,6 +1070,18 @@ document.querySelectorAll("button.share-btn").forEach((btn) => {
     }
   });
 });
+
+// PDF downloads: counted once per browser, shown beside the button after the first one
+const dlKey = shareSlug ? `downloads-${shareSlug}` : null;
+if (dlKey && document.querySelector(".pdf-btn")) {
+  counter("get", dlKey).then((v) => showCount(".art-dl", v));
+  document.querySelectorAll(".pdf-btn").forEach((link) => link.addEventListener("click", async () => {
+    if (store(`sm-downloaded-${shareSlug}`)) return;
+    store(`sm-downloaded-${shareSlug}`, "1");
+    const v = await counter("hit", dlKey);
+    if (v !== null) showCount(".art-dl", v);
+  }));
+}
 
 // Reader highlights & notes: select text inside an article paragraph to highlight it, add a private note,
 // or share the quote. Everything stays in this browser (localStorage); nobody else sees it.
