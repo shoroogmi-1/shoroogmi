@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """يصنع ملف PDF لكل مقال (عربي وإنجليزي) من صفحته المبنية: assets/pdf/{ar,en}/<slug>.pdf
 
-الغلاف في الأعلى، ثم العنوان والنص وصوره، ثم هوية الموقع وحسابات التواصل. الخط: أميري.
+الاسم ورابط الموقع وتاريخ النشر أعلى اليمين، ثم العنوان، ثم الغلاف والنص وصوره، ثم حسابات التواصل. تنسيق بسيط على دليل معهد رصانة
+(هوامش إنش، تباعد مزدوج، بلا ألوان ولا مربعات). الخط: أميري.
 لا يُعاد صنع الملف إلا إذا تغيّر المقال أو صوره أو الحسابات أو هذا القالب.
 التشغيل: python3 build.py && python3 tools/make_pdf.py && python3 build.py
 """
-import ast, base64, hashlib, html, json, os, pathlib, re, shutil, sys
+import base64, hashlib, html, json, os, pathlib, re, shutil, sys
 from urllib.parse import unquote, urljoin
 
 import yaml
@@ -15,30 +16,28 @@ OUT = ROOT / "assets" / "pdf"
 MANIFEST = OUT / "manifest.json"
 SITE = "https://shoroogmi.com/"
 LANGS = {"ar": "blog/articles", "en": "en/blog/articles"}
-NAMES = {  # platform: (icon, Arabic name, English name, show the handle?)
-    "بريد": ("gmail", "البريد", "Email", True), "إكس": ("x", "إكس", "X", True),
-    "إنستغرام": ("instagram", "إنستغرام", "Instagram", True), "سبستاك": ("substack", "سبستاك", "Substack", True),
-    "واتساب": ("whatsapp", "قناة واتساب", "WhatsApp Channel", False), "فيسبوك": ("facebook", "فيسبوك", "Facebook", False),
+NAMES = {  # platform: (Arabic name, English name, show the handle?)
+    "بريد": ("البريد", "Email", True), "إكس": ("إكس", "X", True),
+    "إنستغرام": ("إنستغرام", "Instagram", True), "سبستاك": ("سبستاك", "Substack", True),
+    "واتساب": ("قناة واتساب", "WhatsApp Channel", False), "فيسبوك": ("فيسبوك", "Facebook", False),
 }
 
 CSS = """
-@page{size:A4;margin:18mm 20mm}
-html{-webkit-print-color-adjust:exact} body{margin:0;font-family:Art;font-size:16pt;line-height:1.85;color:#16324f}
-h1{text-align:center;font-size:28pt;margin:0;line-height:1.5}
-h1::after{content:"";display:block;width:28mm;height:3px;background:#fbc93d;margin:3mm auto 6mm;border-radius:2px}
-h2{font-size:19pt;break-after:avoid} a{color:inherit;text-decoration:none}
-p{margin:0 0 2mm;padding-top:2.5mm;text-align:justify;orphans:3;widows:3;break-inside:avoid}
-li{break-inside:avoid;margin-bottom:2mm}
-blockquote{margin:0 0 4mm;padding:1mm 5mm 3mm;background:#fff6d6;border-inline-start:4px solid #fbc93d;border-radius:6px}
-figure{margin:4mm 0 6mm;text-align:center;break-inside:avoid} figcaption{font-size:12pt;color:#5a6b7d}
-img{max-width:80%;max-height:80mm;border-radius:8px} figure.top{margin:0 0 4mm} figure.top img{max-height:85mm}
-.media-link{text-align:center;text-decoration:underline}
-.poem p{text-align:center;margin:0;padding-top:1mm} .poem p.verse-end{margin-bottom:5mm}
-footer{break-inside:avoid;margin-top:2mm;padding:2.5mm 4mm;line-height:1.5;border-top:3px solid #fbc93d;background:#e6f5fc;border-radius:0 0 12px 12px;text-align:center;font-size:12pt}
-.brand{display:flex;align-items:center;justify-content:center;gap:3mm;font-size:15pt;font-weight:700}
-.sun{width:7mm;height:7mm;border-radius:50%;background:#fbc93d;box-shadow:0 0 0 1.6mm #ffe48a}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:1mm 6mm;margin-top:1mm}
-.links a{display:inline-flex;align-items:center;gap:2mm} svg{width:4.5mm;height:4.5mm}
+@page{size:A4;margin:25.4mm;@bottom-center{content:counter(page);font-family:Art;font-size:11pt}}
+body{margin:0;font-family:Art;font-size:14pt;line-height:2;color:#000}
+.byline{text-align:start;font-size:17pt;line-height:1.7;margin:0 0 8mm}
+h1{text-align:center;font-size:38pt;font-weight:700;color:#17365d;line-height:1.4;margin:0 0 16mm}
+h2{font-size:15pt;margin:5mm 0 1mm;break-after:avoid} a{color:#0563c1;text-decoration:underline}
+p{margin:0;padding-top:1mm;text-align:justify;text-indent:12.7mm;orphans:3;widows:3;break-inside:avoid}
+div>p:first-child,h2+p,figure+p{text-indent:0}
+li{break-inside:avoid}
+blockquote{margin:3mm 12.7mm} blockquote p{text-indent:0}
+figure{margin:4mm 0 6mm;text-align:center;break-inside:avoid} figcaption{font-size:11pt}
+img{max-width:75%;max-height:80mm} figure.top{margin:0 0 5mm} figure.top img{max-height:80mm}
+.media-link{text-align:center;text-indent:0;text-decoration:underline}
+.poem p{text-align:center;text-indent:0} .poem p.verse-end{margin-bottom:4mm}
+footer{break-inside:avoid;margin-top:8mm;padding-top:3mm;border-top:1px solid #000;text-align:center;font-size:11pt;line-height:1.8}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6mm}
 """
 
 
@@ -54,22 +53,16 @@ def font_faces():
 
 
 def footer(lang):
-    icons = {}
-    for node in ast.parse((ROOT / "build.py").read_text(encoding="utf-8")).body:
-        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "BRAND_ICONS":
-            icons = ast.literal_eval(node.value)
     links = ""
     for c in yaml.safe_load((ROOT / "content/data/contact.yml").read_text(encoding="utf-8"))["contacts"]:
-        if not c.get("url") or c["platform"] not in NAMES:
+        if not c.get("url") or c["platform"] not in NAMES or c["url"].startswith("mailto:"):
             continue
-        icon, name_ar, name_en, handle = NAMES[c["platform"]]
+        name_ar, name_en, handle = NAMES[c["platform"]]
         name = name_ar if lang == "ar" else name_en
         label = f"{name}: <bdi>{html.escape(c[f'shown_{lang}'])}</bdi>" if handle else name
-        links += f'<a href="{html.escape(c["url"])}"><svg viewBox="0 0 24 24"><path fill="currentColor" d="{icons[icon]}"/></svg>{label}</a>'
-    me = "شروق المحمادي" if lang == "ar" else "Shoroog Almehmadi"
+        links += f'<a href="{html.escape(c["url"])}">{label}</a>'
     home = SITE if lang == "ar" else SITE + "en/"
-    return (f'<footer><div class="brand"><span class="sun"></span>{me}</div>'
-            f'<a href="{home}"><bdi>shoroogmi.com</bdi></a><div class="links">{links}</div></footer>')
+    return f'<footer><div class="links"><a href="{home}"><bdi>shoroogmi.com</bdi></a>{links}</div></footer>'
 
 
 def article(page):
@@ -89,7 +82,8 @@ def article(page):
     body = re.sub(r'<(video|audio)[^>]*? src="([^"]+)"[^>]*></\1>', lambda m: link(urljoin(SITE + rel, m.group(2))), body)
     body = re.sub(r'href="(?!https?:|mailto:|#)([^"]+)"', lambda m: f'href="{urljoin(SITE + rel, m.group(1))}"', body)
     body = body.replace(' loading="lazy"', "")
-    return title, (cover.group(1) if cover else ""), poem, body
+    date = re.search(r"<li>📅 (.*?)</li>", text).group(1)
+    return title, date, (cover.group(1) if cover else ""), poem, body
 
 
 def main():
@@ -101,8 +95,8 @@ def main():
         for page in sorted((ROOT / folder).glob("*.html")):
             if page.name.startswith("_"):
                 continue
-            title, cover, poem, body = article(page)
-            digest = hashlib.sha256((template + foot + title + cover + str(poem) + body).encode())
+            title, date, cover, poem, body = article(page)
+            digest = hashlib.sha256((template + foot + title + date + cover + str(poem) + body).encode())
             for src in [cover] + re.findall(r'<img src="([^"]+)"', body):
                 path = page.parent / unquote(src)
                 if src and path.is_file():
@@ -111,9 +105,12 @@ def main():
             new[key] = digest.hexdigest()[:16]
             if old.get(key) != new[key] or not (OUT / f"{key}.pdf").exists():
                 top = f'<figure class="top"><img src="{cover}" alt=""></figure>' if cover else ""
+                me = "شروق المحمادي" if lang == "ar" else "Shoroog Almehmadi"
+                home = SITE if lang == "ar" else SITE + "en/"
+                byline = f'<div class="byline"><div><b>{me}</b></div><div><a href="mailto:shoroogmi1@gmail.com"><bdi>shoroogmi1@gmail.com</bdi></a></div><div>{date}</div></div>'
                 direction = "rtl" if lang == "ar" else "ltr"
                 todo.append((key, page, f'<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8"><title>{title}</title>'
-                             f'<style>{font_faces()}{CSS}</style>{top}<h1>{title}</h1>'
+                             f'<style>{font_faces()}{CSS}</style>{byline}<h1>{title}</h1>{top}'
                              f'<div class="{"poem" if poem else ""}">{body}</div>{foot}</html>'))
     for key in set(old) - set(new):
         (OUT / f"{key}.pdf").unlink(missing_ok=True)
