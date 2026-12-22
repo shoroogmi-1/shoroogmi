@@ -1293,7 +1293,7 @@ def build(lang):
       <div class="container narrow prose{" poem" if a["poem"] else ""}">
 {audio_player(lang, slug) or LISTEN_HTML(t)}
 {"" if a["poem"] or not a["has_excerpt"] or excerpt in lead_blocks else f'        <p class="excerpt">{excerpt}</p>{chr(10)}'}{render_body(a)}
-        <p class="signature">— {me}</p>{pdf_button(lang, slug, title, art_root, t)}
+        <p class="signature">— {me}</p>
         <section class="comments" hidden aria-labelledby="comments-title" data-email="{EMAIL}" data-title="{plain_alt(title)}">
           <h2 id="comments-title">💬 {t("تعليقات المسافرين", "Travelers' Comments")}</h2>
           <form class="comment-form" novalidate>
