@@ -58,6 +58,20 @@ jobs:
             git commit -m "Generate HTML pages from article content"
             git pull --rebase --autostash origin main && git push origin HEAD:main
           fi
+      # ملف PDF لكل مقال جديد أو معدَّل، ثم يظهر زر «تحميل PDF» في صفحته
+      - name: Make article PDFs
+        continue-on-error: true
+        run: |
+          pip install playwright
+          git pull --rebase --autostash origin main
+          python3 build.py
+          python3 tools/make_pdf.py || echo "بعض الملفات تعذّرت وتُعاد لاحقًا"
+          python3 build.py
+          git add assets/pdf '*.html' 'blog/articles/*.html' 'en/blog/articles/*.html'
+          if ! git diff --cached --quiet; then
+            git commit -m "Make article PDFs"
+            git pull --rebase --autostash origin main && git push origin HEAD:main
+          fi
       # ٢) ثم نسجّل بصوت حامد (يأخذ دقائق)، عشرة مقالات في كل دفعة
       # إن تعذّر التسجيل مؤقتًا لا يتوقف شيء، ويُعاد التسجيل في التشغيل التالي
       - name: Record article audio

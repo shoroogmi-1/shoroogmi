@@ -210,6 +210,20 @@ def audio_player(lang, slug):
         </div>"""
 
 
+PDF_DIR = os.path.join(ROOT, "assets", "pdf")
+
+
+def pdf_button(lang, slug, title, root, t):
+    """زر «تحميل PDF» إن وُجد ملف المقال (يصنعه tools/make_pdf.py)."""
+    path = os.path.join(PDF_DIR, lang, f"{slug}.pdf")
+    if not os.path.exists(path):
+        return ""
+    version = hashlib.md5(open(path, "rb").read()).hexdigest()[:8]
+    name = re.sub(r'[\\/:*?"<>|]+', " ", re.sub(r"<[^>]+>", "", title)).strip()
+    return (f'\n        <div class="pdf-row"><a class="btn btn-primary pdf-btn" href="{root}assets/pdf/{lang}/{slug}.pdf?v={version}" '
+            f'download="{name}.pdf">⬇️ {t("تحميل PDF", "Download PDF")}</a></div>')
+
+
 def LISTEN_HTML(t):
     return f"""        <div class="listen" hidden>
           <button class="listen-btn" type="button"><span class="listen-icon" aria-hidden="true">🎧</span> <span class="listen-label">{t("استمع للمقال", "Listen to the article")}</span></button>
@@ -1277,7 +1291,7 @@ def build(lang):
       <div class="container narrow prose{" poem" if a["poem"] else ""}">
 {audio_player(lang, slug) or LISTEN_HTML(t)}
 {"" if a["poem"] or not a["has_excerpt"] or excerpt in lead_blocks else f'        <p class="excerpt">{excerpt}</p>{chr(10)}'}{render_body(a)}
-        <p class="signature">— {me}</p>
+        <p class="signature">— {me}</p>{pdf_button(lang, slug, title, art_root, t)}
         <section class="comments" hidden aria-labelledby="comments-title" data-email="{EMAIL}" data-title="{plain_alt(title)}">
           <h2 id="comments-title">💬 {t("تعليقات المسافرين", "Travelers' Comments")}</h2>
           <form class="comment-form" novalidate>

@@ -1043,3 +1043,6 @@ mark.hl.has-note { box-shadow: inset 0 -3px 0 #e88aa8; }
 
 /* أمتعة السفر في الرئيسية: غلاف واحد */
 .featured-book .covers { grid-template-columns: 1fr; max-width: 280px; margin-inline: auto; }
+
+/* زر تحميل المقال PDF */
+.pdf-row { margin: 1.2em 0 0; }
