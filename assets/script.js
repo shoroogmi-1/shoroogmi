@@ -1048,7 +1048,7 @@ async function countShare() {
   const v = await counter("hit", shareKey);
   if (v !== null) { shareTotal = v; showCount(".share-count", v); }
 }
-document.querySelectorAll(".share-btn").forEach((btn) => {
+document.querySelectorAll("button.share-btn").forEach((btn) => {
   const original = btn.innerHTML;
   const done = (msg) => {
     btn.textContent = msg;

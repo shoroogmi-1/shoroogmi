@@ -220,8 +220,9 @@ def pdf_button(lang, slug, title, root, t):
         return ""
     version = hashlib.md5(open(path, "rb").read()).hexdigest()[:8]
     name = re.sub(r'[\\/:*?"<>|]+', " ", re.sub(r"<[^>]+>", "", title)).strip()
-    return (f'\n        <div class="pdf-row"><a class="btn btn-primary pdf-btn" href="{root}assets/pdf/{lang}/{slug}.pdf?v={version}" '
-            f'download="{name}.pdf">⬇️ {t("تحميل PDF", "Download PDF")}</a></div>')
+    label = t("تحميل المقال PDF", "Download the article as PDF")
+    return (f'<a class="share-btn pdf-btn" href="{root}assets/pdf/{lang}/{slug}.pdf?v={version}" download="{name}.pdf" '
+            f'aria-label="{label}" title="{label}"><span aria-hidden="true">⬇️</span> PDF</a>')
 
 
 def LISTEN_HTML(t):
@@ -1283,6 +1284,7 @@ def build(lang):
         </ul>
         <div class="engage">
           {share_btn(lang, f"blog/articles/{slug}.html", title).replace(f' {t("شارك الرابط", "Share the link")}</button>', ' <b class="share-count" hidden></b></button>').replace('<button class="share-btn"', f'<button class="share-btn" aria-label="{t("شارك الرابط", "Share the link")}"', 1)}
+          {pdf_button(lang, slug, title, art_root, t)}
         </div>
       </div>
     </section>
