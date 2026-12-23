@@ -853,6 +853,21 @@ def build(lang):
     </section>
 """
 
+    # ---------- «ما قاله المسافرون» في الرئيسية: أحدث ١٠ تعليقات تُمرَّر باليد، وما زاد ففي الصفحة الداخلية ----------
+    def home_comments():
+        titles = {a["slug"]: re.sub(r"<[^>]+>", "", a["title"]) for a in ALL_ARTICLES}
+        return f"""    <section class="section home-voices">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">💬 {t("ما قاله المسافرون", "What Travelers Said")}</h2><a class="more" href="testimonials.html" hidden>{t("كل ما قاله المسافرون", "All comments")} {fwd}</a>
+        </div>
+        <div class="voices" data-titles="{html_lib.escape(json.dumps(titles, ensure_ascii=False))}" data-base="blog/articles/" data-fallback="{"blog/articles/" if lang == "ar" else "../blog/articles/"}">
+          <p class="t-empty">{t("لا تعليقات بعد… اقرأ رحلة واترك أثرك ✈️", "No comments yet… read a journey and leave your mark ✈️")}</p>
+        </div>
+      </div>
+    </section>
+"""
+
     # ---------- Home ----------
     home = f"""    <section class="hero">
       <div class="sky" aria-hidden="true">
@@ -872,6 +887,7 @@ def build(lang):
     </section>
 
 {today_article("blog/")}
+{home_comments()}
 {latest("blog/", "blog/articles.html", hook=True) if ARTICLES else ""}
 {readers_picks("blog/")}
 {site_picks("blog/")}
@@ -887,7 +903,6 @@ def build(lang):
       </div>
     </section>
 
-{testimonials_html(limit=12, home=True)}
 {rate_section}
     <section class="section cta">
       <div class="container cta-inner">

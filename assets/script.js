@@ -1004,7 +1004,7 @@ if (rateBox) {
       rateBox.reset();
       statusEl.textContent = tr("وصل تقييمك ✈️ شكرًا لأنك سافرت معنا!", "Your rating has landed ✈️ Thank you for traveling with us!");
       statusEl.classList.add("success");
-      if (ok1 && stars >= 4 && note) loadTestimonials();
+      if (ok1 && stars >= 4 && note) { loadTestimonials(); loadVoices(); }
     } else {
       statusEl.textContent = tr("تعذّر الإرسال الآن، حاول مرة أخرى بعد قليل.", "Couldn't send right now. Please try again shortly.");
       statusEl.classList.add("error");
@@ -1035,6 +1035,38 @@ function loadTestimonials() {
     .catch(() => {});
 }
 loadTestimonials();
+
+// الرئيسية: أحدث تعليقات المقالات والتقييمات الإيجابية، ١٠ على الأكثر في شريط يُمرَّر؛ رابط الصفحة الكاملة يظهر إذا زادت
+const voices = document.querySelector(".voices");
+function loadVoices() {
+  if (!voices) return;
+  const MAX = 10;
+  const titles = JSON.parse(voices.dataset.titles || "{}");
+  const base = voices.dataset.base, fallback = voices.dataset.fallback || base;
+  const when = new Intl.DateTimeFormat(EN ? "en-US" : "ar-EG", { day: "numeric", month: "long" });
+  const get = (path) => fetch(`${COMMENTS_URL}/rest/v1/${path}`, { headers: sbHeaders }).then((r) => (r.ok ? r.json() : Promise.reject()));
+  const q = `comments?order=created_at.desc&limit=${MAX + 1}&select=id,slug,name,body,created_at`;
+  const comments = get(`${q}&parent_id=is.null`).catch(() => get(q)).catch(() => []);
+  const ratings = get(`ratings?order=created_at.desc&limit=${MAX + 1}&select=stars,name,body,created_at`)
+    .then((rows) => rows.filter((r) => r.stars >= 4 && r.body)).catch(() => []);
+  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
+  Promise.all([comments, ratings]).then(([c, r]) => {
+    const all = [...c, ...r].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    if (!all.length) return;
+    voices.textContent = "";
+    all.slice(0, MAX).forEach((x) => {
+      const card = el(x.slug ? "a" : "div", "voice");
+      if (x.slug) card.href = `${titles[x.slug] ? base : fallback}${encodeURIComponent(x.slug)}.html#c-${x.id}`;
+      const body = el("p", "voice-body", x.body);
+      body.dir = "auto";
+      card.append(body, el("b", "voice-name", x.name || tr("مسافر", "A traveler")));
+      card.append(el("span", "voice-meta", x.slug ? `📍 ${titles[x.slug] || x.slug} · ${when.format(new Date(x.created_at))}` : `${"★".repeat(x.stars)} · ${when.format(new Date(x.created_at))}`));
+      voices.append(card);
+    });
+    voices.closest("section").querySelector(".more").hidden = all.length <= MAX;
+  });
+}
+loadVoices();
 
 // Share buttons: the phone's share sheet when available, otherwise copy the link
 const shareSlug = document.querySelector("#post[data-slug]")?.dataset.slug;
