@@ -2,7 +2,7 @@ Title: On the Relationship Between the Heart and the Grave
 
 For years I have been asking why he ﷺ says in the supplication:
 
-> "**O Allah, place light in my heart, and light in my grave**".
+> "**O Allah, place light in my heart, and light in my grave**". (The addition "and light in my grave" is weak.)
 
 Why, then, does the heart come first and the grave after it? Why did hearing and sight not follow the heart, for instance?
 
