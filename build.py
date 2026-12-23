@@ -887,7 +887,6 @@ def build(lang):
     </section>
 
 {today_article("blog/")}
-{home_comments()}
 {latest("blog/", "blog/articles.html", hook=True) if ARTICLES else ""}
 {readers_picks("blog/")}
 {site_picks("blog/")}
@@ -903,6 +902,7 @@ def build(lang):
       </div>
     </section>
 
+{home_comments()}
 {rate_section}
     <section class="section cta">
       <div class="container cta-inner">
