@@ -42,4 +42,10 @@ We conclude from this that whoever memorizes the Quran, Allah has singled him ou
 
 3- That He singles him out by taking charge of all his affairs, as a shepherd takes charge of his flock and a man of his household, so He guarantees his provision and sustenance, both the food of bodies and the food of knowledge.
 
+4- That Allah takes them into His care, and whoever Allah takes into His care, He has given life:
+
+> ﴿Or have they taken protectors besides Him? But Allah alone is the Protector, and He gives life to the dead, and He has power over all things. (9) And in whatever you differ, its judgment rests with Allah. That is Allah, my Lord; in Him I have put my trust, and to Him I turn.﴾ [Ash-Shura: 9-10]
+
+The connection between the two verses is that judgment in disagreement and dispute is referred back to Allah and His Messenger ﷺ, that is, to the Quran and the Sunnah. So it was fitting to mention that whoever Allah takes into His care and gives life through the Quran and the Sunnah makes them the judge in his life and all his affairs, with understanding and action. When he does this, it becomes a right upon Allah to take him into His care.
+
 O Allah, make us among the people of the Quran, who are Your people and Your elect.
