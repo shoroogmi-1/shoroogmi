@@ -56,6 +56,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/contact.html"/>
   </url>
   <url>
+    <loc>https://shoroogmi.com/blog/articles/al-hijra-hin-tuhajir-at-tuyur.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/al-hijra-hin-tuhajir-at-tuyur.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/blog/articles/al-hijra-hin-tuhajir-at-tuyur.html"/>
+  </url>
+  <url>
     <loc>https://shoroogmi.com/blog/articles/yakhtassu-bi-rahmatihi.html</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/yakhtassu-bi-rahmatihi.html"/>
@@ -960,6 +966,12 @@
     <loc>https://shoroogmi.com/en/contact.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://shoroogmi.com/en/blog/articles/al-hijra-hin-tuhajir-at-tuyur.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/al-hijra-hin-tuhajir-at-tuyur.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/blog/articles/al-hijra-hin-tuhajir-at-tuyur.html"/>
   </url>
   <url>
     <loc>https://shoroogmi.com/en/blog/articles/yakhtassu-bi-rahmatihi.html</loc>
