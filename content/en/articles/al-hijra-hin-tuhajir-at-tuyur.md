@@ -58,22 +58,6 @@ While I search for new places and new people better than you.
 
 Migration is an exchange of provisions, but in another sense.
 
-## Against competition
-
-Business theories focus on competitiveness, influenced by the theory of evolution, which explains migration and other phenomena of ecological interaction among living beings as competition over limited resources. But I have criticized this, for the outlook of Islam explains it as the most suitable provision, which comes to the living being and which it does not miss unless it stops taking the means.
-
-> ﴿And there is no creature on earth but that upon Allah is its provision, and He knows its place of dwelling and place of storage. All is in a clear register﴾ [Surah Hud: 6].
-
-> In contests and games, it is disliked for the referee and the witnesses (the audience) to praise one contestant when he hits the mark and to blame and fault the other when he misses, because this breaks his heart and angers him; Ibn Aqil held it forbidden. (Dr. Wahbah al-Zuhayli).
-
-> **"The Prophet ﷺ passed by some people of Aslam who were competing in archery, and the Prophet ﷺ said: Shoot, children of Ismail, for your father was an archer. Shoot, and I am with so-and-so's side. Then one of the two teams held back their hands, and the Messenger of Allah ﷺ said: Why are you not shooting? They said: How can we shoot while you are with them? The Prophet ﷺ said: Shoot, for I am with all of you."**
-
-For blaming some competitors and praising others stirs resentment in hearts and sows hatred and grudges, which every educator must beware of in upbringing. Competing over this world is blameworthy, not praiseworthy, for in the authentic hadith:
-
-> **"When the treasures of Persia and Rome are opened to you, what kind of people will you be? Abd al-Rahman ibn Awf said: We will say as Allah has commanded us. The Messenger of Allah ﷺ said: Or something other than that: you will compete with one another, then envy one another, then turn your backs on one another, then hate one another, or something like that. Then you will go to the poor among the Emigrants and set some of them over the necks of others."**
-
-> So he made competition the root of conflict, killing and strife. Competing over this world destroys human relationships and disturbs the peace of the heart, and children should not be raised on it. (Dr. Mustafa Abu Saad).
-
 ## Finally
 
 Migration is costly; only free birds choose it.
