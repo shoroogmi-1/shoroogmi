@@ -1,8 +1,0 @@
-Title: How the Verses Hold Together
-Excerpt: How the verses hold together: when He closed the verse on divorce with (And do not forget graciousness between you..), He was reminding us that the graciousness shown between people is not to be forgotten but kept alive by remembering it. Then He reminded us not to forget the right of the Creator, Glorified and Exalted is He, and to guard the prayers, for His is the greatest grace of all (Maintain with care the [obligatory] prayers and [in particular] the middle prayer…), until He said (then remember Allah [in prayer], as He has taught you that which you did not [previously] know).
-
-How the verses hold together: when He closed the verse on divorce with (And do not forget graciousness between you..), He was reminding us that the graciousness shown between people is not to be forgotten but kept alive by remembering it. Then He reminded us not to forget the right of the Creator, Glorified and Exalted is He, and to guard the prayers, for His is the greatest grace of all (Maintain with care the [obligatory] prayers and [in particular] the middle prayer…), until He said (then remember Allah [in prayer], as He has taught you that which you did not [previously] know).
-
-Another thread that binds the verses together: (Thus does Allah make clear to you His verses..), and among His verses is fighting in the cause of Allah:
-
-(Have you not considered those who left their homes in many thousands, fearing death?..), and right after it comes (And fight in the cause of Allah..). The two verses share one subject: urging jihad in the cause of Allah (under the banner of the ruler), and showing that fleeing from battle does not ward off death.
