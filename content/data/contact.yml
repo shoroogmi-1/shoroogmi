@@ -40,12 +40,6 @@ contacts:
   shown_ar: shoroogmi
   shown_en: shoroogmi
   url: ''
-- platform: واتساب
-  name_ar: قناة واتساب
-  name_en: WhatsApp Channel
-  shown_ar: تابع القناة
-  shown_en: Follow the channel
-  url: https://whatsapp.com/channel/0029Vb6mYujKmCPUKLgBbW23
 - platform: سبستاك
   name_ar: سبستاك
   name_en: Substack
