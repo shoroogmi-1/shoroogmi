@@ -40,12 +40,6 @@ contacts:
   shown_ar: shoroogmi
   shown_en: shoroogmi
   url: ''
-- platform: سبستاك
-  name_ar: سبستاك
-  name_en: Substack
-  shown_ar: '@shoroogmi'
-  shown_en: '@shoroogmi'
-  url: https://substack.com/@shoroogmi
 - platform: فيسبوك
   name_ar: فيسبوك
   name_en: Facebook
