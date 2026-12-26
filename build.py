@@ -564,124 +564,6 @@ PRIVACY = _sections("privacy")
 TERMS = _sections("terms")
 
 
-# ---------- «تذكرة اليوم»: بطاقة تبقى في أعلى الرئيسية ٢٤ ساعة أو حتى تُنشر تذاكر يوم أحدث، ثم تنتقل إلى «تذاكر قديمة» ----------
-TZ_COLORS = {"سماوي": "sky", "شمسي": "sun", "أخضر": "green", "وردي": "rose", "بنفسجي": "violet", "رملي": "sand", "ليلي": "night"}
-
-
-def tz_stats(lang):
-    """عنصرا «تذكرة» في إحصاءات الرئيسية العربية: عدد المنشور منها حتى الآن (يحسبه المتصفح فلا تُعد المجدولة) ومشاهداتها."""
-    if not TAZKIRA:
-        return ""
-    stamps = " ".join(t["ts"] for t in TAZKIRA)
-    a = "عدد التذاكر" if lang == "ar" else "Tickets"
-    return f"""
-          <li><a href="tazkira.html">🎫 {a}: <b data-tz-count="{stamps}">…</b></a></li>"""
-
-
-TZ_CHARS, TZ_LINES, TZ_WIDTH = 700, 10, 40  # حد البطاقة: ٧٠٠ حرف و١٠ أسطر (السطر نحو ٤٠ حرفًا)
-
-
-def tz_fits(text):
-    plain = re.sub(r"[\u064B-\u065F\u0670]", "", text)  # الحركات لا تُحسب حروفًا
-    lines = sum((len(l) + TZ_WIDTH - 1) // TZ_WIDTH for l in plain.split("\n"))
-    return len(plain) <= TZ_CHARS and lines <= TZ_LINES
-
-
-def split_tazkira(text, lang="ar"):
-    """يقسم النص الطويل على بطاقات دون تغيير أي كلمة: عند نهاية فقرة أو جملة، ثم فاصلة، ثم بين الكلمات.
-    لا يُقطع ما بين قوسي الآية ﴿﴾ إلا إذا تجاوز وحده سعة البطاقة."""
-    units = []  # (الفاصل قبل المقطع، المقطع)
-
-    def add(sep, piece, patterns):
-        if tz_fits(piece):
-            units.append((sep, piece))
-            return
-        if not patterns:
-            for i, word in enumerate(piece.split()):
-                units.append((sep if i == 0 else " ", word))
-            return
-        parts, start = [], 0
-        for m in re.finditer(patterns[0], piece):
-            before = piece[:m.start()]
-            if before.count("﴿") == before.count("﴾"):
-                parts.append(piece[start:m.start()])
-                start = m.end()
-        parts.append(piece[start:])
-        for i, part in enumerate(parts):
-            add(sep if i == 0 else " ", part, patterns[1:])
-
-    sep = ""
-    for line in text.split("\n"):
-        if not line.strip():
-            sep += "\n"
-            continue
-        add(sep, line.strip(), [r"(?<=[.!؟…])\s+", r"(?<=[،؛:])\s+"] if lang == "ar" else [r"(?<=[.!?…])\s+", r"(?<=[,;:])\s+"])
-        sep = "\n"
-    cards, cur = [], ""
-    for sep, piece in units:
-        if cur and not tz_fits(cur + sep + piece):
-            cards.append(cur)
-            cur = ""
-        cur = cur + sep + piece if cur else piece
-    return cards + [cur] if cur else cards
-
-
-def load_tazkira():
-    """ملف لكل تذكرة في content/tazkira/ واسمه وقت نشرها بتوقيت السعودية: 2026-12-05-0900.md
-    ولتذاكر الوقت نفسه رقم ترتيب: 2026-12-05-0900-1.md ثم 2026-12-05-0900-2.md"""
-    out = []
-    for f in sorted(glob.glob(os.path.join(ROOT, "content", "tazkira", "*.md")), reverse=True):
-        m = re.match(r"(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})", os.path.basename(f))
-        text = open(f, encoding="utf-8").read().replace("\r\n", "\n").lstrip("\ufeff")
-        if not m or text.count("---\n") < 2:
-            print(f"تنبيه: {f}: تذكرة بصيغة غير معروفة")
-            continue
-        meta = yaml.safe_load(text.split("---\n", 2)[1]) or {}
-        body = str(meta.get("text") or "").strip()
-        body_en = str(meta.get("text_en") or "").strip() or body
-        if body:
-            seq = re.search(r"-\d{4}-(\d+)\.md$", f)
-        out.append({"n": int(seq.group(1)) if seq else 1, "iso": m.group(1), "ts": f"{m.group(1)}T{m.group(2)}:{m.group(3)}:00+03:00",
-                        "parts": [html_lib.escape(p).replace("\n", "<br>") for p in ([body] if meta.get("whole") else split_tazkira(body))],
-                        "parts_en": [html_lib.escape(p).replace("\n", "<br>") for p in ([body_en] if meta.get("whole") else split_tazkira(body_en, "en"))],
-                        "source": html_lib.escape(str(meta.get("source") or "").strip()),
-                        "source_en": html_lib.escape(str(meta.get("source_en") or meta.get("source") or "").strip()),
-                        "color": TZ_COLORS.get(meta.get("color"), "sky")})
-    return out
-
-
-TAZKIRA = load_tazkira()
-TZ_LOGO = open(os.path.join(ROOT, "templates", "tazkira-logo.svg"), encoding="utf-8").read().strip()
-
-
-def tazkira_card(x, lang="ar"):
-    parts = x["parts"] if lang == "ar" else x["parts_en"]
-    source = x["source"] if lang == "ar" else x["source_en"]
-    n = len(parts)
-    src = f'<cite>{source}</cite>' if source else ""
-    pages = "".join(f'<div class="tz-page"{" hidden" if i else ""}><p class="tz-text">{p}</p>{src if i == n - 1 else ""}</div>'
-                    for i, p in enumerate(parts))
-    return (f'<article class="tz-card tz-{x["color"]}{" tz-long" if n > 1 or len(parts[0]) > 220 else ""}" data-ts="{x["ts"]}" data-n="{x["n"]}">'
-            f'{pages}<time datetime="{x["ts"]}">{fmt_date(lang, x["iso"])}</time></article>')
-
-
-def tazkira_status(items, label, uid, lang="ar"):
-    """دائرة بالشعار تفتح بطاقاتها متتابعة (الأقدم أولًا في البيانات تتولاه script.js)."""
-    logo = TZ_LOGO.replace("tzc", f"tzc{uid}")
-    return (f'<button class="tz-status" type="button" hidden><span class="tz-ring"><span>{logo}</span></span><b>{label}</b></button>'
-            f'<dialog class="tz-dialog"><button class="tz-close" type="button" aria-label="{"إغلاق" if lang == "ar" else "Close"}">✕</button>'
-            f'<div class="tz-today">{"".join(tazkira_card(x, lang) for x in items)}</div></dialog>')
-
-
-def tazkira_archive(lang="ar"):
-    """دائرة لكل يوم، من الأحدث، وتحتها تاريخه."""
-    days = {}
-    for x in TAZKIRA:
-        days.setdefault(x["iso"], []).append(x)
-    return "".join(f'<section class="tz-day" hidden>{tazkira_status(v, fmt_date(lang, d), i, lang)}</section>'
-                   for i, (d, v) in enumerate(sorted(days.items(), reverse=True), 1))
-
-
 def build(lang):
     t = lambda a, e: a if lang == "ar" else e
     L = lambda v: pick(lang, v)
@@ -897,7 +779,7 @@ def build(lang):
         <ul class="site-stats" aria-label="{t("إحصاءات الموقع", "Site stats")}">
           <li>🧳 {t("زيارات الموقع", "Site visits")}: <b data-stat="visitors">…</b></li>
           <li>🔁 {t("قرّاء دائمون", "Regular readers")}: <b data-stat="returning">…</b></li>
-          <li><a href="blog/articles.html">✍️ {t("عدد المقالات", "Articles")}: <b>{num(len(ALL_ARTICLES))}</b></a></li>{tz_stats(lang)}
+          <li><a href="blog/articles.html">✍️ {t("عدد المقالات", "Articles")}: <b>{num(len(ALL_ARTICLES))}</b></a></li>
         </ul>
       </div>
     </section>
@@ -912,20 +794,6 @@ def build(lang):
       </div>
     </section>
 """
-    if TAZKIRA:
-        home = f"""    <section class="tz-bar" aria-label="{t("تذكرة", "Ticket")}">
-      {tazkira_status(TAZKIRA[:100], t("تذكرة اليوم", "Ticket of the day"), 0, lang)}
-      <a class="tz-prev" href="tazkira.html">{t("تذاكر قديمة ←", "Older tickets →")}</a>
-    </section>
-""" + home
-        page(lang, "tazkira.html", "tazkira", f'{t("تذاكر قديمة", "Older tickets")} · {me}',
-             page_head(f'<a class="tz-home" href="index.html">{t("تذكرة", "Ticket")}</a>', t("تذاكر قديمة", "Older tickets"), "").replace('        <p class="lead"></p>\n', "") + f"""    <section class="section">
-      <div class="container tz-days">
-        {tazkira_archive(lang)}
-      </div>
-      <p class="tz-empty container" hidden>{t("لا توجد تذاكر سابقة بعد.", "No older tickets yet.")}</p>
-    </section>
-""", t("تذاكر سابقة من موقع شروق المحمادي.", "Older tickets from Shoroog Almehmadi's website."))
     page(lang, "index.html", "home", me, home,
          t("الموقع الشخصي لشروق المحمادي: جواز سفر، سجل الرحلات، أمتعة السفر، وبرج المراقبة.",
            "The personal website of Shoroog Almehmadi: Passport, Travel Log, Luggage, and Control Tower."),
