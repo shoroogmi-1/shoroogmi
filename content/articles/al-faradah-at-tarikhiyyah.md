@@ -1,7 +1,7 @@
 ---
 title: "الفرادة التاريخية (ما يعنيك حقًا في فلسفة التاريخ)"
 date: "2026-12-31"
-time: "09:00"
+time: "08:08"
 category:
 - مقالات فكرية
 image: al-faradah-at-tarikhiyyah-cover.jpg
