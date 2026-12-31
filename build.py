@@ -484,6 +484,7 @@ def articles_for(lang):
         cover = media_path(m["image"]) if m.get("image") and media_path(m["image"]) else (media_path(first) if first else None)
         out.append({
             "slug": slug, "tag": tags, "title": title, "excerpt": excerpt, "cover": cover, "cover_full": m.get("cover_fit") == "full",
+            "cover_wide": m.get("cover_fit") == "wide",
             "cover_in_body": bool(cover and first and media_path(first) == cover),
             "has_excerpt": bool(m.get("excerpt")) if lang == "ar" else bool(excerpt and en.get("excerpt")), "quote": quote, "blocks": blocks, "poem": poem,
             "date": fmt_date(lang, m["date"]), "iso": m["date"], "read": read_time(lang, blocks),
@@ -583,7 +584,7 @@ def build(lang):
         if a["cover"] and a["cover_full"]:  # غلاف كتاب طولي: يُعرض كاملًا فوق خلفية ضبابية منه
             thumb = (f'\n            <span class="card-cover-wrap" style="--bg:url(/{a["cover"]})">'
                      f'<img class="card-cover" src="/{a["cover"]}" alt="" loading="lazy"></span>')
-        return f"""          <article class="post-card{" has-cover" if a["cover"] else ""}" data-tag="{'|'.join(a["tag"])}" data-ts="{a["ts"]}">{thumb}
+        return f"""          <article class="post-card{" has-cover" if a["cover"] else ""}{" cover-wide" if a["cover_wide"] else ""}" data-tag="{'|'.join(a["tag"])}" data-ts="{a["ts"]}">{thumb}
 {tags_html(a["tag"], "            ")}
             <h3><a class="stretched" href="{p}articles/{a["slug"]}.html">{a["title"]}</a></h3>
             <p>{q1 + a["quote"] + q2 if hook else a["excerpt"]}</p>
@@ -1114,9 +1115,10 @@ def build(lang):
             return f"        <h2>{text}</h2>"
         if kind == "list":
             return f"        {text}"
+        ltr = ' dir="ltr"' if re.match(r'[\s"\'“(]*[A-Za-z]', re.sub(r"<[^>]+>", "", text)) else ""  # سطر إنجليزي (مرجع أو اقتباس)
         if kind == "quote":
-            return f"        <blockquote><p>{text}</p></blockquote>"
-        return f"        <p>{text}</p>"
+            return f"        <blockquote><p{ltr}>{text}</p></blockquote>"
+        return f"        <p{ltr}>{text}</p>"
 
     plain_alt = lambda x: re.sub(r"<[^>]+>", "", x).replace('"', "&quot;")
 
@@ -1157,7 +1159,7 @@ def build(lang):
             nav += f'<a class="pn next" href="{newer["slug"]}.html"><span>{t("الرحلة التالية", "Next journey")}</span>{newer["title"]}</a>'
         related = [r for r in group if set(r["tag"]) & set(tag) and r is not a][:2]
         lead_blocks = [x for k, x in a["blocks"] if k != "h2"][:2]
-        body = f"""    <section class="page-hero article-hero{" has-cover" if a["cover"] else ""}{" cover-full" if a["cover_full"] and a["cover"] else ""}">
+        body = f"""    <section class="page-hero article-hero{" has-cover" if a["cover"] else ""}{" cover-full" if a["cover_full"] and a["cover"] else ""}{" cover-wide" if a["cover_wide"] and a["cover"] else ""}">
 {f'      <img class="hero-cover-bg" src="{art_root}{a["cover"]}" alt="" aria-hidden="true">{chr(10)}' if a["cover_full"] and a["cover"] else ""}{f'      <img class="hero-cover" src="{art_root}{a["cover"]}" alt="{plain_alt(title)}" fetchpriority="high">{chr(10)}' if a["cover"] else '      <div class="clouds" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c2"></span></div>' + chr(10)}      <div class="container narrow">
         <nav class="crumbs" aria-label="{t("مسار التنقل", "Breadcrumb")}"><a href="../index.html">{t("سجل الرحلات", "Travel Log")}</a> / <a href="../articles.html">{t("رحلات طويلة", "Long Journeys")}</a></nav>
 {tags_html(tag, "        ")}
