@@ -27,7 +27,7 @@ CSS = """
 body{margin:0;font-family:Art;font-size:20pt;line-height:2;color:#000}
 .byline{text-align:start;font-size:17pt;line-height:1.7;margin:0 0 8mm}
 h1{text-align:center;font-size:38pt;font-weight:700;color:#17365d;line-height:1.4;margin:0 0 16mm}
-h2{font-size:15pt;margin:5mm 0 1mm;break-after:avoid} a{color:#0563c1;text-decoration:underline}
+h2{font-size:24pt;line-height:1.6;margin:7mm 0 2mm;break-after:avoid} h3{font-size:22pt;line-height:1.7;margin:5mm 0 1mm;break-after:avoid} a{color:#0563c1;text-decoration:underline}
 p{margin:0;padding-top:1mm;text-align:justify;text-indent:12.7mm;orphans:3;widows:3;break-inside:avoid}
 div>p:first-child,h2+p,figure+p{text-indent:0}
 li{break-inside:avoid}
