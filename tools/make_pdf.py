@@ -24,7 +24,7 @@ NAMES = {  # platform: (Arabic name, English name, show the handle?)
 
 CSS = """
 @page{size:A4;margin:25.4mm;@bottom-center{content:counter(page);font-family:Art;font-size:11pt}}
-body{margin:0;font-family:Art;font-size:14pt;line-height:2;color:#000}
+body{margin:0;font-family:Art;font-size:20pt;line-height:2;color:#000}
 .byline{text-align:start;font-size:17pt;line-height:1.7;margin:0 0 8mm}
 h1{text-align:center;font-size:38pt;font-weight:700;color:#17365d;line-height:1.4;margin:0 0 16mm}
 h2{font-size:15pt;margin:5mm 0 1mm;break-after:avoid} a{color:#0563c1;text-decoration:underline}
