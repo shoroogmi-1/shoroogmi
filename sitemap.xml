@@ -51,6 +51,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/contact.html"/>
   </url>
   <url>
+    <loc>https://shoroogmi.com/blog/articles/iqtisad-as-safar.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/iqtisad-as-safar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/blog/articles/iqtisad-as-safar.html"/>
+  </url>
+  <url>
     <loc>https://shoroogmi.com/blog/articles/al-faradah-at-tarikhiyyah.html</loc>
     <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/al-faradah-at-tarikhiyyah.html"/>
@@ -123,6 +129,12 @@
     <loc>https://shoroogmi.com/en/contact.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://shoroogmi.com/en/blog/articles/iqtisad-as-safar.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shoroogmi.com/blog/articles/iqtisad-as-safar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoroogmi.com/en/blog/articles/iqtisad-as-safar.html"/>
   </url>
   <url>
     <loc>https://shoroogmi.com/en/blog/articles/al-faradah-at-tarikhiyyah.html</loc>
