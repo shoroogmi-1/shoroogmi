@@ -3,7 +3,7 @@ title: "الفرادة التاريخية (ما يعنيك حقًا في فلس�
 date: "2026-12-31"
 time: "08:08"
 category:
-- مقالات فكرية
+- مقالات فلسفية
 image: al-faradah-at-tarikhiyyah-cover.jpg
 cover_fit: wide
 ---
